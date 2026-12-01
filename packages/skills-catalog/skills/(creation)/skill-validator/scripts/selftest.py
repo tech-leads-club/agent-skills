@@ -486,6 +486,43 @@ def run_cases(verbose: bool) -> tuple[int, int]:
             ),
         ),
         (
+            "malformed nested frontmatter still fails",
+            lambda folder: write_text(
+                os.path.join(folder, "SKILL.md"),
+                "---\n"
+                f"name: {os.path.basename(folder)}\n"
+                f'description: "{BASELINE_DESCRIPTION}"\n'
+                "metadata:\n"
+                "  - fixture\n"
+                "  version: 1.0.0\n"
+                "---\n\n"
+                f"{BASELINE_BODY}\n",
+            ),
+            lambda report: report["blocked"] and "FRONTMATTER_MISSING" in codes(report),
+        ),
+        (
+            "env file and private key in test fixtures are low and not blocking",
+            lambda folder: (
+                write_text(os.path.join(folder, "fixtures", ".env"), "FIXTURE=1\n"),
+                write_text(
+                    os.path.join(folder, "scripts", "test_keys.py"),
+                    'PEM = """' + score_skill.PRIVATE_KEY_MARKER + '"""\n',
+                ),
+            ),
+            lambda report: (
+                not report["blocked"]
+                and [item.get("severity") for item in findings_of(report, "HARDCODED_SECRET")] == ["low", "low"]
+            ),
+        ),
+        (
+            "env file outside tests still blocks",
+            lambda folder: write_text(os.path.join(folder, ".env"), "TOKEN=1\n"),
+            lambda report: (
+                report["blocked"]
+                and [item.get("severity") for item in findings_of(report, "HARDCODED_SECRET")] == ["high"]
+            ),
+        ),
+        (
             "a real missing reference is still broken",
             lambda folder: write_text(
                 os.path.join(folder, "SKILL.md"),
