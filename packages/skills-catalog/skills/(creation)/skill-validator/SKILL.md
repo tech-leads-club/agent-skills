@@ -106,7 +106,7 @@ Não reescreva a skill avaliada a menos que o usuário peça o conserto.
 | Pre-PR check de uma skill saudável | As duas passadas, reporte a faixa, note as vitórias restantes mais baratas |
 | Nota alta mas o merge falha | Finding `critical`/`high` ou regra dura (frontmatter, name, description, trigger, escopo negativo) bloqueia independente da nota |
 | Nota caiu depois de uma edição | Diff dos findings contra a rodada anterior; em geral reference quebrado ou limite de tamanho |
-| Skill documenta padrões de ataque | Falso positivo esperado — suprima em `.trustscore-allowlist` com justificativa |
+| Skill documenta padrões de ataque | Em arquivo de teste ou fixture, segredo, exfiltração e injeção de exemplo já viram `low` e não bloqueiam; em documentação, suprima em `.trustscore-allowlist` com justificativa |
 | Sem pasta `evals/` | Não é penalizado; o grupo sai e os pesos redistribuem |
 
 ## Best Practices

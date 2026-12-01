@@ -58,6 +58,13 @@ Penalidade por severidade: `critical` -20, `high` -10, `medium` -3, `low` -1, `i
 | UNSAFE_SHELL | medium | `rm` da raiz ou do home, chmod mundo-inteiro, push com force sem lease | Estreite o caminho, aperte a permissão ou use lease. |
 | GIT_HOOK_BYPASS | low | Skip de hook de commit ou skip de CI | Corrija a falha em vez de pular o check. |
 
+**O que não conta como achado.** A régua pune o padrão perigoso, não o texto que só se parece com ele:
+
+- **Mesma linha, mesma regra:** conta uma vez, mesmo que a linha bata em dois padrões (por exemplo um install global que também fixa a tag latest).
+- **Referência a variável:** em `TOKEN="${API_TOKEN}"`, `"%SECRET%"` ou `"{{ secret }}"` o valor começa com `$`, `%` ou `{`, então não é segredo.
+- **Placeholder e chave de exemplo:** valor com `example`, `placeholder`, `dummy`, `fake`, `redacted`, `changeme`, `your-api-key` ou o mesmo caractere 6+ vezes seguidas (`sk-xxxxxxxx…`). Só o valor é olhado, não o nome da variável. Isso cobre a chave AWS de exemplo da documentação.
+- **Arquivo de teste e fixture:** dentro de `test/`, `tests/`, `__tests__/`, `spec/`, `fixtures/`, `testdata/`, ou com nome `test_*`, `*_test.*`, `*.test.*`, `*.spec.*` ou `conftest.py`, os achados que são dado (`HARDCODED_SECRET`, `DATA_EXFILTRATION`, `PROMPT_INJECTION`, `SYSTEM_PROMPT_LEAK`) viram `low`: aparecem no relatório com a nota "em arquivo de teste: revise à mão", tiram 1 ponto e não bloqueiam. O teste de um guard precisa conter o ataque que o guard recusa. Os padrões que executam (`REMOTE_CODE_EXEC`, `UNSAFE_SHELL`, `SUPPLY_CHAIN`, `GIT_HOOK_BYPASS`) mantêm a severidade, porque o arquivo de teste também roda. O preço é que um segredo real escondido num teste não bloqueia; por isso ele continua listado para revisão.
+
 **Limitação conhecida.** Isto é heurística regex. Padrões óbvios são pegos; payloads ofuscados podem passar. Declare este caveat quando a segurança vier 100.
 
 A allowlist `.trustscore-allowlist` aceita uma linha `path:CODE # justificativa`. Serve para documentação que descreve um padrão, não para código que o usa.
@@ -74,6 +81,7 @@ Peso 30%. Só-nota — não bloqueia.
 | FOLDER_NOT_KEBAB | -15 | Pasta fora de kebab-case `^[a-z0-9]+(-[a-z0-9]+)*$` | Renomeie. Dígito no início é válido. |
 | NAME_FOLDER_MISMATCH | -10 | Frontmatter `name` diferente do nome da pasta | Deixe os dois idênticos. O registry deriva o slug de `name`. |
 | README_IN_SKILL | -10 | Existe `README.md` dentro da pasta da skill | Apague. Skill é para o agente; onboarding humano fica fora do pacote. |
+| EVALS_MISNAMED | -5 | Pasta `evals/` existe sem `evals/cases.json` | Converta os casos para `evals/cases.json` para que eles contem na nota. |
 
 Se `name` estiver ausente, o mismatch não empilha: isso já é `NAME_MISSING` em conteúdo.
 
@@ -87,7 +95,7 @@ Peso 30%. Mistura regra dura (bloqueia) e só-nota.
 
 | Code | Penalty | Blocks | Condition | Fix |
 | --- | --- | --- | --- | --- |
-| FRONTMATTER_MISSING | -15 | sim | Arquivo não abre com um bloco `---` válido | Abra e feche o frontmatter com `---`. |
+| FRONTMATTER_MISSING | -15 | sim | Arquivo não abre com um bloco `---` válido, ou o topo do frontmatter não é um mapeamento `chave: valor` | Abra e feche o frontmatter com `---`. Blocos aninhados mais fundos (listas, `hooks:` do Claude Code) são aceitos e ficam fora da leitura; só `name` e `description` são conferidos. |
 | NAME_MISSING | -15 | sim | Sem campo `name` | Inclua `name` em kebab-case. |
 | DESCRIPTION_MISSING | -15 | sim | Sem campo `description` | Inclua a description em uma linha. |
 | NAME_FORMAT | -15 | sim | `name` não está em kebab-case | Letras minúsculas, dígitos e hífens. Dígito no início é válido. |
@@ -120,7 +128,7 @@ Palavras de trigger alinhadas ao catálogo: `use when`, `use for`, `use this`, `
 | EXAMPLES_MISSING | -5 | não | Sem seção Examples / Exemplos | Considere pares concretos de entrada/saída. |
 | TROUBLESHOOTING_MISSING | -5 | não | Sem seção de error handling / troubleshooting | Considere uma seção de Troubleshooting. |
 | LINES_EXCEEDED | -10 | não | Mais de 500 linhas | Limite do catálogo e do `skill-architect`. Mova material para `references/`. |
-| REFERENCE_BROKEN | -10 cada, no máximo 10 | não | Caminho referido em `references/`, `scripts/`, `assets/`, `templates/` ou `evals/` não existe | Crie o arquivo ou corrija o caminho. Sempre barra para frente. |
+| REFERENCE_BROKEN | -10 cada, no máximo 10 | não | Caminho referido em `references/`, `scripts/`, `assets/`, `templates/` ou `evals/` não existe. Placeholder genérico não conta: `scripts/...`, `assets/` (pasta), `references/<nome>.md`, `*` ou `{}` | Crie o arquivo ou corrija o caminho. Sempre barra para frente. |
 | UNREFERENCED_FILE | -5 cada, no máximo 10 | não | Arquivo em `references/` que o `SKILL.md` nunca menciona | Cite o arquivo ou remova-o do pacote. |
 
 ---
@@ -134,7 +142,7 @@ Procura `evals/cases.json`, aceitando array no topo ou objeto com chave `cases`.
 | Code | Penalty | Condition | Fix |
 | --- | --- | --- | --- |
 | (not applicable) | 0 | Sem pasta `evals/` | Skill só de documentação não é penalizada; o grupo some e os pesos redistribuem. |
-| EVALS_MISNAMED | -100 | Pasta `evals/` existe sem `cases.json` | Renomeie para `evals/cases.json`. |
+| (not applicable) | 0 | Pasta `evals/` sem `cases.json` (evals em outro formato) | O grupo some como no caso acima, para quem escreveu evals não sair pior do que quem não escreveu. O aviso fica em estrutura, como `EVALS_MISNAMED`. |
 | EVALS_UNREADABLE | -100 | JSON não parseia | Corrija a sintaxe. |
 | EVALS_SHAPE | -100 | Nem array nem objeto com `cases` | Use um dos dois formatos aceitos. |
 | EVALS_TOO_FEW | -10 | Menos de 5 casos | Cubra happy path, edge e erro. |
