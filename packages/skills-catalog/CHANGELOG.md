@@ -1,3 +1,18 @@
+## 0.17.24 (2026-12-01)
+
+### 🚀 Features
+
+- **skills-catalog:** break tlc-spec-lean plans before approval ([a716115fa](https://github.com/tech-leads-club/agent-skills/commit/a716115fa))
+
+### 🩹 Fixes
+
+- **skills-catalog:** address review on skill-validator false positives ([bfbffe44e](https://github.com/tech-leads-club/agent-skills/commit/bfbffe44e))
+- **skills-catalog:** cut skill-validator false positives ([01688967a](https://github.com/tech-leads-club/agent-skills/commit/01688967a))
+
+### ❤️ Thank You
+
+- Waldemar Neto @waldemarnt
+
 ## 0.17.23 (2026-11-21)
 
 ### 🩹 Fixes
