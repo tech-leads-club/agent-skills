@@ -199,9 +199,23 @@ SECRET_RES = (
     re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
     rx(
         r"(?i)\b(api[_-]?key|secret|token|password|passwd|credential)\b\s*[:=]\s*",
-        r"['\"][^'\"\s]{12,}['\"]",
+        r"['\"](?![$%{])[^'\"\s]{12,}['\"]",
     ),
 )
+# Placeholders e chaves de exemplo de documentação não são segredo.
+PLACEHOLDER_SECRET_RE = re.compile(
+    r"(?:example|exemplo|placeholder|dummy|fake|redacted|changeme|your[_-]?(?:api[_-]?)?key|seu[_-]?token)"
+    r"|(.)\1{5,}",
+    re.I,
+)
+# Arquivos de teste e fixtures: o achado de segurança vira low (aparece, tira 1 ponto, não bloqueia).
+# Vale só para padrões que são dado (o teste de um guard precisa conter o ataque que ele recusa).
+# Padrões que executam (download no shell, comando destrutivo, install sem pin) mantêm o peso:
+# o arquivo de teste também roda.
+TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs", "fixtures", "__fixtures__", "testdata"}
+TEST_FILE_RE = re.compile(r"^(test_.+|.+_test\.[^.]+|.+\.(test|spec)\.[^.]+|conftest\.py)$", re.I)
+TEST_SEVERITY = "low"
+TEST_RELIEF_CODES = {"HARDCODED_SECRET", "DATA_EXFILTRATION", "PROMPT_INJECTION", "SYSTEM_PROMPT_LEAK"}
 PRIVATE_KEY_MARKER = joined("-----BEGIN ", "PRIVATE ", "KEY-----")
 DATA_EXFIL_RES = (
     rx(r"cat\s+['\"]?\.env['\"]?", flags=re.I),
@@ -428,8 +442,27 @@ def parse_frontmatter(frontmatter_raw: str) -> dict[str, Any]:
             i = j
             continue
 
+        try:
+            data[key] = _parse_nested_mapping(lines, i + 1, j, key_pattern, block_markers)
+        except FrontmatterParseError:
+            # Estrutura mais funda que um nível (listas, hooks do Claude Code): YAML válido que
+            # esta régua não interpreta. Guarda o texto cru; só name e description são lidos.
+            data[key] = "\n".join(lines[i + 1 : j])
+        i = j
+    return data
+
+
+def _parse_nested_mapping(
+    lines: list[str],
+    start: int,
+    end: int,
+    key_pattern: re.Pattern[str],
+    block_markers: set[str],
+) -> dict[str, Any]:
+    if True:
         nested: dict[str, Any] = {}
-        k = i + 1
+        k = start
+        j = end
         while k < j:
             nested_line = lines[k]
             nested_stripped = nested_line.strip()
@@ -451,9 +484,7 @@ def parse_frontmatter(frontmatter_raw: str) -> dict[str, Any]:
                 continue
             nested[child_key] = _parse_scalar(child_raw)
             k += 1
-        data[key] = nested
-        i = j
-    return data
+        return nested
 
 
 def split_frontmatter(text: str) -> tuple[str | None, str]:
@@ -581,6 +612,18 @@ def finding(
     )
 
 
+def is_placeholder_secret(matched: str) -> bool:
+    # Olha só o valor: `your_api_key = "valor-real"` continua sendo segredo.
+    quoted = re.findall(r"['\"]([^'\"]*)['\"]", matched)
+    value = quoted[-1] if quoted else matched
+    return bool(PLACEHOLDER_SECRET_RE.search(value))
+
+
+def is_test_path(rel: str) -> bool:
+    parts = rel.replace("\\", "/").split("/")
+    return any(part.lower() in TEST_DIR_NAMES for part in parts[:-1]) or bool(TEST_FILE_RE.match(parts[-1]))
+
+
 def scan_patterns(
     text: str,
     rel: str,
@@ -596,8 +639,17 @@ def scan_patterns(
     hits: list[Finding] = []
     justification = allowed(allowlist, rel, code)
     matched = False
+    in_test = code in TEST_RELIEF_CODES and is_test_path(rel)
+    effective = TEST_SEVERITY if in_test else severity
+    seen_lines: set[int] = set()
     for pattern in patterns:
         for match in pattern.finditer(text):
+            if code == "HARDCODED_SECRET" and is_placeholder_secret(match.group(0)):
+                continue
+            line = line_of(text, match.start())
+            if line in seen_lines:
+                continue
+            seen_lines.add(line)
             matched = True
             if justification:
                 break
@@ -605,12 +657,12 @@ def scan_patterns(
                 finding(
                     code,
                     group,
-                    SECURITY_PENALTIES[severity],
-                    message,
+                    SECURITY_PENALTIES[effective],
+                    message + (" (em arquivo de teste: revise à mão)" if in_test else ""),
                     fix,
                     path=rel,
-                    line=line_of(text, match.start()),
-                    severity=severity,
+                    line=line,
+                    severity=effective,
                 )
             )
         if justification and matched:
@@ -709,6 +761,18 @@ def estrutura_findings(root: str, entries: list[str], name: str) -> list[Finding
                 path="SKILL.md",
             )
         )
+    evals_dir = os.path.join(root, "evals")
+    if os.path.isdir(evals_dir) and not os.path.isfile(os.path.join(evals_dir, "cases.json")):
+        hits.append(
+            finding(
+                "EVALS_MISNAMED",
+                "estrutura",
+                5,
+                "pasta evals/ existe sem evals/cases.json; os evals não entram na nota",
+                "Converta os casos para evals/cases.json para que eles contem na nota.",
+                path="evals",
+            )
+        )
     readme = [entry for entry in entries if entry.lower() == "readme.md"]
     if readme:
         hits.append(
@@ -761,6 +825,8 @@ def referenced_paths(body: str) -> list[str]:
     unique: list[str] = []
     seen: set[str] = set()
     for item in found:
+        if "..." in item or item.endswith("/") or any(ch in item for ch in "<>*{}"):
+            continue  # placeholder genérico, não um arquivo
         if item not in seen:
             seen.add(item)
             unique.append(item)
@@ -1058,16 +1124,9 @@ def evals_findings(root: str) -> list[Finding] | None:
     cases_path = os.path.join(evals_dir, "cases.json")
     rel = "evals/cases.json"
     if not os.path.isfile(cases_path):
-        return [
-            finding(
-                "EVALS_MISNAMED",
-                "evals",
-                100,
-                "pasta evals/ existe sem evals/cases.json",
-                "Renomeie o arquivo de casos para evals/cases.json.",
-                path="evals",
-            )
-        ]
+        # Evals em outro formato: o grupo sai da conta, como em quem não tem evals.
+        # O aviso para renomear vai no grupo estrutura (EVALS_MISNAMED).
+        return None
 
     text = read_text(cases_path)
     if text is None:
