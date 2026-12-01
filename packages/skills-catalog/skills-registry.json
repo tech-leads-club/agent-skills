@@ -1798,7 +1798,7 @@
     },
     {
       "name": "tlc-spec-lean",
-      "description": "Spec-driven feature work that freezes what must be true and frees how it is built: one human-reviewed plan with EARS criteria, path, entities, interface and one-way doors; then the build, one vertical slice at a time, each committed; then one review by a fresh sub-agent and one fix pass. Use when the user says \"tlc-spec-lean\", \"plan feature\", \"specify feature\", \"build this plan\", or \"review this work\". Do NOT use for standalone design documents unattached to a feature, architecture decomposition analysis, or work that already has a task list or checklist to execute.",
+      "description": "Spec-driven feature work that freezes what must be true and frees how it is built: one human-reviewed plan with EARS criteria, path, entities, interface, one-way doors, what must never happen and the third-party behavior it relies on, broken by a fresh sub-agent before approval; then the build, one vertical slice at a time, each committed; then one review by a fresh sub-agent and one fix pass. Use when the user says \"tlc-spec-lean\", \"plan feature\", \"specify feature\", \"build this plan\", or \"review this work\". Do NOT use for standalone design documents unattached to a feature, architecture decomposition analysis, or work that already has a task list or checklist to execute.",
       "category": "development",
       "path": "(development)/tlc-spec-lean",
       "files": [
@@ -1814,8 +1814,8 @@
         "scripts/validate_plan.py"
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
-      "version": "3.2.0",
-      "contentHash": "788382a643dcb946c6062764e7a5af73995aaf2724357b1c478fa494b1723262"
+      "version": "3.3.0",
+      "contentHash": "3184ffc056bd9788e8aaac7edd2495ab948ad7b21aa3d48487eb83dd1ed68f27"
     },
     {
       "name": "vercel-deploy",

@@ -10,9 +10,6 @@ Artifacts).
 
 ## Before asking anything
 
-- Save the user's request verbatim to `.specs/features/<feature>/request.md` - every sentence, as
-  given, with the captures it came with listed by path. The plan is written from it, and the
-  reviewer reads it from there after the chat is gone.
 - Read `.specs/STATE.md` `## Decisions`. Every `active` `AD-NNN` constrains the shape: conform, or
   append an entry that supersedes it and say why.
 - Open every binding source in full - every capture, frame and state - before the first
@@ -55,10 +52,46 @@ to the builder. A gray area does not become an `Assumptions` row to save a quest
   approves lands in `## Differences from the source` citing that id.
 
 An assumption lands in `## Assumptions` with your default, the rationale and `Confirmed? n`. `y`
-means a human said so.
+means a human said so, so a `y` needs a quoted reply in `## Answers` behind it. An `n` row is a question not yet asked: name it on the `**Open questions:**` line and
+ask it, your default as the recommendation, in the message that presents the plan - a user approves
+what they were asked, not a row they scrolled past. No `n` row survives the approval: each becomes
+`y`, answered or delegated, or moves to `Out of scope`.
 
-Each answer goes into the plan in the turn it arrives - a criterion, an `Assumptions` row with `y`,
-or an `AD-NNN` - not at the end of the conversation: a compaction keeps the file, not the chat.
+Each answer goes into the plan in the turn it arrives, twice: the user's words, verbatim, under
+`## Answers`, and what they change - a criterion, an `Assumptions` row with `y`, or an `AD-NNN`.
+Each clause of a reply - a rule, a code, a refusal, a value - is carried by a criterion named on its
+`## Answers` line; a clause no criterion carries is a gap, never a summary. The reviewer reads the
+quotes, not your reading of them. A compaction keeps the file, not the chat.
+
+**Ask what must never happen.** Once per plan, before the criteria, ask "what must never happen?"
+with your own list as the recommendation: harm to a user (an email they should not get, access they
+should not have, data lost), to the business (a charge, a token another job needs, a vendor's ban),
+to a third party. Each item is a `## Must never` row with the mechanism that prevents it - a guard
+in the tested layer, a constraint, a `Landing` door - and the criterion whose test fails if the
+mechanism is gone. A harm with no mechanism is a question, not a row. `None - user: "<their words>"`
+only when the user said nothing can go wrong.
+
+## Verify what the outside does
+
+A plan that calls a third party rests on how that party behaves, and a behaviour nobody checked is
+what a review finds last. List in `## External behavior` each one the plan relies on: what a call
+does and what it does besides - an email, a notification, access granted, a record created
+elsewhere; what a read hides or pages away; what a repeat, a retry or a call on a removed record
+does; the rate limit and who else spends the token. Each row says how it is known:
+
+| Verified by | Means |
+| --- | --- |
+| `sandbox` | you made the call in a sandbox and saw the result - date it |
+| `test` | a test in the repo exercises the real behaviour (vendor test mode, a contract test) |
+| `production` | a read-only observation of production data - date it |
+| `doc` | the vendor's reference says so - link it |
+| `vendor support` | the vendor said so in writing - quote it |
+| `assumed` | nobody checked |
+
+A doc or a support answer covers what the vendor promises; what a call does besides is seen in a
+sandbox. An `assumed` row is settled before the plan is presented: a spike - the sandbox call, a
+throwaway script - turns it into `sandbox`; when you cannot run one, it is an open question marked
+`blocks`, and the plan waits on it. `None - <why no third party is touched>` is complete.
 
 ## Walk the surfaces
 
@@ -70,7 +103,8 @@ decide. There is no table for it in the plan.
 | --- | --- |
 | a screen or view | empty, loading, error and unauthorised states; ordering of content; the window widths it must work at - the captures' sizes, or asked when no capture settles it; what a long list or a wide table does - what scrolls and what stays in view; what a destructive action confirms; what each control does when used - who acts, which control, what the page shows afterwards |
 | an API or webhook | response shape, error shape with its codes, who may call it, versioning, rate limit behaviour |
-| a command or scheduled task | output format, every flag and its default, exit codes, what it prints when it fails halfway |
+| a command or scheduled task | output format, every flag and its default, exit codes, what it prints when it fails halfway; how it is stopped mid-run and what that leaves; the shared resources it can starve - an API token, a rate limit, a queue, a pool - and who else spends them; what a rerun or a restart after a partial run does a second time; two copies running at once; the first run's volume - the backlog it sweeps on day one - and who receives it |
+| a write to a third-party system | what else the call does (emails, notifications, access granted); what a repeat does; what the vendor's reads hide afterwards; what state the record is in when the vendor or a person changes it later - each is an `## External behavior` row |
 | a document or copy | structure, tone, depth, what the reader does next |
 | a collection being organised | grouping, naming, ordering, duplicates, the exception that does not fit |
 
@@ -149,8 +183,8 @@ boundary, or the input where an implementation fitted to the obvious sample brea
 criterion. Split it: the behaviour is the criterion, the target goes to observability.
 
 **A guarantee that something will not happen needs a mechanism.** "A retry does not create a second
-subscription" points at the code that enforces it, or becomes a `Landing` door. Without one it is
-a question.
+subscription" points at the code that enforces it, or becomes a `Landing` door, and is a
+`## Must never` row. Without one it is a question.
 
 # What is being built
 
@@ -179,14 +213,21 @@ true through the build.
 line, `New: <entities and relations this adds>` (`New: nothing - read only` is complete). No
 attribute blocks. `Data: none - <why>` when nothing stored is touched.
 
-**States**, only when an entity or a screen moves through states: a `stateDiagram-v2` with each
+**States**, when an entity or a screen moves through states: a `stateDiagram-v2` with each
 transition and what triggers it. A missing transition shows in a drawing where it hides in a list
-of criteria.
+of criteria. An entity the feature reads and does not own - a membership, an attendance, a
+subscription a third party holds - is drawn too when the feature decides on its state: every state
+its owner can put it in, the ones its API hides included, and the transitions someone else
+triggers - removed, re-added, cancelled, refunded. With `## External behavior` rows and nothing that
+moves through states, write `States: none - <why>`.
 
 **Changes underneath.** A table of what already exists and changes: a domain term that changes
 meaning (name who branches on it today), stored data (backfill, migrate on read, or nothing), and
 each reader that will see the new data. Each reader named gets a criterion or an `Out of scope`
-row.
+row. Code this changes that something else calls - a method, a class, a schema, a serializer, a job
+argument - is a `shared code` row: grep for it and name every caller; each caller gets a criterion
+or an `Out of scope` row. `none - nothing existing changes` is complete; a missing row is a grep
+nobody ran.
 
 When stored data changes, the `erDiagram` also carries the one-way constraints `Landing` settled.
 
@@ -221,6 +262,53 @@ nowhere is the requirement that goes missing, and nobody downstream reads the re
 Every unresolved decision is a criterion, an `Assumptions` row, or an open question marked
 `blocks`, `blocks go-live` or `open`.
 
+## Break the plan
+
+A plan with a write to a third-party system or a `Landing` door is broken before a human reads it.
+The author cannot see the gap it left, and a reader who finds it after approval costs a build. Start
+a fresh sub-agent - never yourself, never one from an earlier round - with the prompt below, filled
+in and with nothing of your own added.
+
+```
+Try to BREAK a feature plan before it is built. Someone else wrote it for <repository path>
+(branch <branch>); it is not approved. The user's request is quoted at the end
+and the plan is .specs/features/<feature>/plan.md. Read both, and the code the plan names.
+
+Find how, built exactly as written, it would harm a user, the business or a third party, or fail
+to deliver what the request asks. Look hardest where plans go wrong:
+- a third-party behaviour the plan relies on that nobody verified, or that changes in a state the
+  plan did not consider;
+- a harm `## Must never` does not list, or a mechanism there that does not hold on every path;
+- running it: stopped mid-run, restarted, two copies at once, the first run's volume, a shared
+  token or rate limit it can starve;
+- a state of an external entity it reads that the plan does not draw - removed, re-added,
+  cancelled, hidden from the API;
+- existing code the plan changes and a caller it does not name.
+
+Return ONLY findings that are critical (harm to a user, data lost, access granted or removed
+wrongly, a one-way door shut the wrong way, the request not delivered) or high-impact (an outcome
+the plan promises that fails in a plausible case). No nits, no style, no "add tests", no restating
+the plan. For each: the scenario step by step, the line of the plan it breaks, and the evidence -
+file:line, the doc, or what you ran. "Nothing critical" is a valid answer.
+
+Change nothing: no file, no commit, no write to any external system. Reply with
+`critical: <n>, high: <n>` on the first line, then the findings.
+
+The user's request:
+<verbatim>
+```
+
+Each critical finding changes the plan - a criterion, a `Must never` row, an `External behavior`
+row, a door - or becomes a question for the user, asked with the others. A high one does the same,
+or stays with your reason on the round's line. Run `validate_plan.py` again. Record the round as it
+returns:
+
+`**Break the plan:** round 1 - critical: 2 - <one line each, and what changed>`
+
+One round, before the questions are asked, and no second: what it leaves open goes to the user as
+a question with the others. With no third-party write and no door, the line reads
+`not owed - <why>`. This is not the review: that still runs after the build ([review.md](review.md)).
+
 ## Template: `.specs/features/<feature>/plan.md`
 
 `````markdown
@@ -230,6 +318,7 @@ Every unresolved decision is a criterion, an `Assumptions` row, or an open quest
 **Settled mid-build:** <what the user settles while it is built, in their words; or none>
 **Review:** <written when the review is sent - sent at <HEAD short hash>>
 **Fix pass:** <written when the fix pass is made - done - <what it changed, or no changes needed>>
+**Break the plan:** <written when the round returns - round 1 - critical: <n> - <what changed>; or not owed - <why>>
 
 ## Problem
 
@@ -237,6 +326,18 @@ Every unresolved decision is a criterion, an `Assumptions` row, or an open quest
 the source gives, or a note that it gives none.>
 
 <What is different for a user when this ships.>
+
+## Must never
+
+| Must never | Mechanism | Criterion |
+| --- | --- | --- |
+| <the harm, as the user said it> | <the guard, constraint or door that prevents it> | <the criterion whose test fails without it> |
+
+## External behavior
+
+| Behavior relied on | Verified by | Evidence |
+| --- | --- | --- |
+| <what the third party does, or does besides> | <sandbox / test / production / doc / vendor support / assumed> | <date and what ran, the link, the quote; for assumed, the `blocks` question> |
 
 ## Shape
 
@@ -262,6 +363,7 @@ sequenceDiagram
 | domain | `<Name>` meant <x>, now means <y> - <who branches on it today> |
 | stored data | <backfill now / migrate on read / nothing to migrate> |
 | readers | <screen or job that shows the new data> |
+| shared code | `<Class#method>` <what changes> - callers (`grep -rn "<name>"`): `<path>`, `<path>`; or none - nothing existing changes |
 
 ```mermaid
 erDiagram
@@ -271,7 +373,7 @@ erDiagram
 New: <entities and relations this adds, or `nothing - read only`>. One-way constraints: <field>
 unique (door <n>).
 
-<Only when something moves through states:>
+<When something moves through states, an external entity it reads included; or `States: none - <why>`:>
 
 ```mermaid
 stateDiagram-v2
@@ -320,6 +422,11 @@ stateDiagram-v2
 
 **Open questions:** none - all resolved or logged above.
 
+## Answers
+
+- Q<n> <the question, in a few words>: "<the user's reply, verbatim>" - criteria <n, n> / AD-NNN / Assumptions / Out of scope
+<or: none - no question was asked>
+
 ## Differences from the source
 
 <Only when a source binds. Every way the product departs from what the source draws, each one
@@ -341,7 +448,8 @@ approved by the user.>
 ## Then confirm
 
 Present the plan and stop: this is the one default stop for a human. Name `Shape`, any `Landing`
-door with a live alternative, and anything that changes existing data or a consumed contract.
+door with a live alternative, anything that changes existing data or a consumed contract, and what
+the break round changed.
 Answers to your questions are not the approval: they change the plan, so write them in, present
 the plan that holds them, and stop again - do not offer to start building once they arrive, and
 never quote them on the `**Approved**:` line. When the user approves, write

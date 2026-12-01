@@ -1,6 +1,7 @@
 # Dunning on failed charge
 
 **Approved**: 2026-10-23 - user: "approved, go ahead"
+**Break the plan:** round 1 - critical: 1 - a replay racing the first delivery suspends twice; the unique index became door 2
 
 ## Problem
 
@@ -9,6 +10,21 @@ which took 11 days on the last three cases. Support absorbs the refund argument 
 learns that paying is optional.
 
 When this ships, a failed charge suspends access within one billing cycle and the member sees why.
+
+## Must never
+
+| Must never | Mechanism | Criterion |
+| --- | --- | --- |
+| suspend a member twice for one failed charge | unique index on `provider_delivery_id` (door 2) | 5 |
+| change a subscription on a request the provider did not sign | `Webhooks::Verifier` runs before `Webhooks::Ingest` | 7 |
+
+## External behavior
+
+| Behavior relied on | Verified by | Evidence |
+| --- | --- | --- |
+| the provider retries a delivery until it gets a 2xx | doc | provider webhook reference, "Retries" |
+| the provider retries a charge 3 times before it reports a failure | vendor support | support ticket 2026-10-20: "three attempts, then charge.failed" |
+| a replayed delivery carries the same delivery id | sandbox | replayed delivery 2026-10-21, same `id` both times |
 
 ## Shape
 
@@ -42,6 +58,7 @@ sequenceDiagram
 | --- | --- |
 | domain | new term: `Suspended` - a subscription whose last charge failed and whose access is revoked, lives in `Billing` |
 | domain | existing term: `Active` meant "has a subscription row", now means "has a subscription row and the last charge succeeded" - `AccessPolicy#grant?` and the admin index branch on it today |
+| shared code | `AccessPolicy#grant?` gains the `Suspended` branch - callers (`grep -rn "grant?"`): `app/controllers/concerns/paid_access.rb`, `app/views/admin/members/index.html.erb` |
 | stored data | backfill now: every existing row gets `active`; the unique index runs against 40k delivery rows and fails if a duplicate already exists, so dedup the table first |
 
 ```mermaid
@@ -52,6 +69,13 @@ erDiagram
 
 New: `WebhookDelivery` and its link to `Subscription`. One-way constraints: `provider_delivery_id` unique (door 2), `status` not null with `suspended`
 in the enum (door 1).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Active
+    Active --> Suspended : provider reports a failed charge
+    Suspended --> Active : provider reports a paid charge
+```
 
 ## Surface
 
@@ -109,6 +133,10 @@ Replay of a delivery is a no-op; a payload without a subscription id or a valid 
 | Status for a member who was never charged | stays `Active` | absence of a charge is not a failure | y |
 
 **Open questions:** none - all resolved or logged above.
+
+## Answers
+
+- Q1 replayed delivery: "Suspend once; a replay changes nothing." - criteria 3, 4
 
 ## Sources
 

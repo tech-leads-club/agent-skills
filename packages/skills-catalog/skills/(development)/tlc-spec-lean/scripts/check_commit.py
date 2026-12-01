@@ -28,8 +28,7 @@ After a passing message it prints what the run still owes, because a command's o
 agent after a compaction, where a rule it read hours earlier may not:
   - untracked files outside .specs/ - not in any commit; the build ends with a clean tree (rule 4),
     so commit them, delete them, or ignore them. Browser and test tools leave output behind.
-  - per feature with an approved plan.md - or a request.md and no plan.md, when the change skipped
-    the plan - the next step its lines show: send the review, wait for it, make the one fix pass,
+  - per feature with an approved plan.md, the next step its lines show: send the review, wait for it, make the one fix pass,
     or report. The `**Fix pass:**` line, not a later commit, says the fix pass happened, so a
     review that needs no change closes too.
 
@@ -130,8 +129,8 @@ def plan_lines(path):
 def next_steps(root):
     """(feature, what follows) for each feature whose run has started and is not reported yet.
 
-    The run's lines live in plan.md once it is approved, or in request.md when the change skipped
-    the plan. A plan.md not yet approved owes no build step.
+    The run's lines live in plan.md once it is approved. A plan.md not yet approved owes no build step;
+    a change that skipped the plan has no lines to read.
     """
     base = os.path.join(root, ".specs", "features")
     if not os.path.isdir(base):
@@ -139,14 +138,10 @@ def next_steps(root):
     out = []
     for name in sorted(os.listdir(base)):
         plan = os.path.join(base, name, "plan.md")
-        request = os.path.join(base, name, "request.md")
-        if os.path.isfile(plan):
-            lines, where = plan_lines(plan), "plan.md"
-            if not any(APPROVED_RE.match(s) for s in lines):
-                continue
-        elif os.path.isfile(request):
-            lines, where = plan_lines(request), "request.md"
-        else:
+        if not os.path.isfile(plan):
+            continue
+        lines, where = plan_lines(plan), "plan.md"
+        if not any(APPROVED_RE.match(s) for s in lines):
             continue
         sent = next((REVIEW_SENT_RE.match(s) for s in lines if REVIEW_SENT_RE.match(s)), None)
         fixed = any(FIX_DONE_RE.match(s) for s in lines)
