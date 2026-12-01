@@ -1,8 +1,7 @@
 # Memory
 
-Decisions that constrain future features outlive a session in `.specs/STATE.md`. The user's
-request is in the feature's `request.md`. Where a feature stopped is in its `plan.md` lines - in
-`request.md`'s, when the change skipped the plan - and in git.
+Decisions that constrain future features outlive a session in `.specs/STATE.md`. Where a feature
+stopped is in its `plan.md` lines and in git.
 
 ## `.specs/STATE.md`
 
@@ -32,14 +31,12 @@ old row's status to `superseded by AD-NNN`) and say why.
 ## Resuming work - a new session, or after a compaction
 
 A compaction is a resume: the summary keeps the task and drops the rules. Re-read `SKILL.md` and the
-reference for the phase the files show, then `.specs/STATE.md`, the feature's `request.md` and
-its `plan.md`, and
+reference for the phase the files show, then `.specs/STATE.md` and the feature's `plan.md`, and
 reconcile them against git: the commits are fact; a note written before a crash is intent. After a
 compaction in the middle of a run, continue when the files and git agree, and stop only on a
 conflict. In a new session, propose the next step before writing code.
 
-Where the files put you - the first row that holds; the lines are in `plan.md`, or in `request.md`
-when there is no plan:
+Where the files put you - the first row that holds:
 
 | The files show | Next |
 | --- | --- |

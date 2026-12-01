@@ -22,7 +22,10 @@ The failures it exists to catch are the ones that make a plan lie rather than in
     and then misleads the next reader with the authority of a written diagram;
   - a `Surface` row with no statuses, since the statuses are the outcomes the build has to
     produce and the review checks;
-  - a departure from a binding source the user never approved.
+  - a departure from a binding source the user never approved;
+  - a harm the plan promises never to cause with no mechanism or no criterion behind it;
+  - a third-party behaviour the plan relies on that nobody checked and nobody is asked about;
+  - a plan with a one-way door presented before anyone tried to break it.
 
 Pure standard library, zero dependencies. Operates only on the plan.md markdown
 artifact - never on the target codebase - so it stays stack-agnostic.
@@ -61,6 +64,16 @@ What it checks:
   ERROR  - a capture under captures/ that the plan does not show as an image (`![..](captures/..)`)
   WARN   - a path hop, or a flowchart node, naming a module marked neither existing
            nor as a Landing door
+  ERROR  - a Must never row with no mechanism, or a Criterion cell citing no criterion the plan has
+  ERROR  - Must never with no rows and no `None - user: "<their words>"`
+  ERROR  - an External behavior row whose Verified by is not sandbox, test, production, doc,
+           vendor support or assumed, or whose Evidence is blank
+  ERROR  - an `assumed` External behavior row while no open question is marked `blocks`
+  ERROR  - External behavior with no rows and no `None - <why>`
+  ERROR  - a Changes underneath table with no `shared code` row
+  ERROR  - no `**Break the plan:**` line; one with no round; more than one round; a round with
+           critical findings and no word on what changed; or `not owed` while Landing has a door
+  WARN   - External behavior rows and no stateDiagram-v2, nor `States: none - <why>`, in Shape
 
 Usage:
   python3 <skill-dir>/scripts/validate_plan.py [target] [--root DIR] [--strict]
@@ -90,6 +103,9 @@ REQUIRED_SECTIONS = [
     ("Criteria", "User Stories"),
     ("Out of scope", "Out of Scope"),
     ("Assumptions", "Assumptions & Open Questions"),
+    ("Must never",),
+    ("External behavior", "External behaviour"),
+    ("Answers",),
 ]
 ADVISORY_SECTIONS = ["Sources"]
 DIFFERENCES = ("Differences from the source", "Differences")
@@ -118,6 +134,17 @@ VAGUE_RE = re.compile(
 HEADER_CELL_RE = re.compile(
     r"^(assumption|#|id|kind|criterion|slice|set|check|front|decision|excluded)\b", re.IGNORECASE
 )
+
+VERIFIED_RE = re.compile(r"^\W*(sandbox|tests?|production|docs?|vendor support|assumed)\b", re.IGNORECASE)
+ASSUMED_RE = re.compile(r"^\W*assumed\b", re.IGNORECASE)
+BLOCKS_RE = re.compile(r"\bblocks\b", re.IGNORECASE)
+CRITERION_ID_RE = re.compile(r"^\s*(\d+[a-z]?)\.\s", re.IGNORECASE)
+CITED_ID_RE = re.compile(r"\b(\d+[a-z]?)\b", re.IGNORECASE)
+BREAK_LINE_RE = re.compile(r"^\*{0,2}\s*Break the plan\s*:?\s*\*{0,2}\s*:?\s*(.*)$", re.IGNORECASE)
+ROUND_RE = re.compile(r"\bround\s+\d+", re.IGNORECASE)
+NO_CRITICAL_RE = re.compile(r"\b(no|nothing|0|zero)\s+critical\b|\bcritical\s*:\s*0\b", re.IGNORECASE)
+NOT_OWED_RE = re.compile(r"^\W*not owed\b", re.IGNORECASE)
+STATES_NONE_RE = re.compile(r"^\W*States\W*:?\s*none\b", re.IGNORECASE)
 
 # `Entity { string name }` in an erDiagram is the columns-and-types syntax, which is
 # precisely the reversible detail this artifact keeps out.
@@ -551,6 +578,123 @@ def check_differences(lines, plan_path):
     return errors
 
 
+def criterion_ids(lines):
+    """Every criterion number under Criteria, letter suffixes included (`4a`)."""
+    crit = section_bounds(lines, ("Criteria", "User Stories"))
+    if not crit:
+        return set()
+    return {m.group(1).lower() for i in range(*crit) for m in [CRITERION_ID_RE.match(lines[i])] if m}
+
+
+def check_must_never(lines):
+    """A harm the plan promises never to cause holds only through a mechanism, and only a test that
+    fails without the mechanism shows it holds. A row with either cell empty is a hope."""
+    bounds = section_bounds(lines, "Must never")
+    if bounds is None:
+        return []
+    errors = []
+    body = [lines[i].strip() for i in range(*bounds) if lines[i].strip()]
+    rows = [r for r in first_table(lines, bounds) if split_row(r)[0] and not PLACEHOLDER_RE.match(split_row(r)[0])]
+    if not rows:
+        if not any(NONE_RE.search(x) and USER_QUOTE_RE.search(x) for x in body):
+            errors.append(
+                "Must never has no rows - ask the user what must never happen; `None - user: \"<their words>\"` "
+                "only when they said nothing can"
+            )
+        return errors
+    ids = criterion_ids(lines)
+    for r in rows:
+        cells = split_row(r)
+        harm = cells[0][:40]
+        mechanism = cells[1] if len(cells) > 1 else ""
+        criterion = cells[2] if len(cells) > 2 else ""
+        if not mechanism or PLACEHOLDER_RE.match(mechanism):
+            errors.append(f"Must never '{harm}': no mechanism - name the guard, constraint or door that prevents it, "
+                          "or ask it as a question")
+        cited = [c.lower() for c in CITED_ID_RE.findall(criterion)]
+        if not cited or PLACEHOLDER_RE.match(criterion):
+            errors.append(f"Must never '{harm}': cites no criterion - name the one whose test fails without the mechanism")
+        elif not any(c in ids for c in cited):
+            errors.append(f"Must never '{harm}': cites criterion {', '.join(cited)}, which Criteria does not hold")
+    return errors
+
+
+def check_external(lines):
+    """Each third-party behaviour the plan rests on says how it is known. An assumed one is settled
+    before approval: a spike turns it into `sandbox`, or a `blocks` question holds the plan.
+    Returns (errors, whether the section has rows)."""
+    bounds = section_bounds(lines, ("External behavior", "External behaviour"))
+    if bounds is None:
+        return [], False
+    errors = []
+    body = [lines[i].strip() for i in range(*bounds) if lines[i].strip()]
+    rows = [r for r in first_table(lines, bounds) if split_row(r)[0] and not PLACEHOLDER_RE.match(split_row(r)[0])]
+    if not rows:
+        if not any(NONE_RE.search(x) for x in body):
+            errors.append("External behavior has no rows and does not state `None - <why no third party is touched>`")
+        return errors, False
+    assumed = []
+    for r in rows:
+        cells = split_row(r)
+        behavior = cells[0][:40]
+        verified = cells[1] if len(cells) > 1 else ""
+        evidence = cells[2] if len(cells) > 2 else ""
+        if not VERIFIED_RE.match(verified):
+            errors.append(f"External behavior '{behavior}': Verified by is '{verified[:20]}' - write sandbox, test, "
+                          "production, doc, vendor support or assumed")
+            continue
+        if not evidence or PLACEHOLDER_RE.match(evidence):
+            errors.append(f"External behavior '{behavior}': no evidence - the date and what ran, the link, the quote, "
+                          "or for assumed the `blocks` question")
+        if ASSUMED_RE.match(verified):
+            assumed.append(behavior)
+    if assumed:
+        ab = section_bounds(lines, ("Assumptions", "Assumptions & Open Questions"))
+        oq = " ".join(lines[i] for i in range(*ab)) if ab else ""
+        oq = oq[oq.lower().find("open questions"):] if "open questions" in oq.lower() else ""
+        if not BLOCKS_RE.search(oq):
+            for behavior in assumed:
+                errors.append(f"External behavior '{behavior}' is assumed and no open question is marked `blocks` - run "
+                              "a spike and write what it showed, or ask it as a `blocks` question")
+    return errors, True
+
+
+def changes_underneath_rows(lines, shape):
+    """The first cells of the first table after the `Changes underneath` label in Shape."""
+    for i in range(*shape):
+        if CHANGES_RE.search(lines[i]):
+            return [split_row(r)[0].lower() for r in first_table(lines, (i + 1, shape[1]))]
+    return None
+
+
+def check_break(raw, landing_has_doors):
+    """A plan with a one-way door is broken by a fresh reader before a human approves it, in one round.
+    The line records it; without it, nobody tried."""
+    line = next((m.group(1).strip() for m in (BREAK_LINE_RE.match(x.strip()) for x in raw) if m), None)
+    if line is None:
+        return ["no `**Break the plan:**` line - run the break round and record it, or write "
+                "`not owed - <why>` when there is no third-party write and no door"]
+    if not line or PLACEHOLDER_RE.match(line):
+        return ["`**Break the plan:**` is still the template placeholder - no round has run"]
+    if NOT_OWED_RE.match(line):
+        if landing_has_doors:
+            return ["`**Break the plan:**` reads not owed, but Landing has a one-way door - a door owes the break round"]
+        return []
+    rounds = list(ROUND_RE.finditer(line))
+    if not rounds:
+        return ["`**Break the plan:**` names no round - write `round 1 - critical: <n> - <what changed>`"]
+    if len(rounds) > 1:
+        return [f"`**Break the plan:**` records {len(rounds)} rounds - there is one, before the questions; "
+                "what it leaves open goes to the user as a question"]
+    for i, r in enumerate(rounds):
+        seg = line[r.start(): rounds[i + 1].start() if i + 1 < len(rounds) else len(line)]
+        crit = re.search(r"critical\s*:\s*(\d+)\s*-?\s*(.*)", seg, re.IGNORECASE)
+        if crit and int(crit.group(1)) > 0 and len(crit.group(2).strip(" ;-")) < 8:
+            return [f"`**Break the plan:**` {r.group(0)} has a critical finding but says nothing about what changed "
+                    "or which question it became"]
+    return []
+
+
 def check_file(path):
     with open(path, "r", encoding="utf-8") as f:
         raw = f.read().splitlines()
@@ -569,6 +713,30 @@ def check_file(path):
         label = re.compile(r"^\**" + re.escape(name) + r"\**\s*:", re.IGNORECASE)
         if section_bounds(lines, name) is None and not any(label.match(ln.strip()) for ln in lines):
             warnings.append(f"no {name} section - 'nothing' is a valid answer, a missing section is not")
+
+    # Answers: each reply quoted, and each pointing at what carries it.
+    b = present.get("Answers")
+    if b is not None:
+        body = [ln.strip() for ln in lines[b[0]:b[1]] if ln.strip().startswith("-")]
+        for ln in body:
+            if re.match(r"^-\s*none\b", ln, re.IGNORECASE):
+                continue
+            if not re.search(r'["\u201c].+["\u201d]', ln):
+                errors.append(f"## Answers line has no quoted reply: {ln[:80]}")
+            elif not re.search(r"criteri|AD-\d|Assumptions|Out of scope", ln, re.IGNORECASE):
+                errors.append(f"## Answers line names nothing that carries it (criteria, AD-NNN, Assumptions, Out of scope): {ln[:80]}")
+
+    # A y says a human confirmed it, so some quoted reply has to stand behind it.
+    ab = present.get("Assumptions")
+    quoted = b is not None and any(ln.strip().startswith("-") and re.search(r'["\u201c].+["\u201d]', ln)
+                                   for ln in lines[b[0]:b[1]])
+    if ab and not quoted:
+        for r in first_table(lines, ab):
+            cells = split_row(r)
+            if len(cells) >= 4 and cells[0] and not PLACEHOLDER_RE.match(cells[0]) \
+                    and re.match(r"^\W*y(es)?\b", cells[3], re.IGNORECASE):
+                errors.append(f"assumption '{cells[0][:40]}' is Confirmed y and ## Answers quotes no reply - "
+                              f"y means the user said so: ask it (n) and quote the answer, or the delegation")
 
     # --- what must be true ---
 
@@ -597,6 +765,19 @@ def check_file(path):
             warnings.append("Assumptions table still contains template placeholder rows")
         oq = [lines[i] for i in range(*b) if "open questions" in lines[i].lower()]
         oq_clean = re.sub(r"[*_]", "", " ".join(oq)).lower()
+        unconfirmed = []
+        for r in first_table(lines, b):
+            cells = split_row(r)
+            if len(cells) >= 4 and cells[0] and not PLACEHOLDER_RE.match(cells[0]) \
+                    and re.match(r"^\W*n(o)?\b", cells[3], re.IGNORECASE):
+                unconfirmed.append(cells[0])
+        approved = any(re.match(r"^\**\s*Approved\s*\**\s*:", ln.strip(), re.IGNORECASE) and
+                       re.search(r"\d{4}-\d{2}-\d{2}", ln) for ln in lines)
+        for a in unconfirmed:
+            if approved:
+                errors.append(f"assumption '{a[:40]}' is still Confirmed n after the approval - it was never asked")
+            elif re.search(r"open questions.*:\s*none", oq_clean):
+                errors.append(f"assumption '{a[:40]}' is Confirmed n but Open questions reads none - name it there and ask it")
         if not oq:
             warnings.append("no 'Open questions:' line in the Assumptions section")
         elif not re.search(r"open questions.*:\s*none", oq_clean):
@@ -607,6 +788,10 @@ def check_file(path):
     errors += check_unbound_captures(lines, path, binding)
     if binding:
         errors += check_differences(lines, path)
+
+    errors += check_must_never(lines)
+    e, external_rows = check_external(lines)
+    errors += e
 
     # --- what is being built ---
 
@@ -647,7 +832,7 @@ def check_file(path):
                 "Surface has no Who column - who may call each route, and what the rest get back, "
                 "is part of the signature"
             )
-        for r in rows:
+        for r in first_table(lines, b):
             cells = split_row(r)
             if not cells or not cells[0] or PLACEHOLDER_RE.match(cells[0]):
                 continue
@@ -698,6 +883,9 @@ def check_file(path):
                     errors.append(f"Landing '{cells[0][:40]}': no literal shape - the next person copies this")
                 if not cells[2] or PLACEHOLDER_RE.match(cells[2]):
                     errors.append(f"Landing '{cells[0][:40]}': no rejected alternative named")
+    landing_has_doors = bool(land) and any(
+        split_row(r)[0] and not PLACEHOLDER_RE.match(split_row(r)[0]) for r in first_table(lines, land))
+    errors += check_break(raw, landing_has_doors)
 
     # Shape: what changes underneath is a sweep, so a missing part is a sweep nobody did.
     if shape:
@@ -707,6 +895,23 @@ def check_file(path):
                 "Shape has no `Changes underneath` part - name what already exists and changes, "
                 "even to say nothing does"
             )
+        else:
+            fronts = changes_underneath_rows(lines, shape)
+            if fronts is not None and not any(f.startswith("shared code") for f in fronts):
+                errors.append(
+                    "Changes underneath has no `shared code` row - grep each method, class or schema this "
+                    "changes and name every caller, or write `none - nothing existing changes`"
+                )
+
+        # An external entity's states hide where a list of criteria cannot show them.
+        if external_rows:
+            kinds = [b[1] for b in mermaid_blocks(raw_lines(path), shape)]
+            if "stateDiagram-v2" not in kinds and "stateDiagram" not in kinds and not any(
+                    STATES_NONE_RE.match(x) for x in body):
+                warnings.append(
+                    "External behavior has rows but Shape draws no states - draw a stateDiagram-v2 of the "
+                    "external entities it reads (removed, re-added, cancelled, hidden), or `States: none - <why>`"
+                )
 
         # A module that neither exists nor is created by a door is placement, which this
         # artifact leaves to the diff. Naming one here is how the catalogue creeps back.
