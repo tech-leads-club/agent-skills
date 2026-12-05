@@ -1818,6 +1818,21 @@
       "contentHash": "3184ffc056bd9788e8aaac7edd2495ab948ad7b21aa3d48487eb83dd1ed68f27"
     },
     {
+      "name": "tlc-tickets",
+      "description": "Turns an artifact (design doc, spec, plan, PRD, or a conversation) into tickets for the team board (Linear, Jira, GitHub Issues). Finds the vertical slices, shows the files each one touches, which slices share files and how big the pull request of each grouping would be, lets the person choose how to group them, then writes each ticket as a snapshot of intent (problem, criteria, limits, quoted decisions) at the depth whoever picks it up needs, and creates them on the board through a connected MCP after a yes. Use when the user says \"tlc-tickets\", \"create tickets\", \"break this into tickets\", \"tickets for the board\", \"write the issue for an agent\", \"cria os tickets\", \"quebra em tickets\", \"tickets pro board\", or names Linear, Jira or GitHub Issues as where the work goes. Do NOT use for the internal task list of a build (use the Tasks phase of tlc-spec-driven or the slices of tlc-spec-lean), for writing the spec or design itself, or for updating, moving or closing tickets that already exist.",
+      "category": "development",
+      "path": "(development)/tlc-tickets",
+      "files": [
+        "SKILL.md",
+        "references/sizing.md",
+        "references/ticket.md",
+        "scripts/validate_tickets.py"
+      ],
+      "author": "Tech Leads Club - github.com/tech-leads-club",
+      "version": "1.1.1",
+      "contentHash": "34a818de8f0a94435459de5a42ca35a9fd055a94dd0c67deae9959b6c5856c8c"
+    },
+    {
       "name": "vercel-deploy",
       "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\". Do NOT use for deploying to Netlify, Cloudflare, or Render (use their respective skills).",
       "category": "cloud",
