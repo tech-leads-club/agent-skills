@@ -1,3 +1,18 @@
+## 0.17.25 (2026-12-05)
+
+### 🚀 Features
+
+- **skills-catalog:** add tlc-tickets skill ([73f8ec983](https://github.com/tech-leads-club/agent-skills/commit/73f8ec983))
+
+### 🩹 Fixes
+
+- **skills-catalog:** accept short quotes and nested attributions in tlc-tickets ([4d00f330f](https://github.com/tech-leads-club/agent-skills/commit/4d00f330f))
+- **skills-catalog:** shorten tlc-tickets description ([c6120a2ac](https://github.com/tech-leads-club/agent-skills/commit/c6120a2ac))
+
+### ❤️ Thank You
+
+- Waldemar Neto @waldemarnt
+
 ## 0.17.24 (2026-12-01)
 
 ### 🚀 Features
