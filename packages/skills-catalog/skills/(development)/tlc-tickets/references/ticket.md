@@ -20,7 +20,7 @@ Write the ticket in the person's language, with the domain terms the project's g
 # T1 · Outcome in the user's terms
 
 **Source:** https://github.com/acme/erp/blob/a1b2c3d/docs/stock-map.md#s1-item-warehouse-map @ a1b2c3d · confirmed by Ana (PM), 2026-12-04
-**Level:** 1 Decided
+**Level:** 2 Ready for agent
 **Size:** ~450 lines with tests (estimate; team's usual ~420)
 **Depends on:** none
 
@@ -64,7 +64,7 @@ Field notes:
   - Optional feature: `WHERE <feature is present>, the system SHALL ...` (`ONDE ...`)
   - Always: `The system SHALL ...` (`O sistema DEVE ...`)
 
-  Each "Must never" in Limits usually also becomes an IF...THEN criterion, so it gets a test. When the ticket joins slices, put the slice name in brackets after the ID: `T2-C4 [Errors and late answers] IF ...`. If the project states another format for acceptance criteria (Given/When/Then in AGENTS.md, for example), use that one and keep the IDs.
+  Each "Must never" in Limits usually also becomes an IF...THEN criterion, so it gets a test. When the ticket joins slices, put the slice name in brackets after the ID: `T2-C4 [Errors and late answers] IF ...`. If the project already writes acceptance criteria as Given/When/Then (in AGENTS.md, for example), use that and keep the IDs. The checker accepts only EARS and Given/When/Then.
 
 - **Depends on:** T numbers of this batch, keys of existing tickets (`ABC-12`, `#34`), or `none`.
 - **Decisions:** level 1 and 2, each one quoted from the source with who and where: `- "<the source's words>" (<who>, <where>)`. Never paraphrase a decision. If no decision in the source applies to this ticket, write `- none in the source`.
