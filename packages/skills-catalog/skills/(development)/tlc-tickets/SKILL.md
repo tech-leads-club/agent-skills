@@ -1,6 +1,6 @@
 ---
 name: tlc-tickets
-description: 'Turns an artifact (design doc, spec, plan, PRD, or a conversation) into tickets for the team board (Linear, Jira, GitHub Issues). Finds the vertical slices, shows the files each one touches, which slices share files and how big the pull request of each grouping would be, lets the person choose how to group them, then writes each ticket as a snapshot of intent (problem, criteria, limits, quoted decisions) at the depth whoever picks it up needs, and creates them on the board through a connected MCP after a yes. Use when the user says "tlc-tickets", "create tickets", "break this into tickets", "tickets for the board", "write the issue for an agent", "cria os tickets", "quebra em tickets", "tickets pro board", or names Linear, Jira or GitHub Issues as where the work goes. Do NOT use for the internal task list of a build (use the Tasks phase of tlc-spec-driven or the slices of tlc-spec-lean), for writing the spec or design itself, or for updating, moving or closing tickets that already exist.'
+description: 'Turns a design doc, spec, PRD or conversation into board tickets (Linear, Jira, GitHub Issues). Use when the user says "tlc-tickets", "create tickets", "break this into tickets" or "tickets for the board". Do NOT use for a build task list from spec-driven frameworks, writing the spec, or managing existing tickets.'
 license: CC-BY-4.0
 metadata:
   author: Tech Leads Club - github.com/tech-leads-club
