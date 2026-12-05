@@ -45,7 +45,7 @@ Show the sizing table and the options with one recommendation, then stop and wai
 
 Read `references/ticket.md` now. It has the template, what each level adds and what never goes in.
 
-Write one ticket per chosen group, numbered T1, T2... in dependency order. Criteria are EARS lines with an ID (T1-C1, T1-C2...), unless the project states another format. Ask the gaps together, as soon as you know them (sizing often shows them first), not one by one. Put what stays unanswered under Open.
+Write one ticket per chosen group, numbered T1, T2... in dependency order. Criteria are EARS lines with an ID (T1-C1, T1-C2...), or Given/When/Then when the project already uses it. Ask the gaps together, as soon as you know them (sizing often shows them first), not one by one. Put what stays unanswered under Open.
 
 A gap is a question about what or why: a business rule, a behavior someone will see, a limit, or a decision that is hard to undo. How to build it (paths, verbs, response shapes, where code lives) is the builder's choice and is not a gap.
 
