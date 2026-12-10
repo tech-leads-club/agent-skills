@@ -272,7 +272,7 @@ SHA_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
 
 def _git_head(root):
     try:
-        p = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True)
+        p = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, encoding="utf-8", errors="replace")
     except OSError:
         return None
     return p.stdout.strip() if p.returncode == 0 else None
@@ -280,7 +280,7 @@ def _git_head(root):
 
 def _changed_since(root, sha):
     try:
-        p = subprocess.run(["git", "diff", "--name-only", sha, "HEAD"], cwd=root, capture_output=True, text=True)
+        p = subprocess.run(["git", "diff", "--name-only", sha, "HEAD"], cwd=root, capture_output=True, encoding="utf-8", errors="replace")
     except OSError:
         return None
     return [x for x in p.stdout.splitlines() if x.strip()] if p.returncode == 0 else None
@@ -296,12 +296,12 @@ def _verifiers_run(root, fdir):
     rel = os.path.relpath(os.path.join(fdir, "verification.md"), root).replace(os.sep, "/")
     try:
         p = subprocess.run(["git", "log", "--reverse", "--format=%H", "--", rel], cwd=root,
-                           capture_output=True, text=True)
+                           capture_output=True, encoding="utf-8", errors="replace")
     except OSError:
         return []
     seen = []
     for c in p.stdout.split():
-        q = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=root, capture_output=True, text=True)
+        q = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=root, capture_output=True, encoding="utf-8", errors="replace")
         m = PROOFS_AT_RE.search(q.stdout) if q.returncode == 0 else None
         if m and not any(m.group(1).startswith(x) or x.startswith(m.group(1)) for x in seen):
             seen.append(m.group(1))
