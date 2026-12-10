@@ -35,7 +35,10 @@ a new session and write `Verifier: self-verified (degraded - no sub-agent)`; the
    scheduler or the environment is fixed once, and if its test cannot hold it steadily, it goes to
    the user as a known limit in the finding's `Closed` (with the commit that wrote the limit down).
    The `**Proofs**` line of `verification.md` is the Verifier's: the fix pass never edits it, and
-   the gate warns when the report's history names more than one.
+   the gate warns when the report's history names more than one. Neither does it edit
+   `verified_sha`; when the pass committed code, it adds `fix_pass_sha: <full sha of its last
+   commit>` on the line below. A pull request hook may read the two: code may change between them,
+   and nothing after `fix_pass_sha`.
 
 ## What the Verifier does
 
@@ -76,6 +79,7 @@ Write `.specs/features/<feature>/verification.md`:
 ```markdown
 # <Feature> verification
 
+verified_sha: <full sha of HEAD the Verifier read, from `git rev-parse HEAD`>
 **Verdict**: FAIL
 **Proofs**: `proofs.md` at <sha>
 **Verifier**: independent sub-agent (author != verifier)
