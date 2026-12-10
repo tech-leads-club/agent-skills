@@ -901,7 +901,7 @@ def run_verifier_history():
     path = os.path.join(fdir, "verification.md")
     ok = True
     try:
-        for i, (sha, body) in enumerate([("aaaa111", "None - first"), ("aaaa111", "None - closed by a fix")]):
+        for i, (sha, body) in enumerate([("aaaa111", "None - first"), ("aaaa111", 'None - closed by a fix, user: "Á vista, não"')]):
             write_artifact(path, report.format(sha=sha, body=body))
             git("add", "-A"); git("commit", "-qm", f"r{i}")
         spec = importlib.util.spec_from_file_location("vv", os.path.join(HERE, "validate_verification.py"))
@@ -910,7 +910,7 @@ def run_verifier_history():
         write_artifact(path, report.format(sha="bbbb222", body="None - a second Verifier"))
         git("add", "-A"); git("commit", "-qm", "r2")
         two = vv._verifiers_run(root, fdir)
-        for desc, got, want in [("one Verifier, its report fixed twice, counts once", one, ["aaaa111"]),
+        for desc, got, want in [("one Verifier, its report fixed twice, counts once (a non-ASCII report reads on Windows too)", one, ["aaaa111"]),
                                 ("a second Verifier's report counts twice", two, ["aaaa111", "bbbb222"])]:
             if got == want:
                 print(f"  ok      validate_verification.py: {desc}")
