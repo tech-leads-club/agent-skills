@@ -292,7 +292,8 @@ PROOFS_AT_RE = re.compile(r"^\**\s*Proofs\s*\**\s*:.*?\bat\s+`?([0-9a-f]{4,40})"
 def _verifiers_run(root, fdir):
     """The commits each committed version of verification.md says its Verifier judged, oldest first.
     The `**Proofs**` line is the Verifier's: a new value means another Verifier wrote the report."""
-    rel = os.path.relpath(os.path.join(fdir, "verification.md"), root)
+    # git reads `<commit>:<path>` with forward slashes only; relpath gives backslashes on Windows.
+    rel = os.path.relpath(os.path.join(fdir, "verification.md"), root).replace(os.sep, "/")
     try:
         p = subprocess.run(["git", "log", "--reverse", "--format=%H", "--", rel], cwd=root,
                            capture_output=True, text=True)
