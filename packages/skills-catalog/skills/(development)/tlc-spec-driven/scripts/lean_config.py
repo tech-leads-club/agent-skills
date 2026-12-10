@@ -65,6 +65,36 @@ def plan_file(fdir):
     return os.path.join(fdir, "plan.md")
 
 
+REQ_ID_RE = re.compile(r"^\|?\s*`?([A-Z][A-Z0-9]*-\d+)`?\s*\|")
+CRIT_ID_RE = re.compile(r"^[*`\s]*([A-Z][A-Z0-9]*-\d+)\b[*`]*\s*[-:\u2013\u2014]?\s*")
+
+
+def criterion_id(text):
+    """The requirement ID a criterion starts with (`**COUNT-01** WHEN ...`), or None."""
+    m = CRIT_ID_RE.match(text)
+    return m.group(1) if m else None
+
+
+def requirement_ids(spec_lines):
+    """The requirement IDs the spec's criteria start with, in order. A spec written before 4.8 keeps
+    them in a `## Requirement Traceability` table instead; that table is read when present."""
+    out = []
+    for text in plan_criteria(spec_lines):
+        rid = criterion_id(text)
+        if rid and rid not in out:
+            out.append(rid)
+    for s in _section(spec_lines, "Requirement Traceability"):
+        m = REQ_ID_RE.match(s)
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def names_id(text, rid):
+    """True when `text` names the requirement `rid` - COUNT-1 is not COUNT-10."""
+    return re.search(r"(?<![\w-])" + re.escape(rid) + r"(?!\d)", text) is not None
+
+
 def read_runs(lines):
     """{name: command} for every `Run <name>: <command>` line."""
     runs = {}

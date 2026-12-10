@@ -67,6 +67,12 @@ If the feature involves data, define models before implementation.
 
 ---
 
+**Write each fact once.** The design says how it is built: components, data, decisions and the order of operations that matters (checks before writes, atomicity, undo). It does not restate the spec's criteria, answers or error codes - name the requirement ID instead.
+
+### 6. Read the plan cold (MANDATORY when design.md exists and no capture binds)
+
+When the design is complete and before Tasks, one fresh sub-agent that never saw the chat reads spec.md and design.md and reports what contradicts the code, what nobody decided and the failures nothing handles. One round; you resolve each finding as fixed, contested with a file, or escalated to the user. Follow [review.md](review.md). `validate_tasks.py` refuses the tasks while design.md has no `**Reviewed**:` line or review.md has an open finding.
+
 ## Template: `.specs/features/[feature]/design.md`
 
 ````markdown
@@ -74,6 +80,7 @@ If the feature involves data, define models before implementation.
 
 **Spec**: `.specs/features/[feature]/spec.md`
 **Status**: Draft | Approved
+**Reviewed**: [dispatched, then review.md - or not run - <what failed>; omit when a capture binds]
 
 ---
 
@@ -159,12 +166,19 @@ interface AnotherModel {
 
 ---
 
-## Error Handling Strategy
+## Error Handling
 
-| Error Scenario | Handling      | User Impact      |
-| -------------- | ------------- | ---------------- |
-| [Scenario 1]   | [How handled] | [What user sees] |
-| [Scenario 2]   | [How handled] | [What user sees] |
+[Only what the criteria do not already say: where errors are mapped, what rolls back, the order of checks before any write. The criteria name each error and its code; do not list them again. Omit the section when there is nothing to add.]
+
+---
+
+## Must never
+
+One row per spec `## Must never` row: the mechanism that prevents it - a guard in the tested layer, a constraint, a transaction, a one-way decision. A row with no mechanism goes back to the user as a question.
+
+| # | Mechanism |
+| --- | --- |
+| N1 | [the guard, constraint or decision that prevents it, and where it lives] |
 
 ---
 
@@ -198,4 +212,4 @@ interface AnotherModel {
 - **Keep it visual** - Diagrams save 1000 words
 - **Small components** - If component does 3+ things, split it
 - **Flag concerns inline** - Risks found during research go in Risks & Concerns with a mitigation
-- **Confirm before Tasks** - User approves design before breaking into tasks
+- **Read cold before Tasks** - A fresh sub-agent reads the plan; its findings are resolved before the slices are written

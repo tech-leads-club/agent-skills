@@ -2,26 +2,25 @@
 """
 validate_tasks.py - deterministic pre-approval checks for a feature tasks.md.
 
-Turns the three pre-approval checks (task granularity, diagram-vs-definition
-cross-check, test co-location) into a checkable pass/fail run BEFORE tasks are
-presented for approval, instead of trusting the model to build the tables by
-hand. Pure standard library, zero dependencies. Operates only on the tasks.md
+Checks the structure of the slices, the checks and the build line BEFORE the
+tasks are presented for approval. Pure standard library, zero dependencies. Operates only on the tasks.md
 markdown artifact, so it is stack-agnostic and tool-agnostic.
 
 What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - a required section is missing
-  ERROR  - a task is missing its `Tests` or `Gate` field
-  ERROR  - no `## Checks`, a check with no `Proof:`, or no `Build:` line
-  ERROR  - a `run <name>` proof with no `Run <name>:` line, or with no expected line after `|`
-  ERROR  - a task depends on a task in a LATER phase (dependencies point back only)
-  ERROR  - a dependency edge shown in the diagram has no matching `Depends on`
-           (and vice-versa) when both sides are parseable
-  WARN   - a task's `Where` names multiple files (granularity smell -> split it)
-  WARN   - a task says `Tests: none` (confirm the coverage matrix agrees)
-  WARN   - the diagram could not be parsed confidently (cross-check skipped)
-  WARN   - a `Run` line no proof reads
+  ERROR  - a slice names no requirement ID, or one the spec does not define
+  ERROR  - a requirement of spec.md that no slice closes
+  ERROR  - a spec `## Must never` row with no mechanism row in design.md `## Must never`
+  ERROR  - a design.md read by nobody cold: no `**Reviewed**:` line, a reviewer still `dispatched`, no
+           review.md, a review.md not written by an independent sub-agent, or a finding in it left open,
+           contested with no file the reviewer could read, or escalated with no user's words
+  WARN   - `**Reviewed**: not run - <why>` (a degraded gate)
+  ERROR  - no `Slice gate:` line, no `Run <name>:` line, or no `Build:` line
+  ERROR  - in the optional `## Checks`: a check with no `Proof:`, or a `run <name>` proof with no
+           `Run <name>:` line or no expected line after `|`
+  ERROR  - with --execute: spec.md still holds a Confirmed n assumption after its approval
   ERROR  - with --execute: spec.md or tasks.md has no `**Approved**: <date> - user: "<their words>"`
-  ERROR  - with --execute, when nothing else failed: a `Build:` command is red before the first task
+  ERROR  - with --execute, when nothing else failed: a `Build:` command is red before the first slice
 
 Usage:
   python3 <skill-dir>/scripts/validate_tasks.py [target] [--root DIR] [--strict] [--execute]
@@ -40,15 +39,16 @@ import os
 import re
 import sys
 
-from lean_config import RUN_PROOF_RE, read_runs, unapproved
+from lean_config import BINDING_RE, NOT_BINDING_RE, RUN_PROOF_RE, _section, read_runs, requirement_ids, unapproved
 
-REQUIRED_SECTIONS = ["Test Coverage Matrix", "Gate Check Commands", "Execution Plan", "Task Breakdown", "Checks"]
+REQUIRED_SECTIONS = ["Slices"]
 CHECK_RE = re.compile(r"^\**\s*(C\d+)\s*\**\s*[-–—:]\s*(.+)$")
 PROOF_RE = re.compile(r"^\**\s*Proof\s*\**\s*:\s*(.+)$", re.IGNORECASE)
 BUILD_RE = re.compile(r"^\**\s*Build\s*\**\s*:\s*(.+)$", re.IGNORECASE)
-TASK_RE = re.compile(r"^#{2,4}\s+(T\d+)\s*:", re.IGNORECASE)
-EDGE_RE = re.compile(r"\bT\d+\b")
-FILE_HINT_RE = re.compile(r"[\w./-]+\.\w{1,6}\b")
+SLICE_RE = re.compile(r"^#{2,4}\s+(S\d+)\s*:", re.IGNORECASE)
+SLICE_ITEM_RE = re.compile(r"^-\s*\[[ xX]\]\s*\**\s*(S\d+)\b\**\s*(.*)$")
+SLICE_GATE_RE = re.compile(r"^\**\s*Slice gate\s*\**\s*:\s*(.+)$", re.IGNORECASE)
+ID_IN_TEXT_RE = re.compile(r"(?<![\w-])([A-Z][A-Z0-9]*)-(\d+)(?:\s*(?:\.\.|\u2013|to)\s*(?:\1-)?(\d+))?")
 
 
 def resolve_tasks(target, root):
@@ -87,86 +87,45 @@ def section_present(lines, name):
     return any(re.match(r"^#{1,4}\s+" + re.escape(name) + r"\b", ln.strip()) for ln in lines)
 
 
-def parse_tasks(lines):
-    """Return a dict: task_id -> {'deps': set, 'tests': str|None, 'gate': str|None, 'where': str}."""
-    tasks = {}
-    current = None
+def ids_in(text):
+    """Requirement IDs named in `text`; `COUNT-04..06` and `COUNT-04..COUNT-06` name a range."""
+    out = []
+    for m in ID_IN_TEXT_RE.finditer(text):
+        prefix, a, b = m.group(1), m.group(2), m.group(3)
+        width = len(a)
+        nums = range(int(a), int(b) + 1) if b and int(b) >= int(a) else [int(a)]
+        out += [f"{prefix}-{n:0{width}d}" for n in nums]
+    return out
+
+
+def parse_slices(lines):
+    """Return a dict: slice_id -> [requirement IDs it closes].
+
+    A slice is a list item (`- [ ] **S1** <title> - AUTH-01, AUTH-02`, its IDs on that line or an
+    indented `Closes:` line under it) or, in a tasks.md written before 4.8, a `### S1:` heading
+    with a `**Closes**:` field."""
+    slices, current = {}, None
     for ln in lines:
-        m = TASK_RE.match(ln.strip())
+        stripped = ln.strip()
+        m = SLICE_ITEM_RE.match(stripped)
         if m:
             current = m.group(1).upper()
-            tasks[current] = {"deps": set(), "tests": None, "gate": None, "where": ""}
+            slices[current] = ids_in(m.group(2))
+            continue
+        m = SLICE_RE.match(stripped)
+        if m:
+            current = m.group(1).upper()
+            slices[current] = []
             continue
         if current is None:
             continue
-        stripped = ln.strip()
-        dm = re.match(r"^\*{0,2}Depends on\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
-        if dm:
-            body = dm.group(1)
-            if "none" not in body.lower():
-                for e in EDGE_RE.findall(body.upper()):
-                    tasks[current]["deps"].add(e)
-        wm = re.match(r"^\*{0,2}Where\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
-        if wm:
-            tasks[current]["where"] = wm.group(1)
-        tm = re.match(r"^\*{0,2}Tests\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
-        if tm:
-            tasks[current]["tests"] = tm.group(1).strip()
-        gm = re.match(r"^\*{0,2}Gate\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
-        if gm:
-            tasks[current]["gate"] = gm.group(1).strip()
-    return tasks
-
-
-def parse_phase_membership(lines):
-    """Map task_id -> phase index, read from '### Phase N' headers in the Execution Plan."""
-    membership = {}
-    phase_idx = 0
-    in_phase = False
-    for ln in lines:
-        pm = re.match(r"^#{2,4}\s+Phase\s+(\d+)", ln.strip(), re.IGNORECASE)
-        if pm:
-            phase_idx = int(pm.group(1))
-            in_phase = True
+        if re.match(r"^#{1,2}\s", stripped):
+            current = None
             continue
-        if in_phase:
-            # Map a task to a phase ONLY when it appears as a task header (### Tn:),
-            # never when it is merely referenced (e.g. in a `Depends on:` line or a
-            # diagram arrow), which would misattribute the referenced task to this phase.
-            hm = TASK_RE.match(ln.strip())
-            if hm:
-                membership[hm.group(1).upper()] = phase_idx
-    return membership
-
-
-def parse_diagram_edges(lines):
-    """Best-effort: parse 'Tx -> Ty' / 'Tx → Ty' arrow chains from fenced blocks.
-    Returns (edges:set[(src,dst)], parsed:bool)."""
-    edges = set()
-    in_fence = False
-    found_any_arrow = False
-    for ln in lines:
-        if ln.strip().startswith("```"):
-            in_fence = not in_fence
-            continue
-        if not in_fence:
-            continue
-        # normalize arrow glyphs
-        norm = ln.replace("→", "->").replace("──", "-").replace("-", "-")
-        if "->" not in norm:
-            continue
-        chain = EDGE_RE.findall(norm.upper())
-        # only treat as a chain if arrows connect them left-to-right
-        segments = [s for s in re.split(r"->", norm)]
-        seq = []
-        for seg in segments:
-            ids = EDGE_RE.findall(seg.upper())
-            seq.append(ids[-1] if ids else None)
-        for a, b in zip(seq, seq[1:]):
-            if a and b:
-                edges.add((a, b))
-                found_any_arrow = True
-    return edges, found_any_arrow
+        fm = re.match(r"^\*{0,2}closes\*{0,2}\s*:\s*(.*)$", stripped, re.IGNORECASE)
+        if fm:
+            slices[current] += ids_in(fm.group(1))
+    return slices
 
 
 def check_proofs_owed(lines):
@@ -182,10 +141,10 @@ def check_proofs_owed(lines):
             checks.append(current)
         elif current and PROOF_RE.match(ln):
             current[1].append(PROOF_RE.match(ln).group(1).strip().strip("`").strip())
-    if section_present(lines, "Checks") and not checks:
-        errors.append("## Checks has no check - one `**C<n>** - <claim> (<requirement id>)` per criterion, "
-                      "each followed by `Proof: <the test command that selects its test>`")
     runs, read = read_runs(stripped), set()
+    if not runs:
+        errors.append("no `Run <name>: <command>` line - name the command that runs this feature's tests and prints "
+                      "each test's name; check_proofs.py proves each requirement by a passing test that names its ID")
     for cid, proofs in checks:
         if not proofs:
             errors.append(f"{cid}: no `Proof:` line - name the test command whose filter selects the test that settles it")
@@ -199,11 +158,10 @@ def check_proofs_owed(lines):
             if rm.re is not RUN_PROOF_RE or not rm.group(2).strip("`").strip():
                 errors.append(f"{cid}: `run {rm.group(1)}` names no line after `|` - write the line the run prints "
                               f"when this test passes, pass marker included")
-    for name in runs:
-        if name not in read:
-            warnings.append(f"`Run {name}` is read by no proof - point a check at it or drop it")
+    if not any(SLICE_GATE_RE.match(ln) for ln in stripped):
+        errors.append("no `Slice gate:` line - name the command that runs this feature's tests after each slice")
     if not any(BUILD_RE.match(ln) for ln in stripped):
-        errors.append("no `Build:` line - name the repo's build, type check and lint commands, `;`-separated "
+        errors.append("no `Build:` line - name the repo's build, type check, lint and whole test suite commands, `;`-separated "
                       "(or `Build: none - <why>`); check_proofs.py runs them")
     return errors, warnings
 
@@ -221,60 +179,169 @@ def check(tasks_path):
     errors += owed_errors
     warnings += owed_warnings
 
-    tasks = parse_tasks(lines)
-    if not tasks:
-        warnings.append("no tasks (### T1: ...) parsed - is this file filled in?")
+    slices = parse_slices(lines)
+    if not slices:
+        warnings.append("no slices (### S1: ...) parsed - is this file filled in?")
         return errors, warnings
+    spec = os.path.join(os.path.dirname(os.path.abspath(tasks_path)), "spec.md")
+    spec_ids = []
+    if os.path.isfile(spec):
+        with open(spec, encoding="utf-8", errors="replace") as f:
+            spec_ids = requirement_ids([ln.strip() for ln in f.read().splitlines()])
+    def key(rid):  # COUNT-4 and COUNT-04 are one requirement
+        p, n = rid.rsplit("-", 1)
+        return p, int(n)
+    known = {key(r) for r in spec_ids}
+    closed = set()
+    for sid, ids in slices.items():
+        if not ids:
+            errors.append(f"{sid}: names no requirement ID - write the IDs it closes on its line")
+        for rid in ids:
+            if known and key(rid) not in known:
+                errors.append(f"{sid}: closes {rid}, which no criterion of spec.md starts with")
+        closed.update(key(r) for r in ids)
+    errors += must_never_mechanisms(os.path.dirname(os.path.abspath(tasks_path)))
+    for rid in spec_ids:
+        if key(rid) not in closed:
+            errors.append(f"{rid}: no slice closes it - name it on the slice that delivers it")
 
-    # Field presence + granularity smell.
-    for tid, t in tasks.items():
-        if t["tests"] is None:
-            errors.append(f"{tid}: missing `Tests` field")
-        elif t["tests"].lower().startswith("none"):
-            warnings.append(f"{tid}: Tests: none - confirm the Test Coverage Matrix says 'none' for this layer")
-        if t["gate"] is None:
-            errors.append(f"{tid}: missing `Gate` field")
-        files = FILE_HINT_RE.findall(t["where"])
-        if len(set(files)) > 1:
-            warnings.append(f"{tid}: `Where` names multiple files {sorted(set(files))} - granularity smell, consider splitting")
+    return errors, warnings
 
-    # Forward-phase dependency.
-    membership = parse_phase_membership(lines)
-    for tid, t in tasks.items():
-        p_here = membership.get(tid)
-        if p_here is None:
+
+def _rows(path, heading):
+    """{row id: rest of the row} for `N<n>` rows of the table under `## <heading>` in a file."""
+    if not os.path.isfile(path):
+        return None
+    out, inside = {}, False
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for ln in f:
+            st = ln.strip()
+            if re.match(r"^#{1,3}\s", st):
+                inside = re.match(r"^#{1,3}\s+" + re.escape(heading) + r"\b", st, re.IGNORECASE) is not None
+                continue
+            m = re.match(r"^\|\s*\**(N\d+)\**\s*\|(.*)$", st) if inside else None
+            if m:
+                out[m.group(1).upper()] = m.group(2).strip().strip("|").strip()
+    return out
+
+
+def must_never_mechanisms(fdir):
+    """Each harm the spec promises never to cause needs the mechanism that prevents it, in design.md.
+    Without a design, nothing is checked here."""
+    harms = _rows(os.path.join(fdir, "spec.md"), "Must never") or {}
+    design = _rows(os.path.join(fdir, "design.md"), "Must never")
+    if design is None or not harms:
+        return []
+    errors = []
+    for n in harms:
+        mech = design.get(n, "")
+        if not mech or re.match(r"^\[.*\]$", mech):
+            errors.append(f"Must never {n}: design.md names no mechanism - the guard, constraint or decision that "
+                          f"prevents it, or ask the user")
+    return errors
+
+
+RESOLUTION_RE = re.compile(r"^(fixed|contested|escalated)\b\s*[-:\u2013\u2014]?\s*(.*)$", re.IGNORECASE)
+USER_QUOTE_RE = re.compile(r'user\s*:\s*["\u201c][^"\u201d]{2,}["\u201d]', re.IGNORECASE)
+EVIDENCE_RE = re.compile(r"[\w./-]+\.\w+(:\d+|\s*[#>]|\s+`?##?\s)|[\w./-]+\.\w+:\d+|\.md\b")
+
+
+def _field(lines, name):
+    for ln in lines:
+        m = re.match(r"^\**\s*" + re.escape(name) + r"\s*\**\s*:\s*\**\s*(.+?)\s*$", ln.strip(), re.IGNORECASE)
+        if m:
+            return m.group(1).strip("* `")
+    return None
+
+
+def screen_led(fdir):
+    """A spec whose `## Sources` binds a capture is held by the screens sub-agent; the cold plan
+    review is skipped there (on screens it cost +30% for no measured gain)."""
+    spec = os.path.join(fdir, "spec.md")
+    if not os.path.isfile(spec):
+        return False
+    with open(spec, encoding="utf-8", errors="replace") as f:
+        sources = _section(f.read().splitlines(), "Sources")
+    return any(BINDING_RE.search(x) and not NOT_BINDING_RE.search(x) for x in sources)
+
+
+def check_review(fdir):
+    """A design is read cold, once, by a fresh sub-agent before Tasks (references/review.md).
+    Without a design.md, or when a capture binds the screen, nothing is checked."""
+    errors, warnings = [], []
+    design = os.path.join(fdir, "design.md")
+    if not os.path.isfile(design) or screen_led(fdir):
+        return errors, warnings
+    with open(design, encoding="utf-8", errors="replace") as f:
+        mark = _field(f.read().splitlines(), "Reviewed")
+    if not mark:
+        errors.append("design.md has no `**Reviewed**:` line - a fresh sub-agent reads the plan cold before Tasks "
+                      "(references/review.md)")
+        return errors, warnings
+    low = mark.lower()
+    if low.startswith("not run"):
+        if not re.match(r"^not run\s*[-:\u2013\u2014]\s*\S", low):
+            errors.append("`**Reviewed**: not run` names no reason - write what failed")
+        else:
+            warnings.append(f"design.md: the plan review did not run ({mark}) - a degraded gate")
+        return errors, warnings
+    if low.startswith("dispatched"):
+        errors.append("design.md says the plan reviewer is `dispatched` - wait for review.md, resolve every "
+                      "finding, then write `**Reviewed**: review.md`")
+        return errors, warnings
+    path = os.path.join(fdir, "review.md")
+    if not os.path.isfile(path):
+        errors.append(f"design.md says `**Reviewed**: {mark}` and there is no review.md beside it")
+        return errors, warnings
+    with open(path, encoding="utf-8", errors="replace") as f:
+        lines = f.read().splitlines()
+    who = (_field(lines, "Reviewer") or "").lower()
+    if "independent" not in who and "sub-agent" not in who:
+        errors.append("review.md: `**Reviewer**:` is not an independent sub-agent - a read in the author's context "
+                      "is `**Reviewed**: not run - <why>`, never a review")
+    inside, header, rows, none = False, None, [], False
+    for ln in lines:
+        st = ln.strip()
+        if re.match(r"^#{1,3}\s", st):
+            inside = re.match(r"^#{1,3}\s+Findings\b", st, re.IGNORECASE) is not None
             continue
-        for dep in t["deps"]:
-            p_dep = membership.get(dep)
-            if p_dep is not None and p_dep > p_here:
-                errors.append(f"{tid} (phase {p_here}) depends on {dep} (phase {p_dep}) - dependencies must point backward or within the same phase")
-
-    # Diagram vs definition cross-check (best effort).
-    edges, parsed = parse_diagram_edges(lines)
-    if not parsed:
-        warnings.append("diagram arrows not parsed confidently - diagram/definition cross-check skipped (verify by hand)")
-    else:
-        def intra_phase(a, b):
-            # Parity applies only within a phase. A backward cross-phase dependency
-            # is validated by the forward-phase check above and needs no diagram arrow;
-            # phase diagrams are drawn per phase, so cross-phase edges are out of scope here.
-            pa, pb = membership.get(a), membership.get(b)
-            if pa is None or pb is None:
-                return True  # unknown phase -> keep best-effort parity
-            return pa == pb
-
-        dep_edges = set()
-        for tid, t in tasks.items():
-            for dep in t["deps"]:
-                dep_edges.add((dep, tid))  # arrow points dep -> task
-        only_in_diagram = {(a, b) for (a, b) in (edges - dep_edges) if intra_phase(a, b)}
-        only_in_defs = {(a, b) for (a, b) in (dep_edges - edges) if intra_phase(a, b)}
-        for a, b in sorted(only_in_diagram):
-            if a in tasks and b in tasks:
-                errors.append(f"diagram shows {a} -> {b} but {b} has no matching `Depends on: {a}`")
-        for a, b in sorted(only_in_defs):
-            errors.append(f"{b} declares `Depends on: {a}` but the diagram has no {a} -> {b} arrow")
-
+        if not inside:
+            continue
+        if st.lower().startswith("none"):
+            none = True
+        if st.startswith("|"):
+            cells = [c.strip() for c in st.strip("|").split("|")]
+            if header is None:
+                header = [c.lower() for c in cells]
+            elif not re.match(r"^[\s:|-]+$", st):
+                rows.append(cells)
+    if header is None and not none:
+        errors.append("review.md: no findings table under `## Findings`, and no `None - <what was probed>`")
+        return errors, warnings
+    if header is None:
+        return errors, warnings
+    col = {k: next((i for i, h in enumerate(header) if h.startswith(k)), None) for k in ("severity", "resolution", "evidence")}
+    if col["resolution"] is None:
+        errors.append("review.md: the findings table has no `Resolution` column")
+        return errors, warnings
+    for r in rows:
+        fid = r[0] if r else "?"
+        res = r[col["resolution"]] if col["resolution"] < len(r) else ""
+        m = RESOLUTION_RE.match(res.strip("` "))
+        if not res.strip():
+            errors.append(f"review.md {fid} is open - fix it, contest it with a file the reviewer could read, or "
+                          f"escalate it to the user")
+        elif not m:
+            errors.append(f"review.md {fid}: resolution `{res[:50]}` - write `fixed - <what changed>`, "
+                          f"`contested - <file and line or heading>` or `escalated - user: \"<their words>\"`")
+        elif m.group(1).lower() == "fixed" and not m.group(2).strip():
+            errors.append(f"review.md {fid}: `fixed` names no change - write what changed and where")
+        elif m.group(1).lower() == "contested" and not EVIDENCE_RE.search(m.group(2)):
+            errors.append(f"review.md {fid}: contested with no file the reviewer could read - cite file:line or a "
+                          f"file and its heading, or fix it")
+        elif m.group(1).lower() == "escalated" and not USER_QUOTE_RE.search(m.group(2)):
+            errors.append(f"review.md {fid}: escalated with no answer - ask the user and write `escalated - user: "
+                          f"\"<their words>\"`")
     return errors, warnings
 
 
@@ -290,7 +357,7 @@ def red_build(path, root):
             lines = output.strip().splitlines()
             first = next((ln for ln in lines if "error" in ln.lower()), lines[-1] if lines else "")
             errors.append(
-                f"Build is red before the first task: `{cmd}` exit {code} - {first.strip()[:100]}. check_proofs.py "
+                f"Build is red before the first slice: `{cmd}` exit {code} - {first.strip()[:100]}. check_proofs.py "
                 f"and the gate hold the feature to this line, so name the repo's own build, type check and lint "
                 f"commands; if those are red before any change, tell the user and stop")
     return errors
@@ -302,7 +369,7 @@ def main(argv=None):
     p.add_argument("--root", default=".")
     p.add_argument("--strict", action="store_true")
     p.add_argument("--execute", action="store_true",
-                   help="Before the first task: also require the spec and the tasks approved in the user's words, "
+                   help="Before the first slice: also require the spec and the tasks approved in the user's words, "
                         "and run the Build line once")
     args = p.parse_args(argv)
 
@@ -312,11 +379,18 @@ def main(argv=None):
         return 2
 
     errors, warnings = check(tasks_path)
+    e, w = check_review(os.path.dirname(os.path.abspath(tasks_path)))
+    errors += e
+    warnings += w
     if args.execute:
         for name in unapproved(os.path.dirname(os.path.abspath(tasks_path))):
             errors.append(
                 f"{name} has no `**Approved**: <YYYY-MM-DD> - user: \"<their words>\"` line - Execute starts "
                 f"after the user approves; present it and stop, never write the approval yourself")
+        spec = os.path.join(os.path.dirname(os.path.abspath(tasks_path)), "spec.md")
+        if os.path.isfile(spec):
+            from validate_spec import check as check_spec
+            errors += [e for e in check_spec(spec)[0] if "never asked" in e]
         if not errors:
             errors += red_build(tasks_path, os.path.abspath(args.root))
     for w in warnings:

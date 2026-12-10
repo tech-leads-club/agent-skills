@@ -2,7 +2,7 @@
 r"""
 check_commit.py - deterministic Conventional Commits validation.
 
-The per-task atomic-commit rule mandates Conventional Commits 1.0.0. This makes
+The per-slice commit rule mandates Conventional Commits 1.0.0. This makes
 that rule checkable instead of trusting the model to remember the format. Pure
 standard library, zero dependencies, agent-agnostic.
 
@@ -27,6 +27,14 @@ What it checks:
   ERROR  - `!` breaking marker present but no `BREAKING CHANGE:` footer
   WARN   - header longer than 72 characters
 
+What it checks in the commit's diff - what `git commit` would take: the staged changes, the tracked
+changes not yet staged and new files not yet added, against HEAD. A test is never weakened to pass:
+  ERROR  - a test file deleted, unless the message body has `Test deleted: <path> - <why>`
+  ERROR  - a skip or only marker added to a test (`.skip(`, `.only(`, `xit(`, `@pytest.mark.skip`...)
+  ERROR  - a suppression added with no issue or link on its line (`@ts-ignore`, `eslint-disable`, `noqa`...)
+  ERROR  - fewer assertions across the test files than at HEAD (a test moved between files is fine)
+Outside a git repository the diff checks do not run.
+
 After a passing message it prints what still follows the build of each feature under
 `<root>/.specs/features/` that has checks and no verification.md: a command's output reaches the
 agent after a compaction, where a rule it read hours earlier may not.
@@ -42,10 +50,20 @@ Exit codes: 0 pass, 1 violation, 2 usage error.
 import argparse
 import os
 import re
+import subprocess
 import sys
 
 TYPES = ["feat", "fix", "refactor", "docs", "test", "style", "perf", "build", "ci", "chore"]
 HEADER_RE = re.compile(r"^(?P<type>\w+)(?:\((?P<scope>[^)]+)\))?(?P<bang>!)?: (?P<desc>.+)$")
+
+TEST_PATH_RE = re.compile(r"(^|/)(tests?|__tests__|e2e)/|[._-](test|spec)\.\w+$|_test\.\w+$|(^|/)test_[^/]+\.py$")
+SKIP_RE = re.compile(r"\.(skip|only)\s*\(|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\(|@pytest\.mark\.(skip|xfail)|"
+                     r"@unittest\.skip|\bt\.Skip(Now|f)?\(|@Disabled\b|@Ignore\b|\bpending\s*\(")
+SUPPRESS_RE = re.compile(r"eslint-disable|@ts-ignore|@ts-expect-error|#\s*noqa|#\s*type:\s*ignore|\bnolint\b|"
+                         r"@SuppressWarnings|rubocop:disable|biome-ignore|pylint:\s*disable|NOSONAR")
+JUSTIFIED_RE = re.compile(r"https?://|#\d+\b|\b[A-Z][A-Z0-9]+-\d+\b")
+ASSERT_RE = re.compile(r"\bassert\w*\b|\bexpect\s*\(|\.should\b|\bt\.(Error|Fatal)f?\(|\brequire\.\w+\(|\bassertThat\b")
+DELETED_OK_RE = re.compile(r"^\s*Test deleted:\s*`?([^`\s]+)`?\s+-\s+\S", re.MULTILINE)
 
 
 def read_message(args):
@@ -104,11 +122,84 @@ def check(message):
     return (errors, warnings)
 
 
+def git(root, *args):
+    try:
+        out = subprocess.run(["git", *args], cwd=root, capture_output=True, encoding="utf-8", errors="replace",
+                             timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout if out.returncode == 0 else None
+
+
+def commit_diff(root):
+    """{path: [status, added lines, removed lines]} for what a commit would take now, against HEAD."""
+    if git(root, "rev-parse", "--verify", "HEAD") is None:
+        return None
+    status = git(root, "diff", "HEAD", "--name-status", "--no-renames")
+    patch = git(root, "diff", "HEAD", "-U0", "--no-renames", "--no-color")
+    untracked = git(root, "ls-files", "--others", "--exclude-standard")
+    if status is None or patch is None:
+        return None
+    files = {}
+    for ln in status.splitlines():
+        parts = ln.split("\t")
+        if len(parts) == 2:
+            files[parts[1]] = [parts[0][0], [], []]
+    current = None
+    for ln in patch.splitlines():
+        m = re.match(r"^diff --git a/(.+) b/(.+)$", ln)
+        if m:
+            current = files.get(m.group(2))
+            continue
+        if current is None or ln.startswith(("+++", "---")):
+            continue
+        if ln.startswith("+"):
+            current[1].append(ln[1:])
+        elif ln.startswith("-"):
+            current[2].append(ln[1:])
+    for path in (untracked or "").splitlines():
+        try:
+            with open(os.path.join(root, path), encoding="utf-8", errors="replace") as f:
+                files[path] = ["A", f.read().splitlines(), []]
+        except OSError:
+            continue
+    return files
+
+
+def check_tests(root, message):
+    """A test is never weakened to make a slice pass: no test deleted, skipped or with assertions lost."""
+    files = commit_diff(root)
+    if not files:
+        return []
+    errors = []
+    allowed = set(DELETED_OK_RE.findall(message))
+    removed_asserts = added_asserts = 0
+    for path, (st, added, removed) in sorted(files.items()):
+        if path.startswith(".specs/"):
+            continue
+        test = bool(TEST_PATH_RE.search(path))
+        if test and st == "D" and path not in allowed:
+            errors.append(f"`{path}` is a test file and this commit deletes it - a test leaves only with the "
+                          f"requirement it proves; write `Test deleted: {path} - <why>` in the message body")
+        for ln in added:
+            if test and SKIP_RE.search(ln):
+                errors.append(f"`{path}`: a skip or only marker added - `{ln.strip()[:60]}`")
+            if SUPPRESS_RE.search(ln) and not JUSTIFIED_RE.search(ln):
+                errors.append(f"`{path}`: a suppression added with no issue or link on its line - `{ln.strip()[:60]}`")
+        if test and not (st == "D" and path in allowed):
+            removed_asserts += len([x for x in removed if ASSERT_RE.search(x)])
+            added_asserts += len([x for x in added if ASSERT_RE.search(x)])
+    if removed_asserts > added_asserts:
+        errors.append(f"the test files lose {removed_asserts - added_asserts} assertion(s) against HEAD - a test "
+                      f"changes only with the requirement it proves; if the requirement changed, spec.md changes first")
+    return errors
+
+
 def has_checks(path):
     if not os.path.isfile(path):
         return False
     with open(path, encoding="utf-8", errors="replace") as f:
-        return any(re.match(r"^#{1,4}\s+Checks\b", ln.strip()) for ln in f)
+        return any(re.match(r"^#{1,4}\s+(Checks|Slices)\b", ln.strip()) for ln in f)
 
 
 def unverified(root):
@@ -135,12 +226,14 @@ def main(argv=None):
         return 2
 
     errors, warnings = check(message)
+    errors += check_tests(os.path.abspath(args.root), message)
     for w in warnings:
         print(f"  WARN  {w}")
     for e in errors:
         print(f"  ERROR {e}")
     if errors:
-        print("\ncheck_commit: FAIL - see https://www.conventionalcommits.org/en/v1.0.0/")
+        print("\ncheck_commit: FAIL - fix the message (https://www.conventionalcommits.org/en/v1.0.0/) "
+              "or the tests, then run it again")
         return 1
     print("check_commit: OK")
     for name in unverified(args.root):
