@@ -1,3 +1,13 @@
+## 0.17.27 (2026-12-10)
+
+### 🚀 Features
+
+- **skills-catalog:** record the reviewed commit in tlc-spec-driven and tlc-spec-lean ([32147a035](https://github.com/tech-leads-club/agent-skills/commit/32147a035))
+
+### ❤️ Thank You
+
+- Waldemar Neto @waldemarnt
+
 ## 0.17.26 (2026-12-10)
 
 ### 🚀 Features
