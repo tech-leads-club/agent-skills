@@ -1834,6 +1834,22 @@
       "contentHash": "6723b4c8b83b9bb609fd2f0cb39a0df93cfd55830382097bcd54ed93b53dd12e"
     },
     {
+      "name": "tlc-trace",
+      "description": "Keeps a ticket (Linear, Jira, GitHub Issues), its design doc (Notion, Confluence, a repo file) and its pull request description aligned. Use when work on a ticket starts, alone or inside another skill request (implement WAL-1, start PROJ-88, fix #45, começa o WAL-1), when its pull request is opened or pushed, or on /tlc-trace. Do NOT use for creating tickets, or for planning or building the work.",
+      "category": "development",
+      "path": "(development)/tlc-trace",
+      "files": [
+        "SKILL.md",
+        "references/block.md",
+        "references/briefs.md",
+        "scripts/pr_block.py",
+        "scripts/selftest.py"
+      ],
+      "author": "Tech Leads Club - github.com/tech-leads-club",
+      "version": "1.3.0",
+      "contentHash": "923fffee4cfec2047fd6c04823d6bad841471d7dd57580dc9abf1d839b39a6c4"
+    },
+    {
       "name": "vercel-deploy",
       "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\". Do NOT use for deploying to Netlify, Cloudflare, or Render (use their respective skills).",
       "category": "cloud",
