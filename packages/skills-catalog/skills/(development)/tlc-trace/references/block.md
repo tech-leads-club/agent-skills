@@ -1,6 +1,6 @@
 # Block, comment, doc edit and log formats
 
-Write every visible text in the language noted in SKILL.md. The example below is in English, and its links point to Linear and Notion only as examples: use the links of whatever tracker and doc the project uses.
+Write every visible text in the language noted in SKILL.md, but keep the section headings (`### Criteria`, `### Decisions`, `### Differences from the ticket`, `### Pending`) in English: `pr_block.py check` and the start sub-agent look for them. The example below is in English, and its links point to Linear and Notion only as examples: use the links of whatever tracker and doc the project uses.
 
 ## Delivery block
 
@@ -8,25 +8,25 @@ Write every visible text in the language noted in SKILL.md. The example below is
 <!-- tlc-trace:start -->
 <!-- tlc-trace:sha=a1b2c3d -->
 The Administrator sets a minimum for an Item in a Warehouse, and the Stock map marks the cells below it.
-2 decisions, 1 changes the doc · [WAL-12](https://linear.app/acme/issue/WAL-12) · [Low stock § Minimum per cell](https://www.notion.so/...)
+2 decisions, 1 changes the doc · [INV-12](https://linear.app/acme/issue/INV-12) · [Low stock § Minimum per cell](https://www.notion.so/...)
 
 <details>
 <summary>Full delivery (Claude Opus 5.5, reviewed by Ana)</summary>
 
 ### Criteria
-- WAL-12-C1 → `minimum.service.test.ts` "sets a minimum per Item and Warehouse"
-- WAL-12-C2 → `minimum.route.test.ts` "rejects a non-Administrator with 403"
-- WAL-12-C3 → manual (Playwright): a cell with no minimum is never marked
+- INV-12-C1 → `minimum.service.test.ts` "sets a minimum per Item and Warehouse"
+- INV-12-C2 → `minimum.route.test.ts` "rejects a non-Administrator with 403"
+- INV-12-C3 → manual (Playwright): a cell with no minimum is never marked
 
 ### Decisions
 - **A minimum of zero is the same as no minimum.** Why: zero never alerts, and keeping both cases only confuses. Rejected: zero means "always alert". Decided by: Ana, in the session. → doc § Minimum per cell
 - **Changing a minimum creates no Movement.** Why: a Movement is a quantity change only. Builder's choice.
 
 ### Differences from the ticket
-- The ticket asked for the list of Items below minimum. It moved to WAL-13, which needs the same endpoint as the Stock map.
+- The ticket asked for the list of Items below minimum. It moved to INV-13, which needs the same endpoint as the Stock map.
 
 ### Pending
-- WAL-14 created: notify when a cell drops below its minimum.
+- INV-14 created: notify when a cell drops below its minimum.
 
 </details>
 <!-- tlc-trace:end -->
@@ -71,7 +71,7 @@ The detail stays in the pull request. A comment that copies the block goes stale
 ## Doc edits
 
 1. Fetch the doc. Find the exact current text in the section the decision names.
-2. Show three things: the current text, the new text, and the trace line. The trace line is a short line placed after the edited paragraph: `Updated by WAL-12 (PR #45, 2026-12-05).`
+2. Show three things: the current text, the new text, and the trace line. The trace line is a short line placed after the edited paragraph: `Updated by INV-12 (PR #45, 2026-12-05).`
 3. On a yes, apply the edit with the doc tool's targeted edit (a search-and-replace, a block update, or a file edit for a doc in the repository), using the smallest unique piece of the old text, then insert the trace line. Keep the doc's own style and structure.
 4. If the tool has no targeted edit, the text cannot be located exactly, or the change is structural (a new section, a reordered flow), do not edit. Propose a comment anchored on the section instead, with the decision and the PR link. If the tool cannot comment either, show the text for the person to paste.
 
@@ -90,20 +90,20 @@ This is the file the start sub-agent writes: `<TRACE>/<KEY>-start.md`. Each prop
 ```markdown
 ## 1. doc-edit · Low stock § Minimum per cell
 Page: https://www.notion.so/...
-Why: PR #40 (WAL-11) decided that a minimum of zero is the same as no minimum; the section predates it.
+Why: PR #40 (INV-11) decided that a minimum of zero is the same as no minimum; the section predates it.
 Current text: A minimum of zero alerts always.
 New text: A minimum of zero is the same as no minimum: the cell is never marked.
-Trace: Updated by WAL-11 (PR #40, 2026-12-05).
+Trace: Updated by INV-11 (PR #40, 2026-12-05).
 
 ## 2. doc-edit · Low stock § Alerts
 Page: https://www.notion.so/...
-Why: WAL-12 asks for a daily alert; PR #41 (WAL-13) decided alerts are sent when the quantity changes.
+Why: INV-12 asks for a daily alert; PR #41 (INV-13) decided alerts are sent when the quantity changes.
 Current text: Alerts are sent once a day.
 New text: (the person must decide first: daily, or when the quantity changes)
 Trace: as in § Doc edits
 
-## 3. ticket-comment · WAL-11
-Issue: WAL-11 · existing comment id: none
+## 3. ticket-comment · INV-11
+Issue: INV-11 · existing comment id: none
 Body: Delivered in [PR #40](...): ...
 ```
 

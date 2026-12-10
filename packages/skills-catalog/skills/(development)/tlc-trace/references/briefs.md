@@ -1,6 +1,6 @@
 # Start brief
 
-Send this brief to a fresh sub-agent on haiku. Replace the angle-bracket placeholders and paste the rules block at its top. A sub-agent cannot ask the person anything, so it only reads and proposes: everything outward-facing is done by the main agent after a yes.
+Send this brief to a fresh sub-agent on a small, fast model (SKILL.md, How the work is split). Replace the angle-bracket placeholders and paste the rules block at its top. A sub-agent cannot ask the person anything, so it only reads and proposes: everything outward-facing is done by the main agent after a yes.
 
 `<SKILL>` is this skill's folder. `<TRACE>` is `$(git rev-parse --git-dir)/tlc-trace`. `<TRACKER_TOOL>` and `<DOC_TOOL>` name the connected tools for the tracker and the doc (for example "the Linear MCP", "the Atlassian MCP", "`gh issue`", "the Notion MCP", "the file docs/design.md").
 

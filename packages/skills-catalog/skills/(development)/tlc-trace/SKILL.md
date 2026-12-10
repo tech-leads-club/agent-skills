@@ -1,6 +1,6 @@
 ---
 name: tlc-trace
-description: 'Keeps a ticket (Linear, Jira, GitHub Issues), its design doc (Notion, Confluence, a repo file) and its pull request description aligned. Use when work on a ticket starts, alone or inside another skill request (implement WAL-1, start PROJ-88, fix #45, começa o WAL-1), when its pull request is opened or pushed, or on /tlc-trace. Do NOT use for creating tickets, or for planning or building the work.'
+description: 'Keeps a ticket (Linear, Jira, GitHub Issues), its design doc (Notion, Confluence, a repo file) and its pull request description aligned. Use when work on a ticket starts, alone or inside another skill request (implement INV-1, start PROJ-88, fix #45), when its pull request is opened or pushed, or on /tlc-trace. Do NOT use for creating tickets, or for planning or building the work.'
 license: CC-BY-4.0
 metadata:
   author: Tech Leads Club - github.com/tech-leads-club
@@ -22,7 +22,7 @@ The ticket is a snapshot of intent, the design doc is the project's plan, and th
 
 ## When it starts
 
-Work on a ticket usually starts inside another request: "implement WAL-1", "start PROJ-88", "fix #45", or the same words given to another skill (a planning, spec or build skill, whichever the person uses). Any of these is a start:
+Work on a ticket usually starts inside another request: "implement INV-1", "start PROJ-88", "fix #45", or the same words given to another skill (a planning, spec or build skill, whichever the person uses). Any of these is a start:
 
 1. Run Step 1 first, show its report, then hand back. The other skill or the person does the planning and the building; this skill only checks that the work starts aligned.
 2. If `<TRACE>/<KEY>.md` already exists in this worktree, the start was already done: say "<KEY>: started on <date>, log in <file>" in one line and do not read the sources again.
@@ -40,23 +40,23 @@ The skill works with roles, not products. Use whatever tool is connected for eac
 
 If a role has no connected tool, say which one is missing and continue with the others. The block only needs the code host.
 
-- **Ticket key:** from the person's words or the branch name, case-insensitive: `ABC-123`, or `#123` for GitHub Issues (`waldemar/wal-12-minimum` → `WAL-12`). If there is none, ask for the key and suggest a branch name with it.
+- **Ticket key:** from the person's words or the branch name, case-insensitive: `ABC-123`, or `#123` for GitHub Issues (`ana/inv-12-minimum` → `INV-12`). If there is none, ask for the key and suggest a branch name with it.
 - **Working files:** `<TRACE>` is `$(git rev-parse --git-dir)/tlc-trace`. It sits inside the git directory, so nothing there is ever committed and each worktree has its own. It holds the decision log `<KEY>.md` (the only state before the pull request exists), the start actions `<KEY>-start.md` and the block being written `<KEY>-block.md`.
 - **Delivery block:** in the pull request description, between `<!-- tlc-trace:start -->` and `<!-- tlc-trace:end -->`. Read and write it only through `<skill-dir>/scripts/pr_block.py`, where `<skill-dir>` is the directory containing this SKILL.md, so the person's own text around it is never touched. Run it with `python3` (on Windows, where `python3` may be missing, `py -3` or `python`); `--help` lists the commands.
 - **Design doc:** the doc linked from the ticket (description or attachments) or, failing that, from the ticket's project. With no doc, skip every doc step and say so in one line.
 
-Language: the block uses the language of the repository's recent pull request descriptions (`gh pr list --state merged --limit 5 --json body`); a ticket comment uses the ticket's language; a doc edit uses the doc's language.
+Language: the block's text uses the language of the repository's recent pull request descriptions (`gh pr list --state merged --limit 5 --json body`), while its section headings stay in English, as in `references/block.md`, because the scripts and the start sub-agent read them; a ticket comment uses the ticket's language; a doc edit uses the doc's language.
 
 ## How the work is split
 
-The start sweep reads a lot (ticket, siblings, pull requests, doc) and returns a few lines, right before the building begins, when a clean context matters most. So it runs in a fresh sub-agent on the **haiku** model (pass it as the model when the agent tool lets you choose), with the brief in `references/briefs.md`. The sub-agent only reads and proposes; everything that reaches the tracker, the doc or the pull request is done by the main agent after the person's yes. If sub-agents are not available, do the brief's work inline.
+The start sweep reads a lot (ticket, siblings, pull requests, doc) and returns a few lines, right before the building begins, when a clean context matters most. So it runs in a fresh sub-agent on a small, fast model (Haiku on Claude, or the equivalent where the agent tool lets you choose), with the brief in `references/briefs.md`. The sub-agent only reads and proposes; everything that reaches the tracker, the doc or the pull request is done by the main agent after the person's yes. If sub-agents are not available, do the brief's work inline.
 
 Delivery and update stay in the main agent: it built the change, already knows the diff, and is the only one that knows why each decision was taken.
 
 ## Step 1: Start of a task
 
 1. Find the key, the tools for each role, and the repository that holds the project's pull requests (the project's description or links may name one other than this checkout).
-2. Launch a sub-agent on haiku with the **Start brief**. It writes the proposed actions to `<TRACE>/<KEY>-start.md` and returns a short report.
+2. Launch that sub-agent with the **Start brief**. It writes the proposed actions to `<TRACE>/<KEY>-start.md` and returns a short report.
 3. Show the report as it came, then ask one yes for the listed actions (the person may pick some). An action that needs a decision from the person waits for their answer.
 4. For each approved action, read only that section of the actions file and apply it: doc edits as in `references/block.md` § Doc edits (fetch the section again right before editing; if the text changed, show the difference and ask again), ticket comments as in § Ticket comment, block updates as in Step 4.
 5. Create the decision log if it does not exist, with the key, the ticket link, the doc link and today's date.
@@ -64,13 +64,13 @@ Delivery and update stay in the main agent: it built the change, already knows t
 A report looks like this:
 
 ```
-WAL-12 Minimum per cell · doc: Low stock · depends on WAL-11 (merged, PR #40)
+INV-12 Minimum per cell · doc: Low stock · depends on INV-11 (merged, PR #40)
 Contradiction: the doc says "a minimum of zero alerts always" (§ Minimum per cell) / PR #40 decided "zero means no minimum" (link)
-Leftovers: 1 doc edit from PR #40, 1 missing comment on WAL-11
+Leftovers: 1 doc edit from PR #40, 1 missing comment on INV-11
 Ready to start: yes
 ```
 
-With nothing found it is one line ("WAL-12: aligned, nothing pending"), and the skill gets out of the way.
+With nothing found it is one line ("INV-12: aligned, nothing pending"), and the skill gets out of the way.
 
 ## Step 2: During the work, log decisions
 
@@ -88,7 +88,7 @@ When the person answers a question about what or why, or the builder takes a dec
 6. Ticket comment: one short comment (`references/block.md` § Ticket comment). Look in the ticket's comments for one already linking this pull request; if it exists, update it instead of posting a new one. Show it, post on a yes.
 7. Doc edits, in the same pass: the end of the feature is when the doc catches up, not the next ticket.
    - Fetch the doc sections this ticket touches. Compare **every** decision in the block with what the doc says, not only the ones already marked: a decision that contradicts or adds to a doc sentence gets the mark `→ doc § <Section>` in the block, with the section name exactly as the doc's heading.
-   - For each marked decision, prepare the edit as in `references/block.md` § Doc edits: the current text, the new text and the trace line with this pull request's link. Replace a trace line this ticket left earlier ("sem PR ainda", "no PR yet") with one that carries the link.
+   - For each marked decision, prepare the edit as in `references/block.md` § Doc edits: the current text, the new text and the trace line with this pull request's link. Replace a trace line this ticket left earlier (for example "no PR yet") with one that carries the link.
    - Show the edits with the block and the comment, so one yes can cover the three; the person may pick. Apply on a yes, then re-read each edited section to confirm it landed.
    - A doc with no tool, a structural change, or a section that cannot be located exactly gets an anchored comment instead, as § Doc edits says.
 
@@ -117,19 +117,19 @@ The examples use Linear and Notion; any tracker and doc work the same way.
 
 ### Starting a task
 
-User says: "implement WAL-12" (alone, or as the request to another skill)
-Actions: no log for WAL-12 in this worktree, so this is a start; read WAL-12, project Low stock, 4 sibling tickets, 2 merged pull requests and their blocks, the doc; PR #40 decided "zero means no minimum" while the doc still says the opposite; WAL-11 never got a comment; report 4 lines; on a yes, edit the doc section with a trace line and post the WAL-11 comment; create the decision log; hand back.
-Result: the doc and WAL-11 are up to date before the new work starts, and the person knows the zero rule before building on it.
+User says: "implement INV-12" (alone, or as the request to another skill)
+Actions: no log for INV-12 in this worktree, so this is a start; read INV-12, project Low stock, 4 sibling tickets, 2 merged pull requests and their blocks, the doc; PR #40 decided "zero means no minimum" while the doc still says the opposite; INV-11 never got a comment; report 4 lines; on a yes, edit the doc section with a trace line and post the INV-11 comment; create the decision log; hand back.
+Result: the doc and INV-11 are up to date before the new work starts, and the person knows the zero rule before building on it.
 
 ### Opening the pull request
 
-User says: "abre o PR" (or the pull request was just created)
-Actions: gather the log (2 decisions), the diff and the new tests; write the block, check it; fetch the doc and find that one decision changes § Minimum per cell; show the block with a proposed summary line, the comment and the doc edit (current text, new text, trace line with the PR link); the person rewrites the line; on a yes, put the block in the description, post one comment on WAL-12 and edit the doc section.
-Result: the description holds the full delivery, folded under a one-line summary; WAL-12 has one comment pointing at it; the doc already says what the code does.
+User says: "open the PR" (or the pull request was just created)
+Actions: gather the log (2 decisions), the diff and the new tests; write the block, check it; fetch the doc and find that one decision changes § Minimum per cell; show the block with a proposed summary line, the comment and the doc edit (current text, new text, trace line with the PR link); the person rewrites the line; on a yes, put the block in the description, post one comment on INV-12 and edit the doc section.
+Result: the description holds the full delivery, folded under a one-line summary; INV-12 has one comment pointing at it; the doc already says what the code does.
 
 ### After a push
 
-User says: "atualiza o PR" (or a push just happened)
+User says: "update the PR" (or a push just happened)
 Actions: stamp `a1b2c3d`, head `f4e5d6c`; the diff renames one test and adds one decision; update the test line and stamp silently; show the new decision and write it on a yes.
 Result: the block matches the head commit.
 

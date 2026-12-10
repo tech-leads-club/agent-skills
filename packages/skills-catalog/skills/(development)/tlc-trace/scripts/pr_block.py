@@ -21,8 +21,8 @@ START = "<!-- tlc-trace:start -->"
 END = "<!-- tlc-trace:end -->"
 STAMP = re.compile(r"<!-- tlc-trace:sha=([0-9a-f]{7,40}) -->")
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
-CRITERIA = re.compile(r"^###\s+(Criteria|Critérios|Criterios)\s*$", re.M | re.I)
-DECISIONS = re.compile(r"^###\s+(Decisions|Decisões|Decisoes)\s*$", re.M | re.I)
+CRITERIA = re.compile(r"^###\s+Criteria\s*$", re.M | re.I)
+DECISIONS = re.compile(r"^###\s+Decisions\s*$", re.M | re.I)
 DOCMARK = re.compile(r"(→|->)\s*doc\s*§", re.I)
 
 
@@ -73,7 +73,7 @@ def check(block):
     if "<summary>" not in inner:
         errors.append("missing <summary> line")
     if not CRITERIA.search(inner):
-        errors.append("missing '### Criteria' section")
+        errors.append("missing '### Criteria' section (headings stay in English)")
     if not DECISIONS.search(inner):
         errors.append("missing '### Decisions' section (write 'none' when there are none)")
     if "```" in inner:
