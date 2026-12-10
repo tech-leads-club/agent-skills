@@ -1,3 +1,18 @@
+## 0.17.28 (2026-12-10)
+
+### 🚀 Features
+
+- **skills-catalog:** add tlc-trace ([a004aa52f](https://github.com/tech-leads-club/agent-skills/commit/a004aa52f))
+
+### 🩹 Fixes
+
+- **skills-catalog:** keep the description's line endings in tlc-trace on Windows ([181755e37](https://github.com/tech-leads-club/agent-skills/commit/181755e37))
+- **skills-catalog:** keep tlc-trace free of one user's language and names ([49234a28c](https://github.com/tech-leads-club/agent-skills/commit/49234a28c))
+
+### ❤️ Thank You
+
+- Waldemar Neto @waldemarnt
+
 ## 0.17.27 (2026-12-10)
 
 ### 🚀 Features
