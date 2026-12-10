@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-check_proofs.py - run every proof checks.md names, as the project runs it, and write proofs.md.
+check_proofs.py - run the feature's tests as the project runs them, prove each requirement, write proofs.md.
 
 The mechanical half of verification: did each named test run, and pass, at HEAD; do the build,
 type check and lint on checks.md's `Build:` line pass; does each screen check have its picture and
@@ -8,7 +8,13 @@ a `matches` row in screens.md; is each walk logged. A model doing this by hand s
 Verifier's time on it and gets it less right than a script, so the Verifier reads proofs.md and
 spends its time on judgement.
 
-It knows no test runner. A proof is the project's own command, run as written:
+Each requirement ID in spec.md's `## Requirement Traceability` is proven by a test that names it:
+every `Run <name>:` line runs once, and a requirement passes when a line of a green run's output names
+its ID (`(pass) BILL-02 suspends on a failed charge`). A run that prints only a summary names nothing,
+so the Run line carries the verbose flag. An ID no output line names reads `no test names it`.
+
+A `## Checks` section is optional, for what a test does not prove - a screen state's picture, a walk,
+a command run alone. A check that names a requirement ID covers it. It knows no test runner:
 
   Run unit: `npx vitest run src/billing --reporter=verbose`   one command, run once
   Proof: run unit | ✓ failed charge suspends                  the line the run must print
@@ -17,8 +23,11 @@ It knows no test runner. A proof is the project's own command, run as written:
 A `run` proof passes when every word after `|` appears, in that order, on one line of the run's
 output. The words carry the runner's pass marker, so a filter that selects nothing, or a test that
 was renamed, reads `no test ran` instead of a green exit code. Commands run one at a time, each
-once, with no timeout: a run's own parallelism is whatever the project configured for it. On
-Windows they run in Git for Windows' bash, because proofs are written for a POSIX shell.
+once, with no timeout: a run's own parallelism is whatever the project configured for it. They
+run in bash with pipefail (Git for Windows' bash on Windows), because proofs are written for a POSIX
+shell and a pipeline must fail when any command in it fails: `npx vitest run | tail -20` is red when
+vitest is. `cmd | head` can exit 141 when head stops reading early; drop the head. With no bash, a
+command with a pipe is refused, since its exit code would be only the last command's.
 
 Usage:
   python3 <skill-dir>/scripts/check_proofs.py <feature> [--root DIR]
@@ -34,7 +43,7 @@ import shutil
 import subprocess
 import sys
 
-from lean_config import RUN_PROOF_RE, RUN_RE, checks_file
+from lean_config import RUN_PROOF_RE, RUN_RE, checks_file, names_id, plan_file, requirement_ids
 
 CHECK_RE = re.compile(r"^\**\s*(C\d+)\s*\**\s*[-–—:]\s*(.+)$")
 PROOF_RE = re.compile(r"^\**\s*Proof\s*\**\s*:\s*(.+)$", re.IGNORECASE)
@@ -64,7 +73,7 @@ def read_checks(path):
         walked = walked or "**Walked:**" in line
         m = CHECK_RE.match(line)
         if m:
-            current = (m.group(1), [])
+            current = (m.group(1), [], m.group(2))
             checks.append(current)
             continue
         r = RUN_RE.match(line)
@@ -100,22 +109,29 @@ def find_bash():
     return None
 
 
+PIPE_RE = re.compile(r"(?<!\|)\|(?!\|)")
+QUOTED_RE = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
+
+
 def shell_of():
-    """(bash path or None, label for proofs.md). POSIX keeps /bin/sh; Windows prefers Git Bash."""
-    if os.name != "nt":
-        return None, "/bin/sh"
-    bash = find_bash()
+    """(argv prefix or None, label for proofs.md). Proofs run in bash with pipefail; on Windows the
+    bash is Git for Windows'. With no bash they run in the system shell and a pipe is refused."""
+    bash = find_bash() if os.name == "nt" else shutil.which("bash")
     if bash:
-        return bash, bash
-    print("check_proofs: WARN - no Git for Windows bash found; proofs run in cmd.exe, which does not "
-          "read POSIX shell syntax", file=sys.stderr)
-    return None, "cmd.exe (no Git Bash found)"
+        return [bash, "-o", "pipefail", "-c"], f"{bash} -o pipefail"
+    fallback = "cmd.exe" if os.name == "nt" else "/bin/sh"
+    print(f"check_proofs: WARN - no bash found; proofs run in {fallback}, and a proof with a pipe is "
+          "refused: without pipefail its exit code is only the last command's", file=sys.stderr)
+    return None, f"{fallback} (no bash: pipes refused)"
 
 
-def run(root, cmd, bash):
-    """(exit code, output with ANSI codes stripped)."""
-    argv = [bash, "-c", cmd] if bash else cmd
-    p = subprocess.run(argv, shell=bash is None, cwd=root, capture_output=True, encoding="utf-8", errors="replace")
+def run(root, cmd, shell):
+    """(exit code, output with ANSI codes stripped). `shell` comes from shell_of()."""
+    if shell is None and PIPE_RE.search(QUOTED_RE.sub("", cmd)):
+        return 1, ("check_proofs: refused - this command has a pipe and no bash was found to run it with "
+                   "pipefail, so its exit code would be only the last command's. Drop the pipe or install bash.")
+    argv = shell + [cmd] if shell else cmd
+    p = subprocess.run(argv, shell=shell is None, cwd=root, capture_output=True, encoding="utf-8", errors="replace")
     return p.returncode, ANSI_RE.sub("", p.stdout + p.stderr)
 
 
@@ -128,6 +144,9 @@ def sees(output, expected):
     return any(rx.search(line) for line in output.splitlines())
 
 
+USER_QUOTE_RE = re.compile(r'user\s*:\s*["\u201c][^"\u201d]{2,}["\u201d]', re.IGNORECASE)
+
+
 def screens_verdicts(fdir):
     path = os.path.join(fdir, "screens.md")
     rows = {}
@@ -137,7 +156,11 @@ def screens_verdicts(fdir):
         for line in lines:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) >= 3 and ".running.png" in cells[0]:
-                rows[os.path.basename(cells[0].strip("`"))] = cells[2].lower()
+                verdict = cells[2].lower()
+                # A difference the user accepted, in their words, passes like a match (verify-screens.md).
+                if not verdict.startswith("matches") and any(USER_QUOTE_RE.search(c) for c in cells):
+                    verdict = "matches - accepted by the user"
+                rows[os.path.basename(cells[0].strip("`"))] = verdict
     return rows
 
 
@@ -172,14 +195,18 @@ def main(argv=None):
     fdir = os.path.join(root, ".specs", "features", a.feature)
     checks_path = checks_file(fdir)
     if not os.path.exists(checks_path):
-        print(f"check_proofs: no checks.md (or tasks.md) under {fdir}", file=sys.stderr)
+        print(f"check_proofs: no tasks.md (or spec.md) under {fdir}", file=sys.stderr)
         return 2
     checks, runs, build, walked = read_checks(checks_path)
+    spec_path, req_ids = plan_file(fdir), []
+    if os.path.exists(spec_path):
+        with open(spec_path, encoding="utf-8", errors="replace") as f:
+            req_ids = requirement_ids([ln.strip() for ln in f.read().splitlines()])
     screens = screens_verdicts(fdir)
     bash, shell_label = shell_of()
 
-    used_runs, lone = [], []
-    for _, proofs in checks:
+    used_runs, lone = list(runs), []
+    for _, proofs, _ in checks:
         for proof in proofs:
             m = RUN_PROOF_RE.match(proof)
             if m and m.group(1) in runs and m.group(1) not in used_runs:
@@ -193,7 +220,7 @@ def main(argv=None):
         results.setdefault(proof, run(root, proof, bash))
 
     rows = []
-    for cid, proofs in checks:
+    for cid, proofs, _ in checks:
         for proof in proofs or [""]:
             low = proof.lower()
             m = RUN_PROOF_RE.match(proof)
@@ -222,6 +249,23 @@ def main(argv=None):
                 result = "**fail**"
             rows.append((cid, proof, result))
 
+    check_result = {cid: [res for c, _, res in rows if c == cid] for cid, _, _ in checks}
+    for rid in req_ids:
+        green = [n for n in used_runs if not results[runs[n]][0]
+                 and any(names_id(ln, rid) for ln in results[runs[n]][1].splitlines())]
+        red = [n for n in used_runs if results[runs[n]][0]
+               and any(names_id(ln, rid) for ln in results[runs[n]][1].splitlines())]
+        by_check = [cid for cid, _, claim in checks if names_id(claim, rid)]
+        if green:
+            rows.append((rid, f"run {green[0]}", "pass"))
+        elif red:
+            rows.append((rid, f"run {red[0]}", "**fail** - its run is red"))
+        elif by_check:
+            res = check_result[by_check[0]]
+            ok = res and all(r.startswith("pass") for r in res)
+            rows.append((rid, f"check {by_check[0]}", "pass" if ok else f"**{by_check[0]} not green**"))
+        else:
+            rows.append((rid, "(none)", "**no test names it** - name a test after the requirement"))
     for name in used_runs:
         code, _ = results[runs[name]]
         if code:
@@ -255,6 +299,9 @@ def main(argv=None):
     for c, p, res in rows:
         if not res.startswith("pass"):
             print(f"  {c}: {res} - {p[:80]}")
+    if req_ids and all(not any(names_id(o, rid) for _, o in results.values()) for rid in req_ids):
+        print("  No run printed any requirement ID. If the runner prints only a summary for passing tests, give the "
+              "Run line a reporter that lists each test by name (verbose, spec, or junit written to stdout).")
     return 0 if failed == 0 and not dirty else 1
 
 

@@ -34,7 +34,7 @@ For each finding in `verification.md` (and each `diverges` row the second screen
 
 | Finding | `--signal` value |
 | ------- | ---------------- |
-| A check whose test passes without holding its criterion - a `no` in `## Checks`, an assertion looser than the value, a rule proven on too few cases | `weak_test` |
+| A probe showed wrong behavior that every test passed over - the test held less than its criterion | `weak_test` |
 | A criterion that fixed no precise outcome, so no test could hold it | `spec_precision_gap` |
 | An example of the Verifier's own that broke a rule | `ac_gap` |
 | A check or criterion that contradicts a binding capture | `spec_deviation` |

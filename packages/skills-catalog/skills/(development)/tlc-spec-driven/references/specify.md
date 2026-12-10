@@ -55,6 +55,10 @@ If needed:
 
 The `N/A because...` escape is mandatory - it prevents inventing requirements to fill the checklist. Bound the sweep to THIS feature's scope; never add requirements outside the feature boundary.
 
+**Ask what must never happen.** Once per spec, before the criteria are final, ask "what must never happen?" with your own list as the recommendation: harm to a user (an email they should not get, access they should not have, data lost), to the business (money or stock misstated, a charge, a token another job needs), to a third party. Each item is a `## Must never` row, numbered `N1`, `N2`..., with the requirement ID whose test fails if it happens. The design names the mechanism that prevents each row. `None - user: "<their words>"` only when the user said nothing can go wrong.
+
+**Verify what the outside does.** A feature that calls a third party rests on how that party behaves, and a behaviour nobody checked is what a review finds last. List in `## External behavior` each one the spec relies on: what a call does and what it does besides (an email, a notification, access granted, a record created elsewhere); what a read hides or pages away; what a repeat, a retry or a call on a removed record does; the rate limit and who else spends the token. Each row says how it is known - `sandbox` (you made the call and saw it; date it), `test` (a repo test exercises the real behaviour), `production` (a read-only observation; date it), `doc` (the vendor's reference; link it), `vendor support` (quote it) or `assumed`. An `assumed` row is settled before the spec is presented: a spike turns it into `sandbox`, or it is an open question marked `blocks` and the spec waits on it. `None - <why no third party is touched>` is complete.
+
 ### 2. Capture User Stories with Priorities
 
 **P1 = MVP** (must ship), **P2** (should have), **P3** (nice to have)
@@ -132,6 +136,8 @@ Before presenting the spec for confirmation, run the three checks below. The spe
 
 2. **Open-questions / assumptions closure.** Enumerate every unresolved decision that surfaced during clarification. A decision that is the user's - scope, product behaviour, a departure from a binding source - is asked before the spec is presented, with your recommendation; when nobody is there to answer, end your turn with the questions. An assumption never stands in for one of those to save a question. Only a default the code settles, or one the user delegated ("you decide"), is recorded as an **assumption** (chosen default + rationale). Nothing proceeds unmarked.
 
+   `Confirmed?` `y` means a human said so. An `n` row is a question not yet asked: name it on the `**Open questions:**` line and ask it, your default as the recommendation, in the message that presents the spec - a user approves what they were asked, not a row they scrolled past. No `n` row survives the approval: each becomes `y`, answered or delegated, or moves to `Out of Scope`. `validate_spec.py` and `validate_tasks.py --execute` refuse the rest.
+
 3. **Declined gray areas become assumptions.** A gray area the user declined to discuss is written to the spec's Assumptions & Open Questions section (agent's chosen default + rationale, `user declined`) - never silently dropped. See [discuss.md](discuss.md).
 
 4. **The request, sentence by sentence.** Read the request again, one sentence at a time: each one lands on a criterion, an `Out of Scope` row or an open question. A sentence that lands nowhere is the requirement that goes missing, and nobody downstream reads the request again.
@@ -142,7 +148,7 @@ Fix inline. This gate is bounded to THIS feature's stated dimensions and actual 
 
 **Then present the spec and stop.** Approval of the spec is a stop for a human: lead with the questions that block, then the defaults you picked for the user to correct.
 
-Each answer goes into the spec in the turn it arrives - a criterion, an Assumptions row with `y`, or an `AD-NNN` for a departure - not at the end of the conversation. When the user approves, write `**Approved**: <YYYY-MM-DD> - user: "<their words>"` under the title. An approval the user did not give is never written; `validate_tasks.py --execute` refuses to start without it.
+Each answer goes into the spec in the turn it arrives, twice: the user's words, verbatim, under `## Answers`, and what they change - a criterion, an `Out of Scope` row, or an `AD-NNN` for a departure. An answered question is not written again as an Assumptions row: the quote and its criteria are the record. Only a delegation ("you decide") becomes a row, holding the default you chose. Each clause of a reply - a rule, a code, a refusal, a value - is carried by a criterion named on its `## Answers` line; a clause no criterion carries is a gap, never a summary. The Verifier reads the quotes, not your reading of them. A compaction keeps the file, not the chat. When the user approves, write `**Approved**: <YYYY-MM-DD> - user: "<their words>"` under the title. An approval the user did not give is never written; `validate_tasks.py --execute` refuses to start without it.
 
 ---
 
@@ -173,15 +179,38 @@ Explicitly excluded. Documented to prevent scope creep.
 
 ---
 
+## Must never
+
+| # | Must never | Criterion |
+| --- | --- | --- |
+| N1 | [the harm, as the user said it] | [the requirement ID whose test fails if it happens] |
+
+<or: None - user: "their words">
+
+## External behavior
+
+| Behavior relied on | Verified by | Evidence |
+| --- | --- | --- |
+| [what the third party does, or does besides] | [sandbox / test / production / doc / vendor support / assumed] | [date and what ran, the link, the quote; for assumed, the `blocks` question] |
+
+<or: None - [why no third party is touched]>
+
 ## Assumptions & Open Questions
 
 Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
+Only what no quoted reply settles: a default the code settles, one the user delegated or declined, and each question not yet asked (`n`). A question the user answered lives in `## Answers` and its criteria, never again here.
+
 | Assumption / decision | Chosen default  | Rationale | Confirmed? |
 | --------------------- | --------------- | --------- | ---------- |
-| [ambiguity]           | [what we'll do] | [why]     | [y/n]      |
+| [ambiguity]           | [what we'll do] | [why]     | [y - Q<n> delegated / n] |
 
 **Open questions:** none - all resolved or logged above (required before the spec is confirmed).
+
+## Answers
+
+- Q<n> <the question, in a few words>: "<the user's reply, verbatim>" - criteria <ID, ID> / AD-NNN / Assumptions / Out of Scope
+<or: none - no question was asked>
 
 ---
 
@@ -193,12 +222,12 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 **Why P1**: [Why this is critical for MVP]
 
-**Acceptance Criteria** (each line is one EARS pattern):
+**Acceptance Criteria** (each line is one EARS pattern, and starts with its requirement ID):
 
-1. WHEN [user action/event] THEN system SHALL [expected behavior]  <!-- event-driven -->
-2. IF [invalid input / failure] THEN system SHALL [graceful handling]  <!-- unwanted-behavior -->
-3. WHILE [state holds] system SHALL [behavior during that state]  <!-- state-driven -->
-4. The system SHALL [always-on invariant]  <!-- ubiquitous -->
+1. **[FEAT]-01** WHEN [user action/event] THEN system SHALL [expected behavior]
+2. **[FEAT]-02** IF [invalid input / failure] THEN system SHALL [graceful handling]
+3. **[FEAT]-03** WHILE [state holds] system SHALL [behavior during that state]
+4. **[FEAT]-04** The system SHALL [always-on invariant]
 
 **Independent Test**: [How to verify this story works alone - e.g., "Can demo by doing X and seeing Y"]
 
@@ -212,8 +241,8 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 **Acceptance Criteria**:
 
-1. WHEN [event] THEN system SHALL [behavior]
-2. WHEN [event] THEN system SHALL [behavior]
+1. **[FEAT]-05** WHEN [event] THEN system SHALL [behavior]
+2. **[FEAT]-06** WHEN [event] THEN system SHALL [behavior]
 
 **Independent Test**: [How to verify]
 
@@ -227,35 +256,13 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 **Acceptance Criteria**:
 
-1. WHEN [event] THEN system SHALL [behavior]
+1. **[FEAT]-07** WHEN [event] THEN system SHALL [behavior]
 
 ---
 
-## Edge Cases
+**Edge cases are criteria.** An error, an empty or huge input, a boundary: write it under the story it belongs to, as an IF/THEN or WHEN criterion with its own ID, so a test proves it.
 
-Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria:
-
-- IF [error scenario] THEN system SHALL [graceful handling]
-- IF [unexpected input] THEN system SHALL [validation response]
-- WHEN [boundary condition] THEN system SHALL [behavior]
-
----
-
-## Requirement Traceability
-
-Each requirement gets a unique ID for tracking across design, tasks, and validation.
-
-| Requirement ID | Story       | Phase  | Status  |
-| -------------- | ----------- | ------ | ------- |
-| [FEAT]-01      | P1: [Story] | Design | Pending |
-| [FEAT]-02      | P1: [Story] | Design | Pending |
-| [FEAT]-03      | P2: [Story] | -      | Pending |
-
-**ID format:** `[CATEGORY]-[NUMBER]` (e.g., `AUTH-01`, `CART-03`, `NOTIF-02`)
-
-**Status values:** Pending → In Design → In Tasks → Implementing → Verified
-
-**Coverage:** X total, Y mapped to tasks, Z unmapped ⚠️
+**ID format:** `[CATEGORY]-[NUMBER]` (e.g., `AUTH-01`, `CART-03`). Tasks, tests and proofs name requirements by these IDs; `check_proofs.py` reads them from the criteria.
 
 ---
 
@@ -271,15 +278,6 @@ Only when a source binds. Every way the product departs from what it draws, each
 
 - [ticket or document] - [what it settles]
 - ![[capture]](captures/[capture].png) - binding - [what it draws]
-
----
-
-## Success Criteria
-
-How we know the feature is successful:
-
-- [ ] [Measurable outcome - e.g., "User can complete X in < 2 minutes"]
-- [ ] [Measurable outcome - e.g., "Zero errors in Y scenario"]
 ```
 
 ---
@@ -288,8 +286,8 @@ How we know the feature is successful:
 
 - **P1 = Vertical Slice** - A complete, demo-able feature, not just backend or frontend
 - **EARS is code** - If you can't write a criterion as a test, rewrite it; pick the pattern (WHEN / WHILE / WHERE / IF / ubiquitous) that fits
-- **Requirement IDs are mandatory** - Every story maps to trackable IDs
-- **Edge cases matter** - What breaks? What's empty? What's huge?
+- **Each criterion starts with its ID** - tasks, test names and proofs use it; there is no separate traceability table
+- **Edge cases matter** - What breaks? What's empty? What's huge? Each one is a criterion
 - **Out of Scope prevents creep** - If it's not here, it doesn't get built
 - **Closure gate before confirm** - Three checks: unambiguity + precision, open-questions/assumptions closure, declined gray areas logged; scope-tiered; bounded to stated dimensions; never invents requirements
 - **Confirm after the gate passes** - Present the spec for user confirmation only after the closure gate passes and `validate_spec.py` exits clean; the user approves the spec before Design or Tasks

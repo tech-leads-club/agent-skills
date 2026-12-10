@@ -2,7 +2,7 @@
 
 **File:** `.specs/STATE.md`
 
-A single file with two section-scoped parts. Each section has its own lifecycle; writes are always targeted - never whole-file overwrites.
+A single file with section-scoped parts: `## Decisions`, `## Testing` (how the repo tests, written once by the first feature that needs it - see [tasks.md](tasks.md)) and `## Handoff`. Each section has its own lifecycle; writes are always targeted - never whole-file overwrites.
 
 ---
 
@@ -51,7 +51,7 @@ Written only when the user pauses or a session ends on purpose. A compaction giv
 ## Handoff
 
 - **Feature**: [feature name / .specs path]
-- **Phase / Task**: [e.g., Phase 2 / T4 - implement repository layer]
+- **Phase / Slice**: [e.g., Execute / S2 - the void path]
 - **Completed**: [comma-separated task IDs or "none"]
 - **In-progress** (file:line): [e.g., `src/billing/subscription.service.ts:88` - mid-write]
 - **Next step**: [one sentence - exactly what to do next]
@@ -132,7 +132,7 @@ A compaction is a resume: the summary keeps the task and drops the rules.
    - Recent commits on the branch (messages and touched files)
    - `tasks.md` completion marks and, when present, gate evidence / commit references
 5. **Resolve conflicts with evidence, not narrative:**
-   - A task with a green gate and an atomic commit already on the branch → do **not** redo it; mark it complete in `tasks.md` if the file still shows it open, then continue from the next incomplete task
+   - A slice with a green gate and its commit already on the branch → do **not** redo it; mark it complete in `tasks.md` if the file still shows it open, then continue from the next open slice
    - Partial unverified work in the working tree → preserve it, re-run the relevant gate, then finish the status+commit cycle
    - Stale or missing Handoff → rebuild next-step from git + the feature's files
    - Unexplained local changes you cannot map to the current task → STOP and ask; do not discard them
@@ -143,12 +143,12 @@ A compaction is a resume: the summary keeps the task and drops the rules.
 | The files show | Next |
 | --- | --- |
 | `spec.md` with no `**Approved**:` line | Specify: open questions still the user's - present the spec with them and stop |
-| no `tasks.md`, and the scope owes one | Design or Tasks |
+| no `tasks.md`, and the scope owes one | Design or Tasks; a design.md reading `**Reviewed**: dispatched` waits for review.md |
 | `tasks.md` with no `**Approved**:` line | present the tasks and stop |
 | an open task | Execute it; one whose commit is on the branch is done - mark it |
 | every task done, no `**Walked:**` line (a feature with a screen) | the walk and the pictures (implement.md step 9) |
 | no `proofs.md`, or one at another commit than `HEAD` before any dispatch | `check_proofs.py` (step 10.1) |
-| `**Dispatched:**` names a sub-agent whose file is not on disk (`verification.md`, `screens.md`, a batch's commits) | wait for it; send it again only when it cannot return - a new session - and say so on the line |
+| `**Dispatched:**` names a sub-agent whose file is not on disk (`verification.md`, `screens.md`) | wait for it; send it again only when it cannot return - a new session - and say so on the line |
 | `verification.md` with an open finding, or `screens.md` `**Round**: 1` that diverges | the fix pass, then round 2 |
 | `screens.md` `**Round**: 2` | the script and the gate; what still fails goes to the user - there is no third round |
 

@@ -25,7 +25,8 @@ is not itself in the picture is not a gap when the resulting state is.
 
 Open the capture and its picture together. First write the capture's inventory: one row per thing it
 draws - each region, control, label and sentence, chip, state mark, line, legend entry, and the
-arrangement of each region. Then mark every row `same` or `differs`, applying what
+arrangement of each region, and for each the colour, border, type size and weight, alignment, row
+height and spacing, and what fits in the window. Then mark every row `same` or `differs`, applying what
 `## Differences from the source` lists, and for `differs` say what the picture draws instead. The
 fix covers what the rows name and nothing else, so the inventory is the whole judgement: a thing no
 row names is never checked.
@@ -38,11 +39,12 @@ What counts as `differs`:
   is not wrong
 - **drawing** - an element drawn differently: a line, a border, a badge, the shape of a bar, the
   layout of a meter or a form
-- **render** - overlapping, cut off, scrolled off the window, unreadable, or a component the rest of
-  the app does not use
+- **style** - a colour, border, type size or weight, alignment, row height or spacing that is not
+  the capture's
+- **render** - overlapping, cut off, scrolled off the window, wrapped onto more lines than the
+  capture, unreadable, or a component the rest of the app does not use
 
-Exact spacing, shade and type weight are a note on a `same` row. A picture with one `differs` row
-`diverges`; otherwise it `matches`.
+A picture with one `differs` row `diverges`; otherwise it `matches`.
 
 ## Report
 
@@ -74,4 +76,5 @@ There is one more round after a fix, and it is the last. A fresh screens sub-age
 pictures with a `differs` row, opens only those rows, and marks each `same` or `differs` again. Rows
 marked `same` stay as they were: what passed has passed. Nothing new is added to an inventory in this
 round. It sets `**Round**: 2`; a screens.md already at 2 gets no further round. What still differs
-goes to the user.
+goes to the user; a row they accept gets `user: "<their words>"` in its Finding cell, and the gate
+passes it. A row nobody accepted stays red.

@@ -12,7 +12,7 @@ What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - a required section is missing
   ERROR  - an acceptance criterion has no SHALL (not testable / not EARS-shaped)
   ERROR  - an Assumptions row has an empty "Chosen default" or "Rationale" cell
-  ERROR  - a Requirement Traceability row has a malformed ID
+  ERROR  - an acceptance criterion does not start with its requirement ID, or two share an ID
   ERROR  - a capture under captures/ with no Sources line, non-binding with no quote of the user,
            not cited by a criterion, or not shown as an image (`![..](captures/..)`)
   ERROR  - a binding source and no `## Differences from the source`, or a row not confirmed under an
@@ -20,6 +20,13 @@ What it checks (heuristic markdown inspection, not a full parser):
   WARN   - an AC has SHALL but no recognizable EARS lead keyword
   WARN   - template placeholder rows are still present (spec not filled in)
   WARN   - open questions are not explicitly resolved
+  ERROR  - an Assumptions row is Confirmed n while Open questions reads none, or after the approval
+  ERROR  - a `## Answers` line with no quoted reply, or naming nothing that carries it
+  ERROR  - an Assumptions row is Confirmed y while `## Answers` holds no quoted reply
+  ERROR  - a Must never row citing no requirement ID the spec has; no rows and no `None - user: "<words>"`
+  ERROR  - an External behavior row whose Verified by is not sandbox, test, production, doc, vendor
+           support or assumed, or with no evidence; an `assumed` row with no `blocks` open question;
+           no rows and no `None - <why>`
 
 Usage:
   python3 <skill-dir>/scripts/validate_spec.py [target] [--root DIR] [--strict]
@@ -38,7 +45,7 @@ import os
 import re
 import sys
 
-from lean_config import BINDING_RE, NOT_BINDING_RE
+from lean_config import BINDING_RE, NOT_BINDING_RE, criterion_id
 
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 USER_QUOTE_RE = re.compile(r"\buser\b[^\"“]*[\"“][^\"”]{3,}[\"”]", re.IGNORECASE)
@@ -47,9 +54,11 @@ AD_ID_RE = re.compile(r"\bAD-\d{3,}\b")
 REQUIRED_SECTIONS = [
     "Problem Statement",
     "Out of Scope",
+    "Must never",
+    "External behavior",
     "Assumptions & Open Questions",
+    "Answers",
     "User Stories",
-    "Requirement Traceability",
 ]
 
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*-\d+$")
@@ -163,11 +172,12 @@ def check(spec_path):
         if section_bounds(lines, name) is None:
             errors.append(f"missing required section: ## {name}")
 
-    # 2. Acceptance criteria are EARS-shaped (have a SHALL).
+    # 2. Acceptance criteria are EARS-shaped (have a SHALL) and each starts with its own ID.
     in_ac = False
+    seen_ids = set()
     for i, ln in enumerate(lines, start=1):
         stripped = ln.strip()
-        if re.match(r"^\*{0,2}Acceptance Criteria\*{0,2}\s*:?\s*$", stripped):
+        if re.match(r"^\*{0,2}Acceptance Criteria\b", stripped):
             in_ac = True
             continue
         if in_ac:
@@ -176,12 +186,22 @@ def check(spec_path):
                 item = m.group(1).strip()
                 if PLACEHOLDER_RE.match(item):
                     continue  # untouched template row
+                rid = criterion_id(item)
+                if not rid:
+                    errors.append(f"L{i}: acceptance criterion does not start with its requirement ID "
+                                  f"(`**AUTH-01** WHEN ...`) - tasks, tests and proofs name it: {item[:60]}")
+                elif rid in seen_ids:
+                    errors.append(f"L{i}: requirement ID {rid} is used by two criteria")
+                else:
+                    seen_ids.add(rid)
+                if rid:
+                    item = re.sub(r"^[*`\s]*" + re.escape(rid) + r"\b[*`]*\s*[-:\u2013\u2014]?\s*", "", item)
                 ok, note = classify_ears(item)
                 if not ok:
                     errors.append(f"L{i}: acceptance criterion has no SHALL (not testable): {item[:70]}")
                 elif note.startswith("warn"):
                     warnings.append(f"L{i}: AC has SHALL but no EARS keyword (WHEN/WHILE/WHERE/IF or ubiquitous 'The … shall'): {item[:60]}")
-            elif stripped == "" or re.match(r"^#{1,3}\s", ln) or stripped.startswith("**"):
+            elif re.match(r"^#{1,3}\s", ln) or stripped.startswith("**") or stripped.startswith("---"):
                 in_ac = False
 
     # 3. Assumptions table cells filled.
@@ -214,8 +234,44 @@ def check(spec_path):
             warnings.append("no 'Open questions:' line in Assumptions section")
         elif not re.search(r"open questions.*:\s*none", oq_clean):
             warnings.append("open questions do not read as resolved ('Open questions: none')")
+        # An n row is a question not yet asked; none survives the approval.
+        approved = any(re.match(r"^\**\s*Approved\s*\**\s*:", ln.strip(), re.IGNORECASE)
+                       and re.search(r"\d{4}-\d{2}-\d{2}", ln) for ln in lines)
+        for r in data:
+            cells = split_row(r)
+            if len(cells) < 4 or not cells[0] or PLACEHOLDER_RE.match(cells[0]):
+                continue
+            if re.match(r"^\W*n(o)?\b", cells[3], re.IGNORECASE):
+                if approved:
+                    errors.append(f"assumption '{cells[0][:40]}' is still Confirmed n after the approval - it was never asked")
+                elif oq and re.search(r"open questions.*:\s*none", oq_clean):
+                    errors.append(f"assumption '{cells[0][:40]}' is Confirmed n but Open questions reads none - name it there and ask it")
 
-    # 4. Requirement traceability IDs.
+    # Answers: each reply quoted, and each pointing at what carries it.
+    b = section_bounds(lines, "Answers")
+    if b:
+        for ln in (lines[i].strip() for i in range(*b)):
+            if not ln.startswith("-") or re.match(r"^-\s*none\b", ln, re.IGNORECASE):
+                continue
+            if not re.search(r'["\u201c].+["\u201d]', ln):
+                errors.append(f"## Answers line has no quoted reply: {ln[:80]}")
+            elif not re.search(r"criteri|AC\s*\d|\b[A-Z][A-Z0-9]*-\d+\b|Assumptions|Out of scope", ln, re.IGNORECASE):
+                errors.append(f"## Answers line names nothing that carries it (criteria, requirement ID, AD-NNN, Assumptions, Out of scope): {ln[:80]}")
+
+    # A y says a human confirmed it, so some quoted reply has to stand behind it.
+    ab = section_bounds(lines, "Assumptions & Open Questions") or section_bounds(lines, "Assumptions")
+    qb = section_bounds(lines, "Answers")
+    quoted = qb and any(lines[i].strip().startswith("-") and re.search(r'["\u201c].+["\u201d]', lines[i])
+                        for i in range(*qb))
+    if ab and not quoted:
+        for i in range(*ab):
+            cells = split_row(lines[i]) if lines[i].strip().startswith("|") else []
+            if len(cells) >= 4 and cells[0] and not PLACEHOLDER_RE.match(cells[0]) \
+                    and re.match(r"^\W*y(es)?\b", cells[3], re.IGNORECASE):
+                errors.append(f"assumption '{cells[0][:40]}' is Confirmed y and ## Answers quotes no reply - "
+                              f"y means the user said so: ask it (n) and quote the answer, or the delegation")
+
+    # 4. Requirement traceability IDs (a spec written before 4.8 may still carry the table).
     b = section_bounds(lines, "Requirement Traceability")
     if b:
         rows = [lines[i] for i in range(*b) if lines[i].strip().startswith("|")]
@@ -241,8 +297,86 @@ def check(spec_path):
         if template_seen and real_ids == 0:
             warnings.append("Requirement Traceability has only template rows (no real IDs yet)")
 
+    errors += check_must_never(lines, seen_ids)
+    errors += check_external(lines)
     errors += check_sources(lines, spec_path)
     return errors, warnings
+
+
+NONE_RE = re.compile(r"^\W*none\b", re.IGNORECASE)
+VERIFIED_RE = re.compile(r"^\W*(sandbox|test|production|doc|vendor support|assumed)\b", re.IGNORECASE)
+CITED_ID_RE = re.compile(r"\b([A-Z][A-Z0-9]*-\d+)\b")
+
+
+def table_rows(lines, bounds):
+    """The data rows of the first table in a section, header and separator dropped, template rows out."""
+    rows = [lines[i] for i in range(*bounds) if lines[i].strip().startswith("|")]
+    data = [r for r in rows if not is_separator(r)][1:]
+    return [split_row(r) for r in data if split_row(r) and split_row(r)[0]
+            and not PLACEHOLDER_RE.match(split_row(r)[0])
+            and not (len(split_row(r)) > 1 and PLACEHOLDER_RE.match(split_row(r)[1]))]
+
+
+def check_must_never(lines, spec_ids):
+    """A harm the spec promises never to cause is held by a test that fails if it happens; the design
+    names the mechanism. A row with no criterion is a hope."""
+    b = section_bounds(lines, "Must never")
+    if b is None:
+        return []
+    rows = table_rows(lines, b)
+    if not rows:
+        body = [lines[i].strip() for i in range(*b) if lines[i].strip()]
+        if not any(NONE_RE.search(x.lstrip("<*_ ")) and USER_QUOTE_RE.search(x) for x in body):
+            return ["Must never has no rows - ask the user what must never happen; `None - user: \"<their words>\"` "
+                    "only when they said nothing can"]
+        return []
+    errors = []
+    known = {r.rsplit("-", 1)[0] + "-" + str(int(r.rsplit("-", 1)[1])) for r in spec_ids}
+    for cells in rows:
+        harm = (cells[1] if len(cells) > 2 else cells[0])[:40]
+        cited = CITED_ID_RE.findall(" ".join(cells[1:]))
+        cited = [c for c in cited if not re.match(r"^AD-", c)]
+        if not cited:
+            errors.append(f"Must never '{harm}': cites no requirement ID - name the criterion whose test fails if it happens")
+        elif known and not any(c.rsplit("-", 1)[0] + "-" + str(int(c.rsplit("-", 1)[1])) in known for c in cited):
+            errors.append(f"Must never '{harm}': cites {', '.join(cited)}, which no criterion starts with")
+    return errors
+
+
+def check_external(lines):
+    """Each third-party behaviour the spec rests on says how it is known. An assumed one is settled
+    before approval: a spike turns it into `sandbox`, or a `blocks` question holds the spec."""
+    b = section_bounds(lines, "External behavior") or section_bounds(lines, "External behaviour")
+    if b is None:
+        return []
+    rows = table_rows(lines, b)
+    if not rows:
+        body = [lines[i].strip() for i in range(*b) if lines[i].strip()]
+        if not any(NONE_RE.search(x.lstrip("<*_ ")) for x in body):
+            return ["External behavior has no rows and does not state `None - <why no third party is touched>`"]
+        return []
+    errors, assumed = [], []
+    for cells in rows:
+        behavior = cells[0][:40]
+        verified = cells[1] if len(cells) > 1 else ""
+        evidence = cells[2] if len(cells) > 2 else ""
+        if not VERIFIED_RE.match(verified):
+            errors.append(f"External behavior '{behavior}': Verified by is '{verified[:20]}' - write sandbox, test, "
+                          "production, doc, vendor support or assumed")
+            continue
+        if not evidence or PLACEHOLDER_RE.match(evidence):
+            errors.append(f"External behavior '{behavior}': no evidence - the date and what ran, the link, the quote, "
+                          "or for assumed the `blocks` question")
+        if verified.strip().lower().startswith("assumed"):
+            assumed.append(behavior)
+    if assumed:
+        ab = section_bounds(lines, "Assumptions & Open Questions") or section_bounds(lines, "Assumptions")
+        oq = " ".join(lines[i] for i in range(*ab)) if ab else ""
+        oq = oq[oq.lower().find("open questions"):] if "open questions" in oq.lower() else ""
+        if not re.search(r"\bblocks\b", oq, re.IGNORECASE):
+            errors += [f"External behavior '{x}' is assumed and no open question is marked `blocks` - run a spike "
+                       "and write what it showed, or ask it as a `blocks` question" for x in assumed]
+    return errors
 
 
 def _body(lines, name):
