@@ -1,3 +1,19 @@
+## 0.17.26 (2026-12-10)
+
+### 🚀 Features
+
+- **skills-catalog:** bump tlc-spec-driven to 5.0.0 ([#292](https://github.com/tech-leads-club/agent-skills/issues/292))
+
+### 🩹 Fixes
+
+- **skills-catalog:** close gaps in the tlc-spec-driven gates found in review ([ffb7011b7](https://github.com/tech-leads-club/agent-skills/commit/ffb7011b7))
+- **skills-catalog:** decode git output as UTF-8 in tlc-spec-driven verification ([9a79ed2f1](https://github.com/tech-leads-club/agent-skills/commit/9a79ed2f1))
+- **skills-catalog:** read the Verifier history with forward slashes on Windows ([bb8930582](https://github.com/tech-leads-club/agent-skills/commit/bb8930582))
+
+### ❤️ Thank You
+
+- Waldemar Neto @waldemarnt
+
 ## 0.17.25 (2026-12-05)
 
 ### 🚀 Features
