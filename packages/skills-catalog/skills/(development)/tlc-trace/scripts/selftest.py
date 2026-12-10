@@ -78,6 +78,7 @@ def main():
             "no blank line after summary": lambda t: t.replace("</summary>\n\n", "</summary>\n"),
             "no criteria section": lambda t: t.replace("### Criteria", "### Tests"),
             "no decisions section": lambda t: t.replace("### Decisions", "### Notes"),
+            "translated headings": lambda t: t.replace("### Criteria", "### Critérios").replace("### Decisions", "### Decisões"),
             "nothing visible above details": lambda t: re.sub(r"(sha=\w+ -->\n).*?(<details>)", r"\1\n\2", t, flags=re.S),
             "code inside the block": lambda t: t.replace("### Pending", "```ts\nconst x = 1\n```\n\n### Pending"),
             "block longer than a screen": lambda t: t.replace("### Pending", "- filler\n" * 70 + "\n### Pending"),
