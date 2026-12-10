@@ -10,7 +10,7 @@ spends its time on judgement.
 
 Each requirement ID in spec.md's `## Requirement Traceability` is proven by a test that names it:
 every `Run <name>:` line runs once, and a requirement passes when a line of a green run's output names
-its ID (`(pass) BILL-02 suspends on a failed charge`). A run that prints only a summary names nothing,
+its ID (`(pass) BILL-02 suspends on a failed charge`) and does not report it skipped, pending or xfail. A run that prints only a summary names nothing,
 so the Run line carries the verbose flag. An ID no output line names reads `no test names it`.
 
 A `## Checks` section is optional, for what a test does not prove - a screen state's picture, a walk,
@@ -50,6 +50,10 @@ PROOF_RE = re.compile(r"^\**\s*Proof\s*\**\s*:\s*(.+)$", re.IGNORECASE)
 BUILD_RE = re.compile(r"^\**\s*Build\s*\**\s*:\s*(.+)$", re.IGNORECASE)
 PICTURE_RE = re.compile(r"`?([\w./-]+\.running\.png)`?")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+# A line that reports a test as skipped, pending or expected to fail proves nothing, even in a green
+# run: pytest SKIPPED/XFAIL, unittest "skipped", go "--- SKIP", rspec "(PENDING", jest ○ and ✎, vitest ↓.
+SKIPPED_LINE_RE = re.compile(r"\bSKIP(PED)?\b|\bskipped\b|--- SKIP|\(PENDING\b|\bXFAIL(ED)?\b|"
+                             r"\bexpected failure\b|[\u2193\u25cb\u270e]")
 TAIL = 15
 
 
@@ -252,7 +256,8 @@ def main(argv=None):
     check_result = {cid: [res for c, _, res in rows if c == cid] for cid, _, _ in checks}
     for rid in req_ids:
         green = [n for n in used_runs if not results[runs[n]][0]
-                 and any(names_id(ln, rid) for ln in results[runs[n]][1].splitlines())]
+                 and any(names_id(ln, rid) and not SKIPPED_LINE_RE.search(ln)
+                         for ln in results[runs[n]][1].splitlines())]
         red = [n for n in used_runs if results[runs[n]][0]
                and any(names_id(ln, rid) for ln in results[runs[n]][1].splitlines())]
         by_check = [cid for cid, _, claim in checks if names_id(claim, rid)]

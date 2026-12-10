@@ -46,7 +46,7 @@ Plan and implement features with precision. Thin vertical slices. Right tools. Z
 | Before the first slice | `validate_tasks.py <feature> --execute` - the same checks, the spec and tasks each approved in the user's words, and the `**Build**:` line run once: red before any change stops |
 | Before each commit | `check_commit.py --message "<msg>"` - the message, and no test deleted, skipped, suppressed or with assertions lost against `HEAD`; it also prints what follows the last slice |
 | After the last slice, and after the fix | `check_proofs.py <feature>` - one row per requirement, writes `proofs.md` |
-| Before declaring the feature done | `validate_verification.py <feature>` - proofs green at the last code commit (only `.specs/` may change after it), clean tree, findings closed (a commit, or the user's words), pictures judged in round 1 or 2 (a row the user accepted passes), walk logged, both approvals written |
+| Before declaring the feature done | `validate_verification.py <feature>` - proofs green at the last code commit (only `.specs/` files other than spec.md and tasks.md may change after it), clean tree, findings closed (a commit, or the user's words), pictures judged in round 1 or 2 (a row the user accepted passes), walk logged, both approvals written |
 | After editing a script or a template | `selftest.py` |
 
 Skip a script only when no code-execution tool is available; then perform the same checks by reading the artifact.

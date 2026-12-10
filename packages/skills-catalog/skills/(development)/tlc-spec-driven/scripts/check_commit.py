@@ -57,7 +57,7 @@ TYPES = ["feat", "fix", "refactor", "docs", "test", "style", "perf", "build", "c
 HEADER_RE = re.compile(r"^(?P<type>\w+)(?:\((?P<scope>[^)]+)\))?(?P<bang>!)?: (?P<desc>.+)$")
 
 TEST_PATH_RE = re.compile(r"(^|/)(tests?|__tests__|e2e)/|[._-](test|spec)\.\w+$|_test\.\w+$|(^|/)test_[^/]+\.py$")
-SKIP_RE = re.compile(r"\.(skip|only)\s*\(|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\(|@pytest\.mark\.(skip|xfail)|"
+SKIP_RE = re.compile(r"\.(skip|only)\b(\s*[(`]|\.each\b)|\.skipIf\s*\(|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\(|@pytest\.mark\.(skip|xfail)|"
                      r"@unittest\.skip|\bt\.Skip(Now|f)?\(|@Disabled\b|@Ignore\b|\bpending\s*\(")
 SUPPRESS_RE = re.compile(r"eslint-disable|@ts-ignore|@ts-expect-error|#\s*noqa|#\s*type:\s*ignore|\bnolint\b|"
                          r"@SuppressWarnings|rubocop:disable|biome-ignore|pylint:\s*disable|NOSONAR")
@@ -131,13 +131,17 @@ def git(root, *args):
     return out.stdout if out.returncode == 0 else None
 
 
-def commit_diff(root):
-    """{path: [status, added lines, removed lines]} for what a commit would take now, against HEAD."""
+def commit_diff(root, staged=False):
+    """{path: [status, added lines, removed lines]} for what a commit would take, against HEAD.
+
+    Run by hand before staging, that is the working tree and its untracked files. Run as the
+    commit-msg hook (`staged`), it is the index, which is what git records."""
     if git(root, "rev-parse", "--verify", "HEAD") is None:
         return None
-    status = git(root, "diff", "HEAD", "--name-status", "--no-renames")
-    patch = git(root, "diff", "HEAD", "-U0", "--no-renames", "--no-color")
-    untracked = git(root, "ls-files", "--others", "--exclude-standard")
+    against = ["--cached"] if staged else []
+    status = git(root, "diff", "HEAD", *against, "--name-status", "--no-renames")
+    patch = git(root, "diff", "HEAD", *against, "-U0", "--no-renames", "--no-color")
+    untracked = None if staged else git(root, "ls-files", "--others", "--exclude-standard")
     if status is None or patch is None:
         return None
     files = {}
@@ -166,9 +170,9 @@ def commit_diff(root):
     return files
 
 
-def check_tests(root, message):
+def check_tests(root, message, staged=False):
     """A test is never weakened to make a slice pass: no test deleted, skipped or with assertions lost."""
-    files = commit_diff(root)
+    files = commit_diff(root, staged)
     if not files:
         return []
     errors = []
@@ -187,8 +191,9 @@ def check_tests(root, message):
             if SUPPRESS_RE.search(ln) and not JUSTIFIED_RE.search(ln):
                 errors.append(f"`{path}`: a suppression added with no issue or link on its line - `{ln.strip()[:60]}`")
         if test and not (st == "D" and path in allowed):
-            removed_asserts += len([x for x in removed if ASSERT_RE.search(x)])
-            added_asserts += len([x for x in added if ASSERT_RE.search(x)])
+            # Each assertion counts, not each line: two on one line are two.
+            removed_asserts += sum(len(ASSERT_RE.findall(x)) for x in removed)
+            added_asserts += sum(len(ASSERT_RE.findall(x)) for x in added)
     if removed_asserts > added_asserts:
         errors.append(f"the test files lose {removed_asserts - added_asserts} assertion(s) against HEAD - a test "
                       f"changes only with the requirement it proves; if the requirement changed, spec.md changes first")
@@ -226,7 +231,9 @@ def main(argv=None):
         return 2
 
     errors, warnings = check(message)
-    errors += check_tests(os.path.abspath(args.root), message)
+    # git passes the hook a message file that exists: then the commit is the index, not the tree.
+    hook = bool(args.message is None and args.msgfile and os.path.isfile(args.msgfile))
+    errors += check_tests(os.path.abspath(args.root), message, staged=hook)
     for w in warnings:
         print(f"  WARN  {w}")
     for e in errors:

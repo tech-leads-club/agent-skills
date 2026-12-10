@@ -39,7 +39,7 @@ import re
 import subprocess
 import sys
 
-from lean_config import _section, checks_file, plan_file, plan_marks_binding, plan_owes_pictures, requirement_ids, unapproved
+from lean_config import _section, checks_file, plan_file, plan_owes_pictures, requirement_ids, unapproved
 
 PROOF_RE = re.compile(r"^\**\s*Proof\s*\**\s*:\s*(.+)$", re.IGNORECASE)
 RUNNING_SUFFIX = ".running.png"
@@ -279,11 +279,35 @@ def _git_head(root):
 
 
 def _changed_since(root, sha):
-    try:
-        p = subprocess.run(["git", "diff", "--name-only", sha, "HEAD"], cwd=root, capture_output=True, encoding="utf-8", errors="replace")
-    except OSError:
+    """Paths changed from `sha` to HEAD, relative to the project root, which may sit below the repo's
+    top. A path outside the project gets a `../` so it never reads as `.specs/`. None when `sha` is not
+    an ancestor of HEAD: a proof written on another branch proves nothing here."""
+    def git(*args):
+        try:
+            return subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=root, capture_output=True,
+                                  encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+    ancestor = git("merge-base", "--is-ancestor", sha, "HEAD")
+    p = git("diff", "--name-only", sha, "HEAD")
+    if not ancestor or ancestor.returncode != 0 or not p or p.returncode != 0:
         return None
-    return [x for x in p.stdout.splitlines() if x.strip()] if p.returncode == 0 else None
+    top = git("rev-parse", "--show-prefix")
+    prefix = top.stdout.strip() if top and top.returncode == 0 else ""
+    return [x[len(prefix):] if x.startswith(prefix) else "../" + x
+            for x in p.stdout.splitlines() if x.strip()]
+
+
+def _proofs_stale(root, fdir, sha):
+    """Why proofs written at `sha` no longer hold at HEAD, or None. Commits after them that touch only
+    .specs/ (the report, a closed finding) change no code the proofs ran on, so they owe no rerun.
+    spec.md and tasks.md do: they hold the requirements and the commands the proofs ran."""
+    owed = {os.path.relpath(f, root).replace(os.sep, "/") for f in (plan_file(fdir), checks_file(fdir))}
+    changed = _changed_since(root, sha)
+    if changed is None:
+        return ", which is not an ancestor of HEAD"
+    rerun = [c for c in changed if not c.startswith(".specs/") or c in owed]
+    return f" and {', '.join(rerun[:3])} changed since" if rerun else None
 
 
 PROOFS_AT_RE = re.compile(r"^\**\s*Proofs\s*\**\s*:.*?\bat\s+`?([0-9a-f]{4,40})", re.IGNORECASE | re.MULTILINE)
@@ -321,13 +345,9 @@ def _check_with_proofs(fdir, name, lines, checks_lines):
     if not m:
         errors.append(f"{name}: proofs.md names no `**HEAD**` - run check_proofs.py again")
     elif head and not (head.startswith(m.group(1)) or m.group(1).startswith(head)):
-        # Commits after the proofs that touch only .specs/ (the report, a closed finding) change no
-        # code the proofs ran on, so they do not owe a rerun.
-        changed = _changed_since(root, m.group(1))
-        if changed is None or [c for c in changed if not c.startswith(".specs/")]:
-            outside = ", ".join([c for c in (changed or []) if not c.startswith(".specs/")][:3])
-            errors.append(f"{name}: proofs.md was written at {m.group(1)} and code changed since"
-                          f"{' (' + outside + ')' if outside else ''} - run check_proofs.py again")
+        why = _proofs_stale(root, fdir, m.group(1))
+        if why:
+            errors.append(f"{name}: proofs.md was written at {m.group(1)}{why} - run check_proofs.py again")
 
     tree = re.search(r"\*\*Tree\*\*\s*:\s*(\S+)", pbody)
     if tree and tree.group(1).lower().startswith("dirty"):
