@@ -85,9 +85,11 @@ def check(block):
 
 
 def main(argv):
+    # UTF-8 on any console, and no "\n" -> "\r\n" translation on Windows: put and stamp
+    # print the person's description back, and its line endings must stay as they were.
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", errors="replace")
+            stream.reconfigure(encoding="utf-8", errors="replace", newline="\n")
     if len(argv) < 3 or argv[1] in ("-h", "--help"):
         print(__doc__)
         return 0 if len(argv) > 1 else 2
