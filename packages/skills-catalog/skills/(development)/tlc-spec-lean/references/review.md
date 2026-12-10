@@ -42,7 +42,8 @@ suspicion no probe confirmed, a weak test and anything smaller is a note.
 
 Do not change the code, do not commit, and do not change the data the running app holds or anything
 outside the repository but that scratch directory. To reach a state the data does not have, stub the response in the browser
-or use a throwaway copy of the database, and say which in the review. Write to .specs/features/<feature>/review.md, and reply with the same: your verdict; `## Findings`,
+or use a throwaway copy of the database, and say which in the review. Write to .specs/features/<feature>/review.md, starting with the line `verified_sha: <full sha>` - the output of
+`git rev-parse HEAD` when you began - and reply with the same: your verdict; `## Findings`,
 each problem a probe confirmed, with the probe, and each `differs` row; `## Notes`, the rest, one
 line each.
 
@@ -64,7 +65,10 @@ Read `review.md`. Fix its `## Findings` in one pass, under the same rules as the
 change that makes the probe right, and the probe becomes a test in the repo. Notes are not fixed;
 the report lists them. Then
 write the `**Fix pass:**` line - `done - <what it changed>`, or `done - no changes needed` - in
-`plan.md` when there is one, and commit. The line, not a later commit, records that the
+`plan.md` when there is one, and commit. When the pass committed code, add the line
+`fix_pass_sha: <full sha of that commit>` under `verified_sha` in `review.md`; the reviewer's own
+lines stay as written. A pull request hook may read the two: code may change between them, and
+nothing after `fix_pass_sha`. The line, not a later commit, records that the
 pass happened, so an empty review closes too; it still ends with the build committed and the tree
 clean, including what the reviewer's browser left behind.
 

@@ -1794,8 +1794,8 @@
         "scripts/validate_verification.py"
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
-      "version": "5.0.0",
-      "contentHash": "ce55ed5e17b47770f433c6bade03d44c10d600a834ff306e92d273c5eea0f5c9"
+      "version": "5.1.0",
+      "contentHash": "69bd7c97cb6d39b3f55cfb2e3a3ef92c3c3f4ab07dace11addbf81af0553d53c"
     },
     {
       "name": "tlc-spec-lean",
@@ -1815,8 +1815,8 @@
         "scripts/validate_plan.py"
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
-      "version": "3.3.0",
-      "contentHash": "3184ffc056bd9788e8aaac7edd2495ab948ad7b21aa3d48487eb83dd1ed68f27"
+      "version": "3.4.0",
+      "contentHash": "af3fac3f1741d891dcd0f68f490d9610ff683024ce879a49598c983ba0b17b07"
     },
     {
       "name": "tlc-tickets",

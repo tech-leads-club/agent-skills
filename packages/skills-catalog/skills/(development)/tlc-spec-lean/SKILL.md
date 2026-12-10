@@ -4,7 +4,7 @@ description: 'Spec-driven feature work that freezes what must be true and frees 
 license: CC-BY-4.0
 metadata:
   author: Tech Leads Club - github.com/tech-leads-club
-  version: '3.3.0'
+  version: '3.4.0'
 ---
 
 # Tech Lead's Club - Spec, Lean
