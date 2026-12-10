@@ -103,7 +103,7 @@ requirement ID and a check - never edits an approved one.
 python3 <skill-dir>/scripts/validate_verification.py <feature>
 ```
 
-It reads `proofs.md` at the last code commit - commits after it that touch only `.specs/` (this report, a closed finding) owe no rerun - (every requirement, check and run has a passing row, the build passed, the tree is
+It reads `proofs.md` at the last code commit - commits after it that touch only `.specs/` (this report, a closed finding) owe no rerun, unless they change spec.md or tasks.md - (every requirement, check and run has a passing row, the build passed, the tree is
 clean), `screens.md` when a criterion
 cites a capture, the `**Walked:**`
 line when a check is a walk, and every finding closed (notes owe nothing). `0` means the feature is done.

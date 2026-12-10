@@ -584,6 +584,10 @@ def run_tooling():
         for desc, edit, msg, want_code, want in [
             ("an untouched test passes", lambda: None, "feat: x", 0, "OK"),
             ("a skip marker fails", lambda: write_artifact(test, body.replace("test(", "test.skip(")), "feat: x", 1, "skip or only"),
+            ("a parameterized skip fails", lambda: write_artifact(test, body.replace("test(", "test.skip.each([1])(")),
+                "feat: x", 1, "skip or only"),
+            ("two assertions joined on one line pass", lambda: write_artifact(test, body.replace(
+                "  expect(1).toBe(1)\n  expect(2).toBe(2)\n", "  expect(1).toBe(1); expect(2).toBe(2)\n")), "feat: x", 0, "OK"),
             ("a lost assertion fails", lambda: write_artifact(test, body.replace("  expect(2).toBe(2)\n", "")), "feat: x", 1, "lose 1 assertion"),
             ("an assertion moved to another file passes", lambda: (write_artifact(test, body.replace("  expect(2).toBe(2)\n", "")),
                 write_artifact(os.path.join(repo, "test", "more.test.ts"), 'test("BILL-01 b", () => { expect(2).toBe(2) })\n')), "feat: x", 0, "OK"),
@@ -600,6 +604,23 @@ def run_tooling():
             else:
                 ok = False
                 print(f"  BROKEN  check_commit.py: {desc} - exit {code}: {out.strip()[:300]}")
+        # As the commit-msg hook, git passes a message file and records the index, not the tree.
+        msgfile = os.path.join(tempfile.mkdtemp(prefix="msg-"), "COMMIT_EDITMSG")
+        write_artifact(msgfile, "feat: x\n")
+        for desc, staged, want_code in [("as the hook, a skip staged and undone in the tree fails", True, 1),
+                                        ("as the hook, a skip left unstaged passes", False, 0)]:
+            sh("reset", "-q", "--hard")
+            write_artifact(test, body.replace("test(", "test.skip("))
+            if staged:
+                sh("add", "-A")
+                write_artifact(test, body)
+            code, out = run_script("check_commit.py", msgfile, "--root", repo)
+            if code == want_code:
+                print(f"  ok      check_commit.py: {desc}")
+            else:
+                ok = False
+                print(f"  BROKEN  check_commit.py: {desc} - exit {code}: {out.strip()[:300]}")
+        shutil.rmtree(os.path.dirname(msgfile), ignore_errors=True)
     finally:
         shutil.rmtree(repo, ignore_errors=True)
 
@@ -679,6 +700,7 @@ def run_tooling():
             ("a tasks.md with no Checks section is accepted", "", "", [], 0, "0 error"),
             ("an old tasks.md with a Mutations line is accepted", "", "", [], 0, "0 error"),
             ("a slice with no IDs fails", "", "", [], 1, "S1: names no requirement ID"),
+            ("a tasks.md with no slice fails", "", "", [], 1, "no slices"),
             ("a tasks.md with no Slice gate line fails", "", "", [], 1, "no `Slice gate:` line"),
             ("a requirement no slice closes fails", "", "", [], 1, "BILL-01: no slice closes it"),
             ("a slice closing an ID the spec lacks fails", "", "", [], 1, "S1: closes BILL-02, which no criterion"),
@@ -709,6 +731,8 @@ def run_tooling():
                 tasks_md = tasks_md.split("## Checks")[0]
             elif "Mutations" in desc:
                 tasks_md = tasks_md.replace("**Build**:", "**Mutations**: 3\n**Build**:")
+            elif "no slice fails" in desc:
+                tasks_md = tasks_md.replace("- [ ] **S1** Suspend on a failed charge - BILL-02\n", "")
             elif "no IDs" in desc:
                 tasks_md = tasks_md.replace(" - BILL-02\n", "\n")
             elif "no Slice gate" in desc:
@@ -886,6 +910,57 @@ A failed charge leaves the account active.
 
 1. **BILL-01** WHEN a charge fails THEN the system SHALL suspend the subscription
 """
+
+
+def run_proof_reuse():
+    """validate_verification.py: proofs hold across commits that touch only the report, not across
+    code, spec.md or tasks.md, nor from a commit HEAD does not descend from. The project sits in a
+    subfolder of its repo, as in a monorepo."""
+    import shutil
+    repo = tempfile.mkdtemp(prefix="reuse-")
+    root = os.path.join(repo, "packages", "api")
+    fdir = os.path.join(root, ".specs", "features", FEATURE)
+    os.makedirs(fdir)
+    os.makedirs(os.path.join(root, "src"))
+    os.makedirs(os.path.join(repo, "web"))
+    git = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, encoding="utf-8")
+    git("init", "-q"); git("config", "user.email", "t@t"); git("config", "user.name", "t")
+    files = {"report": os.path.join(fdir, "verification.md"), "tasks": os.path.join(fdir, "tasks.md"),
+             "spec": os.path.join(fdir, "spec.md"), "code": os.path.join(root, "src", "billing.ts"),
+             "other package": os.path.join(repo, "web", "app.ts")}
+    for path in files.values():
+        write_artifact(path, "v1\n")
+    git("add", "-A"); git("commit", "-qm", "proofs")
+    base = git("rev-parse", "--short", "HEAD").stdout.strip()
+    ok = True
+    try:
+        spec = importlib.util.spec_from_file_location("vv_reuse", os.path.join(HERE, "validate_verification.py"))
+        vv = importlib.util.module_from_spec(spec); sys.path.insert(0, HERE); spec.loader.exec_module(vv)
+        cases = [("a commit of the report only keeps the proofs", "report", None),
+                 ("a commit to tasks.md owes a rerun", "tasks", "tasks.md"),
+                 ("a commit to spec.md owes a rerun", "spec", "spec.md"),
+                 ("a code commit owes a rerun", "code", "src/billing.ts"),
+                 ("a commit in another package owes a rerun", "other package", "../web/app.ts"),
+                 ("proofs from another branch do not hold", "side", "not an ancestor")]
+        for desc, what, want in cases:
+            git("checkout", "-q", "--detach", base)
+            sha = base
+            if what == "side":
+                write_artifact(files["code"], "side\n"); git("commit", "-qam", "side")
+                sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+                git("checkout", "-q", "--detach", base)
+                write_artifact(files["report"], "v2\n"); git("commit", "-qam", "report")
+            else:
+                write_artifact(files[what], "v2\n"); git("commit", "-qam", what)
+            got = vv._proofs_stale(root, fdir, sha)
+            if (got is None) if want is None else (got is not None and want in got):
+                print(f"  ok      validate_verification.py: {desc}")
+            else:
+                ok = False
+                print(f"  BROKEN  validate_verification.py: {desc} - expected {want!r}, got {got!r}")
+    finally:
+        shutil.rmtree(repo, ignore_errors=True)
+    return ok
 
 
 def run_verifier_history():
@@ -1089,6 +1164,9 @@ def run_proofs_tooling():
             ("a requirement a passing test names passes; one no test names fails",
              ["BILL-01", "BILL-02"], {"unit": f'{r} 0 "PASS BILL-01 suspends on a failed charge"'}, "",
              1, {"BILL-01": "pass", "BILL-02": "**no test names it**"}),
+            ("a requirement named only on a skipped line fails",
+             ["BILL-01"], {"unit": f'{r} 0 "SKIPPED BILL-01 suspends" "PASS billing keeps a paid account"'}, "",
+             1, {"BILL-01": "**no test names it**"}),
             ("BILL-1 is not BILL-10",
              ["BILL-1"], {"unit": f'{r} 0 "PASS BILL-10 suspends"'}, "", 1, {"BILL-1": "**no test names it**"}),
             ("a requirement named only in a red run fails",
@@ -1244,6 +1322,8 @@ def main(argv=None):
         shutil.rmtree(root)
 
     tooling = [run_tooling()]
+    if shipped("validate_verification"):
+        tooling.append(run_proof_reuse())
     if shipped("check_proofs"):
         tooling.append(run_proofs_tooling())
     if shipped("validate_spec"):

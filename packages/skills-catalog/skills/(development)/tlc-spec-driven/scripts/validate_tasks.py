@@ -181,7 +181,7 @@ def check(tasks_path):
 
     slices = parse_slices(lines)
     if not slices:
-        warnings.append("no slices (### S1: ...) parsed - is this file filled in?")
+        errors.append("no slices (### S1: ...) parsed - a tasks.md with no slice closes no requirement")
         return errors, warnings
     spec = os.path.join(os.path.dirname(os.path.abspath(tasks_path)), "spec.md")
     spec_ids = []
