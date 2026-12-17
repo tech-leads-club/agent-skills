@@ -1,6 +1,6 @@
 # Agent Skills
 
-> 97 packaged instruction sets that extend AI coding agents with reviewed workflows and domain expertise. Each skill is a Markdown file plus optional scripts, templates and reference docs, installable into 19 agents including Cursor, Claude Code, GitHub Copilot, Windsurf and Cline.
+> 98 packaged instruction sets that extend AI coding agents with reviewed workflows and domain expertise. Each skill is a Markdown file plus optional scripts, templates and reference docs, installable into 19 agents including Cursor, Claude Code, GitHub Copilot, Windsurf and Cline.
 
 Install any skill with `npx @tech-leads-club/agent-skills install --skill <id>`. Add `--agent <id>` to target one agent, or `--global` to install for every project. Source: https://github.com/tech-leads-club/agent-skills
 
@@ -12,7 +12,7 @@ Install any skill with `npx @tech-leads-club/agent-skills install --skill <id>`.
 - [Decision Making](https://agent-skills.techleads.club/categories/decision-making/): 2 skills. Skills for critical thinking, structured dissent, and decision quality
 - [Design](https://agent-skills.techleads.club/categories/design/): 4 skills. Skills for UI/UX design and design systems
 - [Go-to-Market](https://agent-skills.techleads.club/categories/gtm/): 18 skills. Skills for GTM, pricing, outbound, inbound, paid, retention, and GTM operations
-- [Development](https://agent-skills.techleads.club/categories/development/): 21 skills. Skills for software development workflows
+- [Development](https://agent-skills.techleads.club/categories/development/): 22 skills. Skills for software development workflows
 - [Learning & Growth](https://agent-skills.techleads.club/categories/learning/): 1 skill. Skills for deliberate learning, skill development, and knowledge retention during AI-assisted work
 - [Monitoring](https://agent-skills.techleads.club/categories/monitoring/): 1 skill. Skills for observability, logging, and system monitoring
 - [Performance](https://agent-skills.techleads.club/categories/performance/): 4 skills. Skills for web performance optimization, audits, and monitoring
@@ -68,6 +68,7 @@ Install any skill with `npx @tech-leads-club/agent-skills install --skill <id>`.
 - [Core Web Vitals optimization](https://agent-skills.techleads.club/skills/core-web-vitals/): Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking
 - [Coupling Analysis Skill](https://agent-skills.techleads.club/skills/coupling-analysis/): Analyzes coupling between modules using the three-dimensional model (strength, distance, volatility) from "Balancing Coupling in Software Design"
 - [Cursor Subagent Creator](https://agent-skills.techleads.club/skills/cursor-subagent-creator/): Creates Cursor-specific AI subagents with isolated context for complex multi-step workflows
+- [Daily async](https://agent-skills.techleads.club/skills/daily-async/): Builds an async standup or status update (Yesterday/Today) from Claude Code and omp agent sessions, GitHub PRs, issue tracker cards (Jira, GitHub Issues, Linear) and messenger messages (Slack, Teams, Discord); triages what was and was not done, finds forgotten follow-ups and proposes an action for each. Writes daily.json and a local HTML page with status and links
 - [Decomposition Planning and Roadmap](https://agent-skills.techleads.club/skills/decomposition-planning-roadmap/): Creates step-by-step decomposition plans and migration roadmaps for breaking apart monolithic applications
 - [Demo](https://agent-skills.techleads.club/skills/demo/): Record a demo video of a web app feature or flow on a real desktop (Docker, Xvfb, XFCE, real X cursor), producing an mp4 plus a click/hover/scroll/type telemetry file. Takes a flow description, an existing demo name or path, or init
 - [Deploy to Render](https://agent-skills.techleads.club/skills/render-deploy/): Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks

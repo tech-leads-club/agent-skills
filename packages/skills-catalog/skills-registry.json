@@ -653,6 +653,25 @@
       "contentHash": "658a170d783a694e638814bed35a738184795da2d0f0b36489cac94a478cd8d7"
     },
     {
+      "name": "daily-async",
+      "description": "Builds an async standup or status update (Yesterday/Today) from Claude Code and omp agent sessions, GitHub PRs, issue tracker cards (Jira, GitHub Issues, Linear) and messenger messages (Slack, Teams, Discord); triages what was and was not done, finds forgotten follow-ups and proposes an action for each. Writes daily.json and a local HTML page with status and links. Use when the user asks for a \"daily\", \"daily async\", \"standup\", \"scrum update\", \"status update\", \"sync update\", \"check-in\", \"what did I do yesterday\", \"what did I forget\", \"o que eu fiz ontem\", \"resumo de ontem e hoje\" or \"o que eu esqueci\". Do NOT use for team-wide or sprint reports about other people, release notes, or summarizing a single Slack channel.",
+      "category": "development",
+      "path": "(development)/daily-async",
+      "files": [
+        "SKILL.md",
+        "assets/daily.example.json",
+        "assets/index.html",
+        "references/messenger.md",
+        "scripts/sessions.sh",
+        "scripts/validate-daily.bat",
+        "scripts/validate-daily.jq",
+        "scripts/validate-daily.sh"
+      ],
+      "author": "github.com/manoel-freitas",
+      "version": "1.0.0",
+      "contentHash": "5512159268aa98c153deb1e7f91c78a45c77a49b1f4b24abf2dc6ac59aa1a1fe"
+    },
+    {
       "name": "decomposition-planning-roadmap",
       "description": "Creates step-by-step decomposition plans and migration roadmaps for breaking apart monolithic applications. Use when asking \"what order should I extract services?\", \"plan my migration\", \"create a decomposition roadmap\", \"prioritize what to split\", \"monolith to microservices strategy\", or tracking decomposition progress. Do NOT use for domain analysis (use domain-analysis) or component sizing (use component-identification-sizing).",
       "category": "architecture",

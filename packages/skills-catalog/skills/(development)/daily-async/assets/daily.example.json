@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-18",
+  "generated_at": "2026-11-18 10:15",
+  "sources": ["claude", "omp", "github", "jira", "slack"],
+  "stats": { "prs_merged": 5, "prs_open": 1, "jira_resolved": 2, "sessions": 9, "forgotten": 1 },
+  "yesterday": [
+    { "project": "api", "items": [
+      { "text": "Validate payload before writing", "status": "done",
+        "links": [ { "label": "PROJ-538", "url": "https://example.atlassian.net/browse/PROJ-538", "kind": "jira" },
+                   { "label": "#569", "url": "https://github.com/org/api/pull/569", "kind": "pr" } ] }
+    ] }
+  ],
+  "today": [
+    { "project": "web", "items": [ { "text": "Finish the settings page", "status": "wip", "links": [] } ] }
+  ],
+  "forgotten": [
+    { "text": "PR #597 without review", "source": "github", "age_days": 3, "status": "blocked",
+      "proposal": "ask for review in #team",
+      "links": [ { "label": "#597", "url": "https://github.com/org/web/pull/597", "kind": "pr" } ] }
+  ],
+  "slack": [
+    { "kind": "mention", "channel": "#team", "text": "Asked about the release date", "answered": false,
+      "url": "https://example.slack.com/archives/C000/p000", "proposal": "reply in the thread" }
+  ],
+  "markdown": "**Yesterday**\n- **api:** merged 5 PRs.\n\n**Today**\n- Pending: review of PR #597."
+}
