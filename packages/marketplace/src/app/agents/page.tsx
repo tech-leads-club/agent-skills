@@ -45,6 +45,12 @@ export default function AgentsPage() {
             handles the one thing that differs between them: where each agent reads its skills from. Pick your agent for
             the exact install command and paths.
           </p>
+          <p className="text-base text-gray-500 dark:text-gray-400 leading-relaxed max-w-3xl mt-3">
+            Run <code className="font-mono text-sm">npx @tech-leads-club/agent-skills</code> with no arguments for the
+            interactive installer, which preselects the agents it finds on your machine. Add{' '}
+            <code className="font-mono text-sm">--global</code> to install a skill once for every project, into the
+            agent&apos;s global directory.
+          </p>
         </header>
 
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -62,7 +68,15 @@ export default function AgentsPage() {
                 </Link>
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">{agent.description}</p>
-              <p className="text-xs font-mono text-gray-400 dark:text-gray-500">{agent.skillsDir}</p>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs mb-3">
+                <dt className="text-gray-500 dark:text-gray-400">Project</dt>
+                <dd className="font-mono text-gray-600 dark:text-gray-300 break-all">{agent.skillsDir}</dd>
+                <dt className="text-gray-500 dark:text-gray-400">Global</dt>
+                <dd className="font-mono text-gray-600 dark:text-gray-300 break-all">{agent.globalSkillsDir}</dd>
+              </dl>
+              <code className="block text-xs font-mono text-sky-600 dark:text-sky-400 break-all">
+                npx @tech-leads-club/agent-skills install --agent {agent.id}
+              </code>
             </li>
           ))}
         </ul>

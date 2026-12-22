@@ -10,6 +10,7 @@ import { populatedCategories } from '../lib/catalog'
 import { buildPageMetadata } from '../lib/seo/metadata'
 import { graph, organizationSchema, websiteSchema } from '../lib/seo/schema'
 import { SITE_DESCRIPTION, SITE_NAME } from '../lib/seo/site'
+import { parseSkillDescription } from '../lib/seo/skill-description'
 import { routes } from '../lib/seo/urls'
 
 const HERO_SKILL_ID = 'tlc-spec-driven'
@@ -50,17 +51,18 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-gray-100 leading-[1.1] tracking-tight mb-5">
-                Skills for smarter <span className="text-blue-600 dark:text-blue-400">AI agents</span>
+                Agent skills for <span className="text-blue-600 dark:text-blue-400">AI coding agents</span>
               </h1>
 
               <p className="text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-8 max-w-md">
-                Extend your agent's capabilities with curated skills — specialized workflows, domain expertise, and tool
-                integrations.
+                A security-scanned registry of reusable skills for Claude Code, Cursor, GitHub Copilot, Windsurf, Cline
+                and {stats.totalAgents - 5} more agents — specialized workflows, domain expertise and tool integrations,
+                installed with one command.
               </p>
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/skills"
+                  href={routes.skills()}
                   className="px-7 py-3.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/25 hover:-translate-y-0.5"
                 >
                   Browse Skills
@@ -90,7 +92,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">Featured Skills</h2>
             <Link
-              href="/skills"
+              href={routes.skills()}
               className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1"
             >
               View All →
@@ -115,7 +117,7 @@ export default function HomePage() {
                   </div>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-3 tracking-tight">
                     <Link
-                      href="/tlc-spec-driven"
+                      href={routes.specDriven()}
                       className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       {heroSkill.name}
@@ -130,7 +132,7 @@ export default function HomePage() {
                   <div className="flex flex-wrap items-center gap-3">
                     <CopyButton text={heroInstallCommand} />
                     <Link
-                      href="/tlc-spec-driven"
+                      href={routes.specDriven()}
                       className="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20 flex items-center gap-1.5 text-sm"
                     >
                       View Skill →
@@ -154,7 +156,7 @@ export default function HomePage() {
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 tracking-tight">
                       <Link
-                        href={`/skills/${skill.id}`}
+                        href={routes.skill(skill.id)}
                         className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         {skill.name}
@@ -163,7 +165,7 @@ export default function HomePage() {
                     <CategoryBadge categoryId={skill.category} categoryName={category?.name || skill.category} />
                   </div>
                   <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-3">
-                    {skill.description}
+                    {parseSkillDescription(skill.description).summary}
                   </p>
                   <div className="bg-slate-900 dark:bg-slate-950 rounded-lg p-2.5 flex items-center justify-between gap-2 mt-auto">
                     <code className="text-xs text-sky-400 font-mono truncate">{installCommand}</code>
@@ -171,7 +173,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex justify-end">
                     <Link
-                      href={`/skills/${skill.id}`}
+                      href={routes.skill(skill.id)}
                       className="text-[13px] font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1"
                     >
                       View Details

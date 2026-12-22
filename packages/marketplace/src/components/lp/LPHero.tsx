@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { routes } from '../../lib/seo/urls'
 import { CopyButton } from '../CopyButton'
 
 const INSTALL_CMD = 'npx @tech-leads-club/agent-skills install --skill tlc-spec-driven'
@@ -22,9 +23,9 @@ export function LPHero() {
         </h1>
 
         <p className="text-lg sm:text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto mb-10">
-          Built for complex, high-quality codebases. Every requirement becomes a traceable, atomically-committed
-          task, then a second agent checks the result. In our 4-framework benchmark, the most consistent — highest
-          average score and the best test completeness. Works with any stack, on the agents we support.
+          Built for complex, high-quality codebases. Every requirement becomes a traceable, atomically-committed task,
+          then a second agent checks the result. In our 4-framework benchmark, the most consistent — highest average
+          score and the best test completeness. Works with any stack, on the agents we support.
         </p>
 
         <div className="max-w-xl mx-auto">
@@ -37,7 +38,10 @@ export function LPHero() {
           </div>
           <p className="text-xs text-gray-400 dark:text-gray-500">
             Works with Cursor, Claude Code, Copilot, Windsurf, Cline and{' '}
-            <Link href="/skills" className="underline underline-offset-2 hover:text-gray-600 dark:hover:text-gray-300">
+            <Link
+              href={routes.skills()}
+              className="underline underline-offset-2 hover:text-gray-600 dark:hover:text-gray-300"
+            >
               14 others
             </Link>
             .

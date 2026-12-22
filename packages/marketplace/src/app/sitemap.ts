@@ -33,11 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    ...catalog.agents.map((agent) => ({
-      url: absoluteUrl(routes.agent(agent.id)),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
+    // invariant: per-agent pages are noindex (see agents/[agent]/page.tsx), so they stay out of the sitemap.
     ...catalog.skills.map((skill) => ({
       url: absoluteUrl(routes.skill(skill.id)),
       lastModified: skill.metadata.lastModified,

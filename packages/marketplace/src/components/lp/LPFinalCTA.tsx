@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { routes } from '../../lib/seo/urls'
 import { CopyButton } from '../CopyButton'
 
 const INSTALL_CMD = 'npx @tech-leads-club/agent-skills install --skill tlc-spec-driven'
@@ -42,14 +43,14 @@ export function LPFinalCTA() {
           </a>
           <span className="text-gray-300 dark:text-gray-700">·</span>
           <Link
-            href="/skills/tlc-spec-driven"
+            href={routes.skill('tlc-spec-driven')}
             className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 font-medium transition-colors"
           >
             View skill details →
           </Link>
           <span className="text-gray-300 dark:text-gray-700">·</span>
           <Link
-            href="/skills"
+            href={routes.skills()}
             className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 font-medium transition-colors"
           >
             Browse all skills
