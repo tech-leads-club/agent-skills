@@ -90,6 +90,7 @@ To reproduce what CI runs before opening anything:
 
 ```bash
 npx nx affected -t lint test build --base=origin/main
+npm run lint
 npx tsx tools/validate-skills.ts --batch packages/skills-catalog/skills
 ```
 

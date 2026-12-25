@@ -40,7 +40,7 @@ export default defineConfig([
     // These scripts also hold callbacks that Playwright or Puppeteer runs inside the page.
     name: 'browser-automation-scripts',
     files: ['**/mermaid-studio/scripts/render.mjs', '**/demo/assets/lib.mjs'],
-    languageOptions: { globals: { ...globals.node, window: 'readonly', document: 'readonly' } },
+    languageOptions: { globals: { window: 'readonly', document: 'readonly' } },
   },
   {
     files: ['packages/*/package.json'],
