@@ -290,6 +290,7 @@ R = 1.0+1.0+0.5+0.5+0.5+0.25 = **3.75**
 4. AC3 I2 (UNMET) — 409 doesn't inform existing sub → return the existing subscription in the conflict payload.
 
 **Harness (ensure implemented):**
+
 5. AC5 I3 / e2e (UNMET) — bare 500 + no idempotent-retry e2e → map to a clear domain error and add a retry e2e (twice ⇒ no dup).
 6. AC4 e2e (UNMET) — no access assertion → e2e hitting `GET /subscription/user/:id/active` proving `Trialing` grants access.
 7. AC2 e2e (UNMET) — assert default 14 propagated to Stripe when `trialDays` omitted.
