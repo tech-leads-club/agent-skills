@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "archiver": "^8.0.0",
     "clsx": "^2.1.1",
     "github-markdown-css": "^5.9.0",
     "gray-matter": "^4.0.3",
@@ -40,7 +41,6 @@
     "react-markdown": "^10.1.0",
     "recharts": "^3.11.3",
     "rehype-highlight": "^7.0.2",
-    "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.3.5"
   },
@@ -49,7 +49,6 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "archiver": "^8.0.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }

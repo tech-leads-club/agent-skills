@@ -133,7 +133,7 @@ async function renderAscii(mmdContent, bmPath, opts) {
 
     throw new Error("No suitable render function found in beautiful-mermaid");
   } catch (e) {
-    throw new Error(`beautiful-mermaid ASCII rendering failed: ${e.message}`);
+    throw new Error(`beautiful-mermaid ASCII rendering failed: ${e.message}`, { cause: e });
   }
 }
 
