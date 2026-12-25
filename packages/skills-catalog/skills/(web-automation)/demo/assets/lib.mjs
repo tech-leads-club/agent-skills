@@ -88,11 +88,15 @@ function fail(error) {
         '1',
         `${FAILED_OUT}.png`,
       ])
-    } catch {}
+    } catch {
+      // The screenshot is optional; the failure report below must still be written.
+    }
     let url = null
     try {
       url = current?.url() ?? null
-    } catch {}
+    } catch {
+      // The page may already be closed, so the report goes out without a URL.
+    }
     writeFileSync(
       `${FAILED_OUT}.json`,
       JSON.stringify(

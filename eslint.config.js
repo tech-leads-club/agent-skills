@@ -2,6 +2,7 @@ import js from '@eslint/js'
 import nxPlugin from '@nx/eslint-plugin'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import globals from 'globals'
 import * as jsoncParser from 'jsonc-eslint-parser'
 import tseslint from 'typescript-eslint'
 
@@ -10,7 +11,7 @@ export default defineConfig([
   ...tseslint.configs.recommended,
   eslintConfigPrettier,
   globalIgnores([
-    'dist/**',
+    '**/dist/**',
     'node_modules/**',
     '**/*.js',
     '**/*.d.ts',
@@ -21,14 +22,25 @@ export default defineConfig([
   ]),
   {
     name: 'tlc-typescript',
-    files: ['**/*.ts'],
-    languageOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    files: ['**/*.{ts,tsx,mjs}'],
+    languageOptions: { sourceType: 'module' },
     rules: {
       'prefer-const': 'error',
       'no-var': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'error',
     },
+  },
+  {
+    name: 'node-scripts',
+    files: ['**/*.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    // These scripts also hold callbacks that Playwright or Puppeteer runs inside the page.
+    name: 'browser-automation-scripts',
+    files: ['**/mermaid-studio/scripts/render.mjs', '**/demo/assets/lib.mjs'],
+    languageOptions: { globals: { ...globals.node, window: 'readonly', document: 'readonly' } },
   },
   {
     files: ['packages/*/package.json'],

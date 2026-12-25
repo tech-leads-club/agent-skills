@@ -53,6 +53,9 @@ jobs:
           app-slug: ${{ steps.app-token.outputs.app-slug }}
           git-config: true
 
+      - name: Lint Repository
+        run: npm run lint
+
       - name: Run Affected
         run: npx nx affected -t lint test build --parallel=3 || NX_NO_CLOUD=true npx nx affected -t lint test build --parallel=3
         continue-on-error: false
