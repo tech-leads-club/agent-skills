@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily async</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --fg: #1d2129; --muted: #667085; --line: #e4e7ec;
+    --done: #12b76a; --wip: #2e90fa; --blocked: #f04438; --not_done: #f79009; --chip: #eef2f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --card: #171a21; --fg: #e6e8ec; --muted: #98a2b3; --line: #2a2f3a; --chip: #232833; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  h3 { font-size: 15px; margin: 0 0 8px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .stat b { display: block; font-size: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; color: #fff; margin-left: 6px; white-space: nowrap; }
+  .links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { font-size: 12px; text-decoration: none; color: var(--fg); background: var(--chip); border-radius: 6px; padding: 1px 8px; }
+  .links a:hover { outline: 1px solid var(--muted); }
+  .proposal { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .proposal::before { content: "→ "; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--c); }
+  pre { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 13px; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  .err { color: var(--blocked); }
+</style>
+</head>
+<body>
+<main id="app"><p class="sub">Loading daily.json…</p></main>
+<script>
+const LABEL = { done: "done", wip: "in progress", blocked: "blocked", not_done: "not done" };
+const ICON = { pr: "⇄", jira: "◆", issue: "●", slack: "#", doc: "▤", commit: "◦" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const safeUrl = u => /^https?:\/\//.test(u || "") ? u : "#";
+const links = ls => ls?.length ? `<div class="links">${ls.map(l =>
+  `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${ICON[l.kind] || "↗"} ${esc(l.label)}</a>`).join("")}</div>` : "";
+const pill = s => s ? `<span class="pill" style="background:var(--${s})">${LABEL[s] || esc(s)}</span>` : "";
+const item = it => `<li><span class="dot" style="background:var(--${it.status || "muted"})"></span><div>
+  ${esc(it.text)}${pill(it.status)}${it.proposal ? `<div class="proposal">${esc(it.proposal)}</div>` : ""}${links(it.links)}</div></li>`;
+const groups = gs => (gs || []).map(g => `<div class="card"><h3>${esc(g.project)}</h3><ul>${g.items.map(item).join("")}</ul></div>`).join("");
+
+fetch("daily.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  const st = d.stats || {};
+  const stat = (k, l) => st[k] != null ? `<div class="stat"><b>${esc(st[k])}</b><span class="sub">${l}</span></div>` : "";
+  const forgotten = (d.forgotten || []).map(f => ({ ...f, status: f.status || "not_done",
+    text: `${f.text}${f.age_days != null ? ` · stale ${f.age_days}d` : ""}${f.source ? ` · ${f.source}` : ""}` }));
+  const slack = (d.slack || []).map(s => ({ text: `${s.kind === "mention" ? "Mention" : "Me"} in ${s.channel}: ${s.text}`,
+    status: s.kind === "mention" ? (s.answered ? "done" : "not_done") : null, proposal: s.proposal,
+    links: s.url ? [{ label: "open", url: s.url, kind: "slack" }] : [] }));
+  document.title = `Daily ${d.date}`;
+  document.getElementById("app").innerHTML = `
+    <h1>Daily async · ${esc(d.date)}</h1>
+    <div class="sub">generated ${esc(d.generated_at)} · sources: ${esc((d.sources || []).join(", "))}</div>
+    <div class="legend">${Object.keys(LABEL).map(k => `<span style="--c:var(--${k})">${LABEL[k]}</span>`).join("")}</div>
+    <div class="stats">${stat("prs_merged", "PRs merged")}${stat("prs_open", "PRs open")}${stat("jira_resolved", "cards resolved")}${stat("sessions", "agent sessions")}${stat("forgotten", "forgotten follow-ups")}</div>
+    <h2>Yesterday</h2>${groups(d.yesterday)}
+    <h2>Today</h2>${groups(d.today)}
+    ${forgotten.length ? `<h2>Forgotten — proposed actions</h2><div class="card"><ul>${forgotten.map(item).join("")}</ul></div>` : ""}
+    ${slack.length ? `<h2>Messages</h2><div class="card"><ul>${slack.map(item).join("")}</ul></div>` : ""}
+    <h2>Text to paste <button id="copy">copy</button></h2><pre id="md">${esc(d.markdown)}</pre>`;
+  document.getElementById("copy").onclick = e => navigator.clipboard.writeText(d.markdown || "").then(() => e.target.textContent = "copied");
+}).catch(e => document.getElementById("app").innerHTML = `<p class="err">Failed to read daily.json: ${esc(e.message)}</p>`);
+</script>
+</body>
+</html>
