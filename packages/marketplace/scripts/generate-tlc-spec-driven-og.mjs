@@ -1,7 +1,7 @@
+import { Resvg } from '@resvg/resvg-js'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Resvg } from '@resvg/resvg-js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const publicDir = join(__dirname, '../public')
@@ -16,19 +16,9 @@ const phases = [
   { label: 'EXECUTE', color: '#10B981' },
 ]
 
-const features = [
-  'Atomic tasks',
-  'Independent validation',
-  'Requirement traceability',
-  'Persistent state',
-]
+const features = ['Atomic tasks', 'Independent validation', 'Requirement traceability', 'Persistent state']
 
-const benchmarkItems = [
-  '4 Adaptive Phases',
-  'Independent check',
-  'Independent Validation',
-  'Requirement Traceability',
-]
+const benchmarkItems = ['4 Adaptive Phases', 'Independent check', 'Independent Validation', 'Requirement Traceability']
 
 function textBaselineY(centerY, fontSize) {
   return centerY + Math.round(fontSize * 0.36)
@@ -43,9 +33,7 @@ const BADGE_PAD_Y = 9
 const BADGE_DOT_R = 4
 const BADGE_DOT_GAP = 8
 const BADGE_TEXT_W = Math.ceil(
-  BADGE_LABEL.length * BADGE_FONT_SIZE * 0.62 +
-    BADGE_LABEL.length * BADGE_FONT_SIZE * BADGE_LETTER_SPACING +
-    8,
+  BADGE_LABEL.length * BADGE_FONT_SIZE * 0.62 + BADGE_LABEL.length * BADGE_FONT_SIZE * BADGE_LETTER_SPACING + 8,
 )
 const BADGE_W = BADGE_PAD_X * 2 + BADGE_DOT_R * 2 + BADGE_DOT_GAP + BADGE_TEXT_W
 const BADGE_H = BADGE_PAD_Y * 2 + BADGE_FONT_SIZE

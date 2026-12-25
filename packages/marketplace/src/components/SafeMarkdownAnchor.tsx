@@ -20,11 +20,7 @@ export function SafeMarkdownAnchor({ href, children, ...rest }: Props) {
   if (presentation === 'anchor') {
     const external = href != null && /^https?:/i.test(href.trim())
     return (
-      <a
-        {...anchorProps}
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
+      <a {...anchorProps} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
       </a>
     )

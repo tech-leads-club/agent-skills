@@ -72,8 +72,8 @@ export function LPQuality() {
             How quality is built and ensured
           </h2>
           <p className="text-[15px] text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Quality is not a final review bolted on at the end. The harness learns how your project tests, puts the
-            test in the task, and a second agent checks the result.
+            Quality is not a final review bolted on at the end. The harness learns how your project tests, puts the test
+            in the task, and a second agent checks the result.
           </p>
         </div>
 

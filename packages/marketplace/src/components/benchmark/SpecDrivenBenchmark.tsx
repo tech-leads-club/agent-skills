@@ -44,8 +44,7 @@ export function SpecDrivenBenchmark({ skillId }: SpecDrivenBenchmarkProps) {
         </h2>
         <p className="text-[15px] text-gray-500 dark:text-gray-400 leading-relaxed max-w-3xl">
           Benchmarked against other spec-driven development frameworks on a real, non-trivial PRD. TLC 3.* runs in its
-          recommended role-split ({planningModel} plans, {implementationModel} implements); the other frameworks run on
-          {' '}
+          recommended role-split ({planningModel} plans, {implementationModel} implements); the other frameworks run on{' '}
           {implementationModel}. Three end-to-end runs each, scored by an auditable binary-check LLM judge.
         </p>
       </div>
