@@ -1,4 +1,4 @@
-import { Box, Text, useInput, useStdout } from 'ink'
+import { Box, Text, useInput, useWindowSize } from 'ink'
 import BigText from 'ink-big-text'
 import Gradient from 'ink-gradient'
 import type { ChildProcess } from 'node:child_process'
@@ -178,8 +178,7 @@ function SpeedIndicator({ speed, paused }: { speed: number; paused: boolean }) {
 }
 
 export function CreditsView({ onExit }: CreditsViewProps) {
-  const { stdout } = useStdout()
-  const termRows = stdout?.rows ?? 24
+  const { rows: termRows } = useWindowSize()
   const scrollAreaHeight = Math.max(6, termRows - HEADER_HEIGHT - 4)
 
   const [contributors, setContributors] = useState<GitHubContributor[]>([])

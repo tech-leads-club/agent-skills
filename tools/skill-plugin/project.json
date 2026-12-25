@@ -7,9 +7,7 @@
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/tools/skill-plugin",
         "main": "tools/skill-plugin/src/index.ts",
@@ -38,24 +36,14 @@
         ]
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/{projectRoot}"
-      ],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "tools/skill-plugin/jest.config.ts"
-      },
-      "configurations": {
-        "default": {
-          "passWithNoTests": true
+        "command": "jest --config tools/skill-plugin/jest.config.ts",
+        "env": {
+          "NODE_OPTIONS": "--experimental-vm-modules"
         }
-      },
-      "env": {
-        "NODE_OPTIONS": "--experimental-vm-modules"
       }
     }
   }

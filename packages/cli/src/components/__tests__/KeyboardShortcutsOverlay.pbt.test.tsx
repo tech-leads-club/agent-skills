@@ -105,8 +105,8 @@ describe('KeyboardShortcutsOverlay - Property-Based Tests', () => {
     jest.useRealTimers()
   })
 
-  it('should dismiss on ANY random key press when visible', () => {
-    fc.assert(
+  it('should dismiss on ANY random key press when visible', async () => {
+    await fc.assert(
       fc.property(
         // Generate random key inputs
         fc.record({

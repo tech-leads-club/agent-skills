@@ -16,6 +16,7 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "incremental": true,
+    "types": ["jest", "node"],
     "plugins": [{ "name": "next" }]
   },
   "include": [

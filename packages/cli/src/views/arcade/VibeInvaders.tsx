@@ -1,4 +1,4 @@
-import { Box, Text, useInput, useStdout } from 'ink'
+import { Box, Text, useInput, useWindowSize } from 'ink'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { colors } from '../../theme'
@@ -87,9 +87,7 @@ interface VibeInvadersProps {
 }
 
 export function VibeInvaders({ onExit }: VibeInvadersProps) {
-  const { stdout } = useStdout()
-
-  const terminalCols = stdout?.columns ?? 80
+  const { columns: terminalCols } = useWindowSize()
   const gameWidth = Math.max(60, Math.min(terminalCols - 4, MAX_WIDTH))
   const finalMessageRef = useRef<string>('')
 

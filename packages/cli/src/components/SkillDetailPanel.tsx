@@ -1,11 +1,11 @@
 import chalk from 'chalk'
-import { Box, Text, useInput, useStdout } from 'ink'
+import { Box, Text, useInput, useWindowSize } from 'ink'
 import Spinner from 'ink-spinner'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { parseMarkdown, type MarkdownToken } from '@tech-leads-club/core'
 import { useSkillContent } from '../hooks/useSkillContent'
 import { getColorForCategory } from '../services/category-colors'
-import { parseMarkdown, type MarkdownToken } from '@tech-leads-club/core'
 import { colors, symbols } from '../theme'
 import type { SkillInfo } from '../types'
 
@@ -110,10 +110,9 @@ MetadataHeader.displayName = 'MetadataHeader'
 export const SkillDetailPanel = React.memo(
   ({ skill, expanded = false, onClose, onToggleExpand }: SkillDetailPanelProps) => {
     const { metadata, content, loading, error } = useSkillContent(skill?.name ?? null)
-    const { stdout } = useStdout()
+    const { rows: terminalRows } = useWindowSize()
     const [scrollOffset, setScrollOffset] = useState(0)
 
-    const terminalRows = stdout?.rows ?? 24
     const formattedLines = useMemo(() => (content ? tokensToLines(parseMarkdown(content)) : []), [content])
 
     const containerHeight = Math.max(10, terminalRows - 17)

@@ -24,8 +24,8 @@ describe('terminal-dimensions service - Property-Based Tests', () => {
    * 2. Width < 120 results in bottom position (shouldUseBottomPanel returns true)
    * 3. The threshold boundary at 120 columns is correctly enforced
    */
-  it('should position panel based on terminal width threshold of 120 columns', () => {
-    fc.assert(
+  it('should position panel based on terminal width threshold of 120 columns', async () => {
+    await fc.assert(
       fc.property(
         // Generate terminal widths from 1 to 300 columns
         fc.integer({ min: 1, max: 300 }),
@@ -59,8 +59,8 @@ describe('terminal-dimensions service - Property-Based Tests', () => {
    *
    * Validates that the threshold is precise at exactly 120 columns
    */
-  it('should have precise threshold boundary at 120 columns', () => {
-    fc.assert(
+  it('should have precise threshold boundary at 120 columns', async () => {
+    await fc.assert(
       fc.property(
         // Generate small offsets around the 120 column boundary (-50 to +50)
         fc.integer({ min: -50, max: 50 }),
@@ -90,8 +90,8 @@ describe('terminal-dimensions service - Property-Based Tests', () => {
    * Validates that panel positioning is determined solely by width,
    * not affected by terminal height
    */
-  it('should determine panel position based on width only, independent of height', () => {
-    fc.assert(
+  it('should determine panel position based on width only, independent of height', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 300 }),
         // Generate two different heights
@@ -128,8 +128,8 @@ describe('terminal-dimensions service - Property-Based Tests', () => {
    * Validates that calling shouldUseBottomPanel multiple times with
    * the same terminal dimensions returns consistent results
    */
-  it('should return consistent results across multiple calls with same dimensions', () => {
-    fc.assert(
+  it('should return consistent results across multiple calls with same dimensions', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 300 }),
         fc.integer({ min: 1, max: 100 }),
@@ -163,8 +163,8 @@ describe('terminal-dimensions service - Property-Based Tests', () => {
    *
    * Validates behavior at extreme terminal widths
    */
-  it('should handle extreme terminal widths correctly', () => {
-    fc.assert(
+  it('should handle extreme terminal widths correctly', async () => {
+    await fc.assert(
       fc.property(
         // Generate extreme widths: very small (1-10) or very large (200-500)
         fc.oneof(

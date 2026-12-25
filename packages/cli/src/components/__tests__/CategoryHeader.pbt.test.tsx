@@ -53,8 +53,8 @@ jest.mock('ink', () => ({
 }))
 
 describe('CategoryHeader property tests', () => {
-  it('should display correct badge format for any valid skill counts', () => {
-    fc.assert(
+  it('should display correct badge format for any valid skill counts', async () => {
+    await fc.assert(
       fc.property(fc.nat({ max: 100 }), fc.nat({ max: 100 }), (installed, total) => {
         const validInstalled = Math.min(installed, total)
         const { container, unmount } = render(
@@ -73,8 +73,8 @@ describe('CategoryHeader property tests', () => {
     )
   })
 
-  it('should update badge immediately when installed count changes', () => {
-    fc.assert(
+  it('should update badge immediately when installed count changes', async () => {
+    await fc.assert(
       fc.property(fc.nat({ max: 50 }), fc.nat({ max: 50 }), (countA, countB) => {
         const total = 50
         const installedA = Math.min(countA, total)

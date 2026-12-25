@@ -14,47 +14,33 @@
       }
     },
     "build": {
+      "executor": "nx:run-commands",
       "dependsOn": ["generate-data"],
-      "executor": "@nx/next:build",
       "outputs": ["{projectRoot}/.next"],
       "options": {
-        "outputPath": "packages/marketplace/.next"
+        "cwd": "packages/marketplace",
+        "command": "next build"
       }
     },
     "export": {
       "executor": "nx:run-commands",
+      "dependsOn": ["generate-data"],
       "options": {
         "cwd": "packages/marketplace",
         "commands": ["next build"]
-      },
-      "dependsOn": ["generate-data"]
+      }
     },
     "dev": {
-      "executor": "@nx/next:server",
-      "defaultConfiguration": "development",
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "dependsOn": ["generate-data"],
       "options": {
-        "buildTarget": "marketplace:build",
-        "dev": true,
-        "port": 3000,
-        "turbopack": false
-      },
-      "configurations": {
-        "development": {
-          "buildTarget": "marketplace:build:development",
-          "dev": true
-        },
-        "production": {
-          "buildTarget": "marketplace:build:production",
-          "dev": false
-        }
-      },
-      "dependsOn": ["generate-data"]
+        "cwd": "packages/marketplace",
+        "command": "next dev --port 3000"
+      }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/packages/marketplace"],
       "options": {
-        "jestConfig": "packages/marketplace/jest.config.ts",
         "passWithNoTests": false
       }
     },

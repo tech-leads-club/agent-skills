@@ -133,7 +133,7 @@ jest.mock('ink', () => ({
       </span>
     )
   },
-  useStdout: () => ({ stdout: { rows: 40, columns: 140 } }),
+  useWindowSize: () => ({ rows: 40, columns: 140 }),
   useInput: jest.fn(),
 }))
 

@@ -22,8 +22,8 @@ describe('AnimatedTransition - Property-Based Tests', () => {
     jest.useRealTimers()
   })
 
-  it('should eventually render empty or full content based on final visibility for ANY duration', () => {
-    fc.assert(
+  it('should eventually render empty or full content based on final visibility for ANY duration', async () => {
+    await fc.assert(
       fc.property(fc.boolean(), fc.integer({ min: -100, max: 10000 }), (isVisible, duration) => {
         const { unmount, container } = render(
           <AnimatedTransition visible={isVisible} duration={duration}>

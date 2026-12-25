@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import nxPlugin from '@nx/eslint-plugin'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import { defineConfig, globalIgnores } from 'eslint/config'
-import jsoncParser from 'jsonc-eslint-parser'
+import * as jsoncParser from 'jsonc-eslint-parser'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
