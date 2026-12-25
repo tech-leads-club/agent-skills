@@ -29,12 +29,16 @@ runs:
     - name: Install uv
       uses: astral-sh/setup-uv@5a095e7a2014a4212f075830d4f7277575a9d098 # v7.3.1
 
+    # Restore and save are separate steps so that a failed run keeps the skills it did scan. The cache holds
+    # their findings too, so a failing skill still fails. Each run needs its own key: a cache key is never overwritten.
     - name: Restore scan cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .security-scan-cache.json
-        key: security-scan-v1-${{ hashFiles('packages/skills-catalog/skills/**/*') }}
-        restore-keys: security-scan-v1-
+        key: security-scan-v1-${{ hashFiles('packages/skills-catalog/skills/**/*') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          security-scan-v1-${{ hashFiles('packages/skills-catalog/skills/**/*') }}
+          security-scan-v1-
 
     - name: Run security scan
       id: scan
@@ -43,6 +47,13 @@ runs:
         SNYK_TOKEN: ${{ inputs.snyk_token }}
       run: npx nx run @tech-leads-club/skills-catalog:security-scan || NX_NO_CLOUD=true npx nx run @tech-leads-club/skills-catalog:security-scan
       continue-on-error: true
+
+    - name: Save scan cache
+      if: always() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') && hashFiles('.security-scan-cache.json') != ''
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .security-scan-cache.json
+        key: security-scan-v1-${{ hashFiles('packages/skills-catalog/skills/**/*') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Upload scan results
       if: always() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure')
