@@ -96,8 +96,9 @@
     "typescript-eslint": "^8.77.0",
     "yaml": "^2.9.1"
   },
-  "//overrides": "Security fixes the parents do not allow yet. minimatch: glob, test-exclude and readdir-glob ask for ^9 or ^10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). parse5: jsdom 26 and @types/jsdom 21, pulled in by jest-environment-jsdom, ask for ^7 (GHSA-wp8c-jm64-5g84). Remove each entry once its parents move on.",
+  "//overrides": "Security fixes the parents do not allow yet. minimatch: glob, test-exclude and readdir-glob ask for ^9 or ^10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). glob: Jest 30 asks for ^13 and test-exclude for ^10 (GHSA-qxr8-q827-836c, GHSA-3g3m-2fjr-6pw4). parse5: jsdom 26 and @types/jsdom 21, pulled in by jest-environment-jsdom, ask for ^7 (GHSA-wp8c-jm64-5g84). Remove each entry once its parents move on.",
   "overrides": {
+    "glob": "^14.0.9",
     "minimatch": "^11.0.23",
     "@types/jsdom": {
       "parse5": "^8.1.1"
