@@ -10,7 +10,7 @@ const phases = [
     tag: 'DESIGN',
     color: 'bg-violet-500',
     title: 'Architecture & reuse',
-    body: 'Component design, data flow, code reuse, and risk mitigation for fragile areas. Auto-skipped for straightforward changes, with no boilerplate when there\'s nothing to decide.',
+    body: "Component design, data flow, code reuse, and risk mitigation for fragile areas. Auto-skipped for straightforward changes, with no boilerplate when there's nothing to decide.",
     required: false,
   },
   {
@@ -55,7 +55,10 @@ export function LPHowItWorks() {
 
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 sm:gap-4">
             {phases.map((phase, i) => (
-              <div key={phase.tag} className="relative flex flex-col items-center text-center sm:items-start sm:text-left">
+              <div
+                key={phase.tag}
+                className="relative flex flex-col items-center text-center sm:items-start sm:text-left"
+              >
                 <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 w-full mb-3">
                   <div
                     className={`w-8 h-8 rounded-full ${phase.color} text-white flex items-center justify-center text-xs font-bold shrink-0 z-10`}

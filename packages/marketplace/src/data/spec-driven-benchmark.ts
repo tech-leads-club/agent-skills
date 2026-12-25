@@ -146,7 +146,8 @@ export const benchmark: BenchmarkData = {
     {
       label: 'Outcome tests',
       value: '12/12',
-      detail: '12/12 on real persisted-state checks: the only framework to assert the actual DB row after every webhook.',
+      detail:
+        '12/12 on real persisted-state checks: the only framework to assert the actual DB row after every webhook.',
     },
   ],
   directQuestions: [
@@ -166,7 +167,8 @@ export const benchmark: BenchmarkData = {
       question: 'Who delivers the best overall result?',
       winner: 'TLC 3.*',
       tlcWins: true,
-      detail: 'Top mean (0.94) and the best single run (0.95): TLC 3.* leads on both the repeatable average and the peak, with a clean Scope = pass.',
+      detail:
+        'Top mean (0.94) and the best single run (0.95): TLC 3.* leads on both the repeatable average and the peak, with a clean Scope = pass.',
     },
   ],
   verdict:

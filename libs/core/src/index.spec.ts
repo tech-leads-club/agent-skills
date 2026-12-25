@@ -88,7 +88,7 @@ describe('core library', () => {
     }
     const ports = {} as CorePorts
     const paths = {} as PathsPort
-    
+
     // Runtime validation that the types work correctly
     expect(agent).toBe('cursor')
     expect(options.method).toBe('copy')

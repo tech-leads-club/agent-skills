@@ -1,4 +1,3 @@
-import chalk from 'chalk'
 import {
   fetchRegistry,
   getDeprecatedMap,
@@ -8,6 +7,7 @@ import {
   readSkillLock,
   updateSkills,
 } from '@tech-leads-club/core'
+import chalk from 'chalk'
 
 import { ports } from '../ports'
 
