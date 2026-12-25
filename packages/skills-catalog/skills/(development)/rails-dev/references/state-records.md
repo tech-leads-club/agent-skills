@@ -1,6 +1,6 @@
 # State as records
 
-A state that carries a *when*, a *who*, or a *why* is a record, not a boolean column. The record is a noun (`Closure`, `Publication`, `Archival`); presence is the state. Read before adding a boolean flag for business state.
+A state that carries a _when_, a _who_, or a _why_ is a record, not a boolean column. The record is a noun (`Closure`, `Publication`, `Archival`); presence is the state. Read before adding a boolean flag for business state.
 
 ---
 
@@ -175,10 +175,10 @@ The controller for a state record is a singular `resource` with `create`/`destro
 
 ## Record or boolean?
 
-| Use a record | Use a boolean |
-|---|---|
-| When/who/why matters | Purely technical flag (`processed`, `cached`) |
-| It's a business event | Timestamp and actor are irrelevant |
+| Use a record                          | Use a boolean                                 |
+| ------------------------------------- | --------------------------------------------- |
+| When/who/why matters                  | Purely technical flag (`processed`, `cached`) |
+| It's a business event                 | Timestamp and actor are irrelevant            |
 | You query "recently X" or "X by user" | Simple, high-churn toggle on millions of rows |
 
 State records: `closed`, `published`, `archived`, `suspended`, `verified`, `approved`, `pinned`, `postponed`. Booleans: `cached`, `processed`, `visible`.

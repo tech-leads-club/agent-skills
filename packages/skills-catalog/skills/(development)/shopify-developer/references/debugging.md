@@ -9,6 +9,7 @@ Expert guidance for debugging Shopify themes, apps, and API integrations with pr
 Debug Liquid template errors and rendering issues.
 
 **Enable Theme Preview:**
+
 ```
 1. Go to Online Store > Themes
 2. Click "Customise" on your theme
@@ -19,6 +20,7 @@ Debug Liquid template errors and rendering issues.
 **Common Liquid Errors:**
 
 **Syntax Error:**
+
 ```liquid
 {# ❌ Error: Missing endif #}
 {% if product.available %}
@@ -32,6 +34,7 @@ Debug Liquid template errors and rendering issues.
 ```
 
 **Undefined Variable:**
+
 ```liquid
 {# ❌ Error: product undefined on collection page #}
 {{ product.title }}
@@ -45,6 +48,7 @@ Debug Liquid template errors and rendering issues.
 ```
 
 **Invalid Filter:**
+
 ```liquid
 {# ❌ Error: Unknown filter #}
 {{ product.price | format_money }}
@@ -54,6 +58,7 @@ Debug Liquid template errors and rendering issues.
 ```
 
 **Debug Output:**
+
 ```liquid
 {# Output variable as JSON #}
 {{ product | json }}
@@ -73,6 +78,7 @@ Debug Liquid template errors and rendering issues.
 ```
 
 **Console Logging from Liquid:**
+
 ```liquid
 <script>
   console.log('Product ID:', {{ product.id }});
@@ -86,6 +92,7 @@ Debug Liquid template errors and rendering issues.
 Debug JavaScript errors in themes and apps.
 
 **Browser Console:**
+
 ```javascript
 // Log to console
 console.log('Debug:', variable);
@@ -111,6 +118,7 @@ console.trace('Execution path');
 ```
 
 **Breakpoints:**
+
 ```javascript
 // Programmatic breakpoint
 debugger;
@@ -120,6 +128,7 @@ debugger;
 ```
 
 **Error Handling:**
+
 ```javascript
 // ❌ Unhandled error
 const data = await fetch('/api/data').then(r => r.json());
@@ -142,6 +151,7 @@ try {
 ```
 
 **Network Debugging:**
+
 ```
 1. Open DevTools > Network tab
 2. Filter by XHR or Fetch
@@ -160,6 +170,7 @@ Debug GraphQL and REST API errors.
 **GraphQL Errors:**
 
 Error response format:
+
 ```json
 {
   "errors": [
@@ -178,6 +189,7 @@ Error response format:
 ```
 
 **Check for errors BEFORE accessing data:**
+
 ```javascript
 const response = await fetch(graphqlEndpoint, {
   method: 'POST',
@@ -209,6 +221,7 @@ console.log('Products:', data.products);
 **Common GraphQL Errors:**
 
 **Authentication Error:**
+
 ```json
 {
   "errors": [{
@@ -219,6 +232,7 @@ console.log('Products:', data.products);
 ```
 
 **Fix:** Check access token:
+
 ```javascript
 // Verify token is valid
 const token = 'shpat_...';
@@ -236,6 +250,7 @@ headers: {
 ```
 
 **Field Not Found:**
+
 ```json
 {
   "errors": [{
@@ -245,6 +260,7 @@ headers: {
 ```
 
 **Fix:** Check field name in API docs:
+
 ```graphql
 # ❌ Wrong field name
 query {
@@ -264,6 +280,7 @@ query {
 ```
 
 **Rate Limit Error:**
+
 ```javascript
 // Check rate limit header
 const response = await fetch(graphqlEndpoint, options);
@@ -280,6 +297,7 @@ if (response.status === 429) {
 **REST API Errors:**
 
 **404 Not Found:**
+
 ```javascript
 const response = await fetch(`https://${shop}/admin/api/2026-01/products/999999.json`, {
   headers: { 'X-Shopify-Access-Token': token },
@@ -295,6 +313,7 @@ if (response.status === 404) {
 ```
 
 **422 Unprocessable Entity:**
+
 ```json
 {
   "errors": {
@@ -305,6 +324,7 @@ if (response.status === 404) {
 ```
 
 **Fix:** Validate input:
+
 ```javascript
 const response = await fetch(endpoint, {
   method: 'POST',
@@ -337,6 +357,7 @@ if (response.status === 422) {
 Debug cart and Ajax API issues.
 
 **Cart Not Updating:**
+
 ```javascript
 // ❌ Common mistake: Wrong variant ID
 fetch('/cart/add.js', {
@@ -376,6 +397,7 @@ fetch('/cart/add.js', {
 ```
 
 **Get Current Cart:**
+
 ```javascript
 // Debug current cart state
 fetch('/cart.js')
@@ -393,6 +415,7 @@ fetch('/cart.js')
 ```
 
 **Cart AJAX Errors:**
+
 ```javascript
 // Common error: Insufficient inventory
 {
@@ -416,6 +439,7 @@ if (variant.inventory_quantity < quantity) {
 Debug issues in the theme customiser.
 
 **Theme Editor Console:**
+
 ```
 1. Open theme customiser
 2. Open DevTools (F12)
@@ -427,6 +451,7 @@ Debug issues in the theme customiser.
 ```
 
 **Section Not Rendering:**
+
 ```liquid
 {# Check section schema #}
 {% schema %}
@@ -440,6 +465,7 @@ Debug issues in the theme customiser.
 ```
 
 **Settings Not Updating:**
+
 ```liquid
 {# ❌ Wrong: Using hardcoded value #}
 <h1>Hardcoded Title</h1>
@@ -463,6 +489,7 @@ Debug issues in the theme customiser.
 ```
 
 **Block Attributes Missing:**
+
 ```liquid
 {# ❌ Missing shopify_attributes #}
 <div class="block">
@@ -482,6 +509,7 @@ Debug webhook delivery and processing.
 **Webhook Not Received:**
 
 Check in Shopify Admin:
+
 ```
 1. Settings > Notifications > Webhooks
 2. Click webhook
@@ -492,6 +520,7 @@ Check in Shopify Admin:
 ```
 
 **Verify Webhook HMAC:**
+
 ```javascript
 import crypto from 'crypto';
 
@@ -526,6 +555,7 @@ app.post('/webhooks/orders', (req, res) => {
 ```
 
 **Webhook Timeout:**
+
 ```javascript
 // ❌ Processing takes too long (> 5 seconds)
 app.post('/webhooks/orders', async (req, res) => {
@@ -605,6 +635,7 @@ Fix: Check API version and field availability in docs.
 ## Debugging Toolkit
 
 **Browser DevTools:**
+
 ```
 - Console: View errors and logs
 - Network: Inspect API requests
@@ -614,6 +645,7 @@ Fix: Check API version and field availability in docs.
 ```
 
 **Shopify Tools:**
+
 ```
 - Theme Preview: Test changes before publishing
 - Theme Inspector: View section data
@@ -622,6 +654,7 @@ Fix: Check API version and field availability in docs.
 ```
 
 **Useful Console Commands:**
+
 ```javascript
 // Get all form data
 new FormData(document.querySelector('form'))

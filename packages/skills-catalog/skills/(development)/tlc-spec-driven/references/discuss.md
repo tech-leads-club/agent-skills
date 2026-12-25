@@ -23,13 +23,13 @@ The output - `context.md` - feeds directly into Design and Tasks:
 
 Read `.specs/features/[feature]/spec.md` and identify the domain:
 
-| Domain                         | Gray areas to explore                                         |
-| ------------------------------ | ------------------------------------------------------------- |
-| Something users **SEE**        | Layout, density, interactions, empty states, visual hierarchy |
-| Something users **CALL** (API) | Response format, errors, auth, versioning, rate limiting      |
-| Something users **RUN** (CLI)  | Output format, flags, modes, error handling, verbosity        |
-| Something users **READ**       | Structure, tone, depth, flow, navigation                      |
-| Something being **ORGANIZED**  | Grouping criteria, naming, duplicates, exceptions             |
+| Domain                                        | Gray areas to explore                                                                                                                                                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Something users **SEE**                       | Layout, density, interactions, empty states, visual hierarchy                                                                                                                                                             |
+| Something users **CALL** (API)                | Response format, errors, auth, versioning, rate limiting                                                                                                                                                                  |
+| Something users **RUN** (CLI)                 | Output format, flags, modes, error handling, verbosity                                                                                                                                                                    |
+| Something users **READ**                      | Structure, tone, depth, flow, navigation                                                                                                                                                                                  |
+| Something being **ORGANIZED**                 | Grouping criteria, naming, duplicates, exceptions                                                                                                                                                                         |
 | Something with **backend / state / contract** | Failure & partial-failure states, idempotency/retry/dedup, auth boundaries & rate limits, data lifecycle/expiry, concurrency/ordering - see [implicit-requirement dimensions](specify.md#implicit-requirement-dimensions) |
 
 Generate 3-4 **feature-specific** gray areas. Not generic categories, but concrete decisions for THIS feature.

@@ -1,6 +1,7 @@
 # Image Optimization
 
 ## Table of Contents
+
 - [Modern Formats](#modern-formats)
 - [Responsive Images](#responsive-images)
 - [Sharp Script](#sharp-script)
@@ -10,11 +11,11 @@
 
 ## Modern Formats
 
-| Format | Use Case | Savings |
-|--------|----------|---------|
-| AVIF | Best compression, modern browsers | 50-80% vs JPEG |
-| WebP | Good compression, wide support | 25-35% vs JPEG |
-| JPEG | Fallback for old browsers | baseline |
+| Format | Use Case                          | Savings        |
+| ------ | --------------------------------- | -------------- |
+| AVIF   | Best compression, modern browsers | 50-80% vs JPEG |
+| WebP   | Good compression, wide support    | 25-35% vs JPEG |
+| JPEG   | Fallback for old browsers         | baseline       |
 
 ### Picture Element with Fallbacks
 

@@ -88,7 +88,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "7a2ca1d3f443357b96f22ffce9fb6d5e19134bb5d723ea55ca939873b3777c12"
+      "contentHash": "e2cf2c354f3a45f9bccc5a8054b18eb9af17ef753a44907ac7696b93461ad55a"
     },
     {
       "name": "ai-pricing",
@@ -102,7 +102,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "642a42cf94b8061aad642d84363bb4f60712af858c093bed6f2ec6135a3e7937"
+      "contentHash": "73d4416b11ff57cb4f1e16e073e26f53d748db04ddaa895317f6701910d1814d"
     },
     {
       "name": "ai-sdr",
@@ -128,7 +128,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "8ff9c7d6181c37c92fb225a8559d50ee5413c20e6a7ae240e05bb6a532d64f9b"
+      "contentHash": "9132e2c67ffd8793f8f61e4aa697328032db4c11ce9ccef6f8eb03e152463565"
     },
     {
       "name": "ai-ugc-ads",
@@ -140,7 +140,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "92f981122d6add656bd10cae4404fa94a79db93f3cad2cd978ef12a4eea51b83"
+      "contentHash": "96ab41c5ec5c711424a1ced7ff8aede97a121df2217fa6a8a424276e0880589f"
     },
     {
       "name": "aws-advisor",
@@ -172,7 +172,7 @@
       ],
       "author": "web-quality-skills",
       "version": "1.0",
-      "contentHash": "e22b6d3e9c7d29cc5f92a89a1a393aa2686aa5c0cd70b7159a7fc9a2bc779461"
+      "contentHash": "54b17290bfa671814f7ea73d49fd589cb17dbb9c56af9d95d59d138653a06c03"
     },
     {
       "name": "chrome-devtools",
@@ -502,7 +502,7 @@
       ],
       "author": "github.com/openai/skills",
       "version": "1.0.0",
-      "contentHash": "f51f33e059b64bfb145de75c5b85da8d4fdd91dd2f846557183a98f51b0f87ea"
+      "contentHash": "53b3faf133d7c4077d486f2c95546376457e47483dffdbbb10075a551ef72882"
     },
     {
       "name": "codenavi",
@@ -516,7 +516,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "23ac05b7f2d8df8311129d41432eba248bdcf14e9ace3f17c581976f7d888ada"
+      "contentHash": "fb10ab3d7c7435fafbbfb19ef3491a204af5fbd249c7a4842b203e0f0cf77f60"
     },
     {
       "name": "coding-guidelines",
@@ -590,7 +590,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "925f769a4c601ea7fac8cab4d3ee00f799921eb0600427d18f458eb35db2e2ed"
+      "contentHash": "06be4137ad328e5b2aa8abf2e20a389603c7d48c7e996ac2f47b16cbc20ae85c"
     },
     {
       "name": "core-web-vitals",
@@ -613,7 +613,7 @@
       "files": [
         "SKILL.md"
       ],
-      "contentHash": "a33a142a73ac2e6b8db300acb3d13dba5077e225cbfad7599b0ac431290ab5c7"
+      "contentHash": "391a177b91dc19b03d771e8c8302974549cd7fc3110e2fa68ca1f1e6eaf14c44"
     },
     {
       "name": "create-adr",
@@ -626,7 +626,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.0.0",
-      "contentHash": "47ec663c849e8c1620c6f33a7be0055acdcf838c27ab7c16f44260244b80195a"
+      "contentHash": "3b5d2dd7804f34dd98ea1a57d04add92a4f4a89167feecd3819a5717e7fc68e2"
     },
     {
       "name": "create-rfc",
@@ -640,7 +640,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.0.0",
-      "contentHash": "3f391b6c4397bb1590bbad511eca95c297dd0467e65385fa28b3724851c42ea8"
+      "contentHash": "53edf1231351e66003238a85e0222b20e9140a314afceb30e3779cb58d505d6c"
     },
     {
       "name": "cursor-subagent-creator",
@@ -707,7 +707,7 @@
         "README.md",
         "SKILL.md"
       ],
-      "contentHash": "3ff1ea3c0cfe2bfa722fff9da8efe6da9a06f95dfa7df493145ad7d9193b7209"
+      "contentHash": "e1f81d863fb1ca9f7adfe2c43444e9e49eb7c8e37aa6bb01fc78fe0717b26bc2"
     },
     {
       "name": "domain-identification-grouping",
@@ -741,7 +741,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "67eab096727beddf61ab8df40629d63cbb5fa828bb1e1f12ab494af444ce9015"
+      "contentHash": "f2d9e86dd2a9ccacea447f789c537bebd8d7f4570a1480ca5c10e304dfcea36b"
     },
     {
       "name": "excalidraw-studio",
@@ -768,7 +768,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.1",
-      "contentHash": "08f4964859a421cccfc52314f2e5b3484b1163ecf558ccdbb6746127229b9399"
+      "contentHash": "e015c080d5d5f172ccfdd931ce71f9f8162f0c03b0a3f73804bf18bf073a6fc4"
     },
     {
       "name": "expansion-retention",
@@ -780,7 +780,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "e5420a123058969e8e5014d74120daf7a1c598e1fb44e6d152c6b60a71a81e95"
+      "contentHash": "f8e3bcd79153c37474a468f8ca16b59ebd9b8dfabc6a622c172257fce4372a6d"
     },
     {
       "name": "figma",
@@ -823,7 +823,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "c79c5acbf69e88e1b0c848e64afb671f33091e32b6dcb1b2e6f9c78213a10ec3"
+      "contentHash": "34dfd5f6183128a22abbba0ba9f1a9a5e5a8590b83516a5e9d8c1fb1db81223b"
     },
     {
       "name": "frontend-design",
@@ -842,7 +842,7 @@
       ],
       "author": "Impeccable (Paul Bakaus), based on Anthropic frontend-design",
       "version": "1.0.0",
-      "contentHash": "b20162c8d6bcdd9137c4afceaeb4f9dce2c1ba3ccb57a96a3228b8cb33104ec4"
+      "contentHash": "468e65f4a61771f6141c90cb54198a06b5c317594f2afea816e77b8101850531"
     },
     {
       "name": "gh-address-comments",
@@ -884,7 +884,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "b2cfbea2da9f2a52527f6c41f128df2dba76c33df90692357a5533c06b78223f"
+      "contentHash": "351e5c35185ec1a82622476d127ffbe2684d5b10aefb74debca0b86eb7ee77d0"
     },
     {
       "name": "gtm-metrics",
@@ -896,7 +896,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "9f2afa96826b0456cf79f05b43ab4470fd6802990e301bb898c2cbaa6f01cf5c"
+      "contentHash": "5dfedd8a54ccb9abac52b7e1f3ba9be5d58d9d14541edd0e0d43ce6c0700e28e"
     },
     {
       "name": "harness-eval",
@@ -919,7 +919,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.8.3",
-      "contentHash": "675761f3fdb123f26103811ffe52e384adff5ffdf7c603578dfaa4eb2e54b2a2"
+      "contentHash": "a6b2a37a585ce7592c8c135570e4c64b7b14a83ebd4192c35b6201ed6c5bc2ce"
     },
     {
       "name": "jira-assistant",
@@ -943,7 +943,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "c062dadf96d7a1500457c222b95baff7f5aade66486044be360a13268b251940"
+      "contentHash": "6921186ba4066742a9c548a26bf103a1ca31e4898246e03260fa8e10ea659999"
     },
     {
       "name": "learning-opportunities",
@@ -974,7 +974,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "e73e55256768767436943c8948da0d6a0667282c7195a47119841b5e76263d02"
+      "contentHash": "dea997f4f5cd5ae4aed5be83f266728019736e8d35f92ccdb988f139fc60333d"
     },
     {
       "name": "mermaid-studio",
@@ -998,7 +998,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.1",
-      "contentHash": "16430736cce6e5eb197b9e66699e8b7e7c7e75a60f9e2c769d281679d466f501"
+      "contentHash": "bd0f53fe118c57dd71315356bb9c3bf0b0d740de77b5513f9c792a3bf82ab4d8"
     },
     {
       "name": "modular-decomposition",
@@ -1020,7 +1020,7 @@
         "references/pattern-05-domain-grouping-quick-reference.md",
         "references/pattern-05-domain-grouping.md"
       ],
-      "contentHash": "b536c1851c862516e5fc111502311343b952073a992ea07c9f8f9b42fbbc2a44"
+      "contentHash": "0f0288e108f7ba7f613bc8d9efd4a3e853c01fdccfafa8c7a068b0fc0cf254fa"
     },
     {
       "name": "modular-design-principles",
@@ -1031,7 +1031,7 @@
         "SKILL.md",
         "references/principles.md"
       ],
-      "contentHash": "d53fdca7ae18205376956c39a3a1729edfae843f63e5f2a6c5dd2c64ccd8a576"
+      "contentHash": "6a6d1d8428b9dce6e25091b291f97a297a8e788454f815ed9ed98e65c1af1b0c"
     },
     {
       "name": "multi-platform-launch",
@@ -1045,7 +1045,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "22552e0a3fde93c57715295f52b31d0695ad78d10512e5793ea93c7b138c79ee"
+      "contentHash": "df82e84a7726521a75f9dd46924a57c90d13e8ab2ec2ea54b1afb21b04724c51"
     },
     {
       "name": "nestjs-modular-monolith",
@@ -1149,7 +1149,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "89328ab72ff4336917031a217f43bd19b133a7d17202bf70d8d8d7f59d69ce29"
+      "contentHash": "4659bcfc593b598784e4ce8f520c1d1551212d1eb2faf149fee13577edc91ff8"
     },
     {
       "name": "partner-affiliate",
@@ -1163,7 +1163,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "3ff5e89d89da30e46eef1d6fa4379aa1b41c30be16e2ca761a5581267c41561e"
+      "contentHash": "07e2ba9f28610f06dd61255074a0ef3d7df85509f5a5fc8a2e706a2bbf5f8ecf"
     },
     {
       "name": "perf-astro",
@@ -1196,7 +1196,7 @@
         "references/core-web-vitals.md",
         "references/image-optimization.md"
       ],
-      "contentHash": "864bb35d6ec7e7755181886b57709b76d8b5da5181a6d8480cd412dd772f1ffb"
+      "contentHash": "12e61a37f520de387f3ec86c139d90a5dd44e8a2dcdb0cb714eb8ba5b144daa1"
     },
     {
       "name": "playwright-skill",
@@ -1210,7 +1210,7 @@
         "package.json",
         "run.js"
       ],
-      "contentHash": "9c45020d33af9ac2d44c89721f154c94bd73b9d8590117597b9a26920ff9cecc"
+      "contentHash": "1314312ecf9497920eb5a31876050c11b0e1a87d162ddc19de9ea4f89619d842"
     },
     {
       "name": "positioning-icp",
@@ -1223,7 +1223,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "3b940bcd8ad2035177bffb04e34d52fe038f669a2d466e8d67e73135044373a5"
+      "contentHash": "6ea77b49b8b5c3ff854e66090af60b29fa312d2a0f510165d4440a2ebc3d90f9"
     },
     {
       "name": "rails-dev",
@@ -1259,7 +1259,7 @@
       ],
       "author": "William Calderipe - github.com/wcalderipe",
       "version": "1.0.0",
-      "contentHash": "472d78e9b2b7a55d696be5c96196ec8ecb8967e12469456b79acbe84c1db8098"
+      "contentHash": "72d75684b12321911f8cae636df8d577eecc44553289e57dc7d142e468da3e08"
     },
     {
       "name": "react-best-practices",
@@ -1332,7 +1332,7 @@
       ],
       "author": "vercel",
       "version": "1.0.0",
-      "contentHash": "e96f99e13dc2acc75efc1793aee08fe244802a97a4e190af38bd5a871a5c9636"
+      "contentHash": "e48a201c222efb938a9b2893e0ffb2113ab312e719fc14a3970583c45a20a7cf"
     },
     {
       "name": "react-composition-patterns",
@@ -1409,7 +1409,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "8f9829a2107c994a3a4d2fcaec73def4bcc1a7fac20c64b452093a4e7018e93f"
+      "contentHash": "1cc42a0edded7ce14e1a48b061b607a5eff30c3c20968d37f94292fd6a1c46e4"
     },
     {
       "name": "security-best-practices",
@@ -1432,7 +1432,7 @@
       ],
       "author": "github.com/openai/skills",
       "version": "1.0.0",
-      "contentHash": "6fec09f7e43bb297ad6097e13469e85aa5b5d671a839b4f7e7871ef8eaa76c4e"
+      "contentHash": "684082a5058572036cb1effcbfa1e2ff2e27428e08c401fcce2fa9a612876a4b"
     },
     {
       "name": "security-ownership-map",
@@ -1512,7 +1512,7 @@
         "references/performance.md",
         "references/theme-development.md"
       ],
-      "contentHash": "10dd4806c0061bb9e89914557f6aec6badcef893e601293711ba3e8993527e9f"
+      "contentHash": "51706b52f874b1237fb75e5d2abbfd690cb7f7f62049e10fc9e10a7dcb3bb3b5"
     },
     {
       "name": "skill-architect",
@@ -1528,7 +1528,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "349b256153447631c3ed356996c3a62fec52493d07ba75e37b12c458f9fbf6bb"
+      "contentHash": "73adbde461c076575ce575a8d44da296ccacfa2e65493a8f1227dd59db8b8e0e"
     },
     {
       "name": "skill-validator",
@@ -1543,7 +1543,7 @@
       ],
       "author": "may-santos",
       "version": "2.1.0",
-      "contentHash": "0d1647dfe669ad7c7291efe5cb83b7ee8c7eb195488246d0e2e803b03daca4d6"
+      "contentHash": "d69c61ac203d80905aa7b32c1f37a0a79c8a9c9cd798f64cb86df7825c08caf3"
     },
     {
       "name": "social-selling",
@@ -1555,7 +1555,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "7cc6fba77aff372c64d8e2b97b2b645ef641ef78a266b602e5e6fdd74231460e"
+      "contentHash": "81a45af6819f972876cb178a95633f07b2c5f4650871c26d210de6b0f7f87766"
     },
     {
       "name": "solo-founder-gtm",
@@ -1567,7 +1567,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "95d71f10ea8a48767cb871ad72c09745cb6ecd822ed71be659cbd960b6503445"
+      "contentHash": "d96d6d4942dab45ba06612d0bdda0b3510d32b4f3dff58a415557648afcbd571"
     },
     {
       "name": "spec-driven-eval",
@@ -1581,7 +1581,7 @@
       ],
       "author": "Waldemar Neto - github.com/waldemarnt",
       "version": "1.0.0",
-      "contentHash": "168d6860c6e84809a02c2abface032a4a625bdd81fec6131615e00a2cf87e311"
+      "contentHash": "543aaad49e0336d2993cbf7800694719e0e6a61d8545ec4a8c3d9506a1bcd068"
     },
     {
       "name": "subagent-creator",
@@ -1604,7 +1604,7 @@
         "refactoring.md",
         "reference.md"
       ],
-      "contentHash": "c3dfaf45e8cb784f18d9c460c7f005c4ee9dbb430f21ee8af6913bbfea66a75b"
+      "contentHash": "1463d35156ba77649ddd00e4ea7bb7bfbb8aba9588dfe7dfeb7aad760ed463ec"
     },
     {
       "name": "technical-design-doc-creator",
@@ -1634,7 +1634,7 @@
       ],
       "author": "https://github.com/Jeffallan",
       "version": "2.0.0",
-      "contentHash": "4468f89ea05bfdea7a9346bebae5358bcf80ff4a51e6f59195b7312186fe0718"
+      "contentHash": "d28f92e37133270582eb9cf74a000ff16bab44474c0c03cfe29b0a7063fc2180"
     },
     {
       "name": "the-judge",
@@ -1651,7 +1651,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.4.0",
-      "contentHash": "05526209052f6592ad98476e8f59e9ffa2a24e803e10a90ceac659476b509403"
+      "contentHash": "58112781624f64e2776bb6ea4f364a780a73f1cc9bc346c2e629fddf1e20b50e"
     },
     {
       "name": "the-jury",
@@ -1666,7 +1666,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.0",
-      "contentHash": "04b3931496ca41463620a960aee92babac280987d7621a9ab80f7d9ee158d229"
+      "contentHash": "3e6773792ccf6e97919f99bf7a5e8d85abe51e083721aad9fc5ebe25edad4e33"
     },
     {
       "name": "tlc-discover",
@@ -1680,7 +1680,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "0.10.0",
-      "contentHash": "e76c2dc3b32297bb54aaf511266f96273fecd94dbdc9f18d2fcc93be5c250748"
+      "contentHash": "a3aa982e298334f4b097a2ea9cf661a972a95833367d6d7a3e406163fb5b73ab"
     },
     {
       "name": "tlc-generative-engine-optimization",
@@ -1728,7 +1728,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.2.0",
-      "contentHash": "28efe469462e37cbf1ff3c64a08068e507f16ab07251529fc2dc134a53b7d5f0"
+      "contentHash": "13b4d85c9f11b90ed7d138d9d56a95112d13cc6f0165218808224fd70911221c"
     },
     {
       "name": "tlc-plan",
@@ -1746,7 +1746,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.1.1",
-      "contentHash": "7b3deced549d6cd3b812ed675760c69027166b6ce5e9b293b073f1570b747152"
+      "contentHash": "c8cbf9bc4108c9ca4b060e623f9c87ced80982c1dbb7e39931acb87d68160d59"
     },
     {
       "name": "tlc-prd",
@@ -1759,7 +1759,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.0.0",
-      "contentHash": "ce417e8df0cff1870fbfdd157959e6efbdc6b1b547c57ac3850134e8f70bba80"
+      "contentHash": "f0f2b309df3616e1466f463a3346de6ec34df904329553ecf7f35ff1cadd92a2"
     },
     {
       "name": "tlc-spec-driven",
@@ -1795,7 +1795,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "5.1.0",
-      "contentHash": "69bd7c97cb6d39b3f55cfb2e3a3ef92c3c3f4ab07dace11addbf81af0553d53c"
+      "contentHash": "5bbc0782cdb161b2223ae4c123fcc44fe2b1fe5c3c0085ff9003652cf43f457f"
     },
     {
       "name": "tlc-spec-lean",
@@ -1816,7 +1816,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "3.4.0",
-      "contentHash": "af3fac3f1741d891dcd0f68f490d9610ff683024ce879a49598c983ba0b17b07"
+      "contentHash": "ebda06143e0dc56f05002f0d9e4eb9188ea27c793f31fb20273b884be9787bd5"
     },
     {
       "name": "tlc-tickets",
@@ -1847,7 +1847,7 @@
       ],
       "author": "Tech Leads Club - github.com/tech-leads-club",
       "version": "1.3.0",
-      "contentHash": "50b2bc9c0e5a2a059fe1fe4db767ce1674a8fdc772a19366e5b4d5312c9ab9e7"
+      "contentHash": "30cca6d155309bad1a5657a1bb20ac218016931ab3d5da55684f78d3d60026dd"
     },
     {
       "name": "vercel-deploy",
@@ -1873,7 +1873,7 @@
       ],
       "author": "Chad Boyda / agent-gtm-skills",
       "version": "1.0.0",
-      "contentHash": "b918e2c62adf317b82ac43e4731e300ff4f163383aebe7ae8532f7ea69c24c29"
+      "contentHash": "3a94d8fab990be44c9af1947af5058965151f8bec5794a4c5a24b1a4e2fe0023"
     },
     {
       "name": "web-design-guidelines",
@@ -1886,7 +1886,7 @@
       ],
       "author": "vercel",
       "version": "1.0.0",
-      "contentHash": "213a23fff251b12ddfec648bda148bf10704ef6617e162eb9329cc83963dd138"
+      "contentHash": "9ee66dc780a2ff757d769b179fd38e2ed02dfa2c470ebf561c7ab54a9f64abf1"
     },
     {
       "name": "web-quality-audit",

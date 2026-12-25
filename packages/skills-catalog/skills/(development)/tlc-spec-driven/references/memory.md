@@ -82,14 +82,14 @@ If the file does not yet exist, create it with both section headers and empty bo
 
 ## Read / Write Triggers
 
-| Trigger | Section | Operation |
-| ------- | ------- | --------- |
-| Design phase, Step 1 (Load Context) | `## Decisions` | **Read** - conform to active decisions or supersede |
-| Design phase, Tech Decisions step | `## Decisions` | **Append** - only for project-level decisions |
-| Pause work / end of session | `## Handoff` | **Replace** - overwrite Handoff section only |
-| Resume work / start of session | `## Handoff` | **Read** - load snapshot, then reconcile with git before acting |
-| Resume work / start of session | `## Decisions` | **Read** - re-confirm active constraints before designing |
-| After a compaction | both, then the feature's files | **Read** - the same Resume procedure |
+| Trigger                             | Section                        | Operation                                                       |
+| ----------------------------------- | ------------------------------ | --------------------------------------------------------------- |
+| Design phase, Step 1 (Load Context) | `## Decisions`                 | **Read** - conform to active decisions or supersede             |
+| Design phase, Tech Decisions step   | `## Decisions`                 | **Append** - only for project-level decisions                   |
+| Pause work / end of session         | `## Handoff`                   | **Replace** - overwrite Handoff section only                    |
+| Resume work / start of session      | `## Handoff`                   | **Read** - load snapshot, then reconcile with git before acting |
+| Resume work / start of session      | `## Decisions`                 | **Read** - re-confirm active constraints before designing       |
+| After a compaction                  | both, then the feature's files | **Read** - the same Resume procedure                            |
 
 ---
 
@@ -103,6 +103,7 @@ One file holds two lifecycles. Writes MUST target their section only:
 The correct technique: locate the target section header, replace only the content between it and the next `##` header (or end of file). Never overwrite the full file.
 
 Violating this rule causes one of two failures:
+
 1. A pause write clobbers the decisions log → decisions are silently lost.
 2. A design append touches the handoff snapshot → mid-task state is corrupted.
 
@@ -140,17 +141,17 @@ A compaction is a resume: the summary keeps the task and drops the rules.
 
 **Where the files put you** - the first row that holds:
 
-| The files show | Next |
-| --- | --- |
-| `spec.md` with no `**Approved**:` line | Specify: open questions still the user's - present the spec with them and stop |
-| no `tasks.md`, and the scope owes one | Design or Tasks; a design.md reading `**Reviewed**: dispatched` waits for review.md |
-| `tasks.md` with no `**Approved**:` line | present the tasks and stop |
-| an open task | Execute it; one whose commit is on the branch is done - mark it |
-| every task done, no `**Walked:**` line (a feature with a screen) | the walk and the pictures (implement.md step 9) |
-| no `proofs.md`, or one at another commit than `HEAD` before any dispatch | `check_proofs.py` (step 10.1) |
+| The files show                                                                                  | Next                                                                                           |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `spec.md` with no `**Approved**:` line                                                          | Specify: open questions still the user's - present the spec with them and stop                 |
+| no `tasks.md`, and the scope owes one                                                           | Design or Tasks; a design.md reading `**Reviewed**: dispatched` waits for review.md            |
+| `tasks.md` with no `**Approved**:` line                                                         | present the tasks and stop                                                                     |
+| an open task                                                                                    | Execute it; one whose commit is on the branch is done - mark it                                |
+| every task done, no `**Walked:**` line (a feature with a screen)                                | the walk and the pictures (implement.md step 9)                                                |
+| no `proofs.md`, or one at another commit than `HEAD` before any dispatch                        | `check_proofs.py` (step 10.1)                                                                  |
 | `**Dispatched:**` names a sub-agent whose file is not on disk (`verification.md`, `screens.md`) | wait for it; send it again only when it cannot return - a new session - and say so on the line |
-| `verification.md` with an open finding, or `screens.md` `**Round**: 1` that diverges | the fix pass, then round 2 |
-| `screens.md` `**Round**: 2` | the script and the gate; what still fails goes to the user - there is no third round |
+| `verification.md` with an open finding, or `screens.md` `**Round**: 1` that diverges            | the fix pass, then round 2                                                                     |
+| `screens.md` `**Round**: 2`                                                                     | the script and the gate; what still fails goes to the user - there is no third round           |
 
 ---
 

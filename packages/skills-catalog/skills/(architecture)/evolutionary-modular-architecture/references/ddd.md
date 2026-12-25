@@ -65,10 +65,10 @@ High cohesion (keep together): shared vocabulary, used together, direct relation
 
 Apply tactical depth in proportion. Forcing rich models where there is no invariant is abstraction for its own sake.
 
-| Subdomain type | Tactical intensity | What it looks like |
-| --- | --- | --- |
-| Core | Full | Rich aggregate, VOs, protected invariants, domain events |
-| Supporting | Moderate | A few VOs and a small aggregate where a real rule exists |
-| Generic | Minimal | Thin model / pure state holder; often just wraps an external service via ACL |
+| Subdomain type | Tactical intensity | What it looks like                                                           |
+| -------------- | ------------------ | ---------------------------------------------------------------------------- |
+| Core           | Full               | Rich aggregate, VOs, protected invariants, domain events                     |
+| Supporting     | Moderate           | A few VOs and a small aggregate where a real rule exists                     |
+| Generic        | Minimal            | Thin model / pure state holder; often just wraps an external service via ACL |
 
 "Not anemic" applies most strongly to the Core. A Generic context that only forwards to an external provider has no behavior to encapsulate — a lean model there is correct, not a smell. Anemia is a problem only when behavior that belongs in the model is scattered into services. Ref: Evans (2003); Vernon (2013).

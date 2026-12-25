@@ -1,6 +1,7 @@
 # Bundle Size Optimization
 
 ## Table of Contents
+
 - [Analysis Tools](#analysis-tools)
 - [Heavy Dependencies](#heavy-dependencies)
 - [Code Splitting](#code-splitting)
@@ -66,11 +67,11 @@ import debounce from 'lodash/debounce';
 
 ### Other common swaps
 
-| Heavy | Light Alternative |
-|-------|-------------------|
-| `axios` (13KB) | `fetch` (native) or `ky` (3KB) |
-| `uuid` (4KB) | `crypto.randomUUID()` (native) |
-| `classnames` (1KB) | template literals |
+| Heavy              | Light Alternative              |
+| ------------------ | ------------------------------ |
+| `axios` (13KB)     | `fetch` (native) or `ky` (3KB) |
+| `uuid` (4KB)       | `crypto.randomUUID()` (native) |
+| `classnames` (1KB) | template literals              |
 
 ---
 

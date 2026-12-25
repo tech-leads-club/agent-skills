@@ -41,16 +41,16 @@ before writing code.
 
 Where the files put you - the first row that holds:
 
-| The files show | Next |
-| --- | --- |
-| `plan.md` with no `**Approved**:` line | stop: the plan goes back to **tlc-plan** and the user |
-| no `checks.md` | Checks |
-| a check not closed | Build; a check whose commit is on the branch is closed - mark it |
-| a screen and no `**Walked:**` line | the walk and the pictures (build.md) |
-| no `proofs.md`, or one at another commit than `HEAD`, and nothing dispatched | `check_proofs.py` |
+| The files show                                                                                    | Next                                                                                           |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `plan.md` with no `**Approved**:` line                                                            | stop: the plan goes back to **tlc-plan** and the user                                          |
+| no `checks.md`                                                                                    | Checks                                                                                         |
+| a check not closed                                                                                | Build; a check whose commit is on the branch is closed - mark it                               |
+| a screen and no `**Walked:**` line                                                                | the walk and the pictures (build.md)                                                           |
+| no `proofs.md`, or one at another commit than `HEAD`, and nothing dispatched                      | `check_proofs.py`                                                                              |
 | `**Dispatched:**` names a sub-agent whose report is not on disk (`verification.md`, `screens.md`) | wait for it; send it again only when it cannot return - a new session - and say so on the line |
-| an open finding, or `screens.md` `**Round**: 1` that diverges or names an older `HEAD` | the fix pass, then round 2 |
-| `screens.md` `**Round**: 2` | the script and the gate; what still fails goes to the user - there is no third round |
+| an open finding, or `screens.md` `**Round**: 1` that diverges or names an older `HEAD`            | the fix pass, then round 2                                                                     |
+| `screens.md` `**Round**: 2`                                                                       | the script and the gate; what still fails goes to the user - there is no third round           |
 
 ## Lessons
 
@@ -58,10 +58,10 @@ You supply the judgement - read the failure, phrase the lesson, cite its groundi
 `scripts/lessons.py` does the bookkeeping: IDs, recurrence across distinct features,
 candidate→confirmed promotion, pruning, demotion, rendering.
 
-| File | Owner |
-| --- | --- |
-| `.specs/lessons.json` | the script - do not hand-edit |
-| `.specs/LESSONS.md` | the script - read it, do not write it |
+| File                  | Owner                                 |
+| --------------------- | ------------------------------------- |
+| `.specs/lessons.json` | the script - do not hand-edit         |
+| `.specs/LESSONS.md`   | the script - read it, do not write it |
 
 `confirmed` lessons are the playbook. `candidate` ones need a second distinct feature. `quarantined`
 ones failed when applied and are ignored.
@@ -70,12 +70,12 @@ ones failed when applied and are ignored.
 
 For each finding in `verification.md`, record one lesson:
 
-| Finding | `--signal` |
-| --- | --- |
-| A check whose test passes without holding its criterion - a `no` in `## Checks`, an assertion looser than the value, a rule proven on too few cases | `weak_test` |
-| A criterion that fixed no precise outcome, so no test could hold it | `spec_precision_gap` |
-| An example of the Verifier's own that broke a rule | `ac_gap` |
-| A check or criterion that contradicts a binding capture | `spec_deviation` |
+| Finding                                                                                                                                             | `--signal`           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| A check whose test passes without holding its criterion - a `no` in `## Checks`, an assertion looser than the value, a rule proven on too few cases | `weak_test`          |
+| A criterion that fixed no precise outcome, so no test could hold it                                                                                 | `spec_precision_gap` |
+| An example of the Verifier's own that broke a rule                                                                                                  | `ac_gap`             |
+| A check or criterion that contradicts a binding capture                                                                                             | `spec_deviation`     |
 
 ```bash
 python3 <skill-dir>/scripts/lessons.py add \

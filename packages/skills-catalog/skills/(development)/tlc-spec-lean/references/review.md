@@ -14,9 +14,9 @@ hint of where to look.
 `<spec>` is one of two sentences:
 
 - with a plan: `The approved plan is .specs/features/<feature>/plan.md, and the design captures it
-  cites are in .specs/features/<feature>/captures/.`
+cites are in .specs/features/<feature>/captures/.`
 - without one: `There is no plan: the spec is the request quoted below and the user's answers to
-  its product decisions, quoted under it.`
+its product decisions, quoted under it.`
 
 ```
 Someone else implemented a feature in <repository path> (branch <branch>). The user's request is

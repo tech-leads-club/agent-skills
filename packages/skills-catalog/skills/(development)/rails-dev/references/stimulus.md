@@ -50,12 +50,12 @@ export default class extends Controller {
 
 ## Wiring (the data attributes)
 
-| Attribute | Purpose |
-|---|---|
-| `data-controller="clipboard"` | attach the controller to this element |
+| Attribute                             | Purpose                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| `data-controller="clipboard"`         | attach the controller to this element                                     |
 | `data-action="click->clipboard#copy"` | call `copy()` on the event (event name optional for an element's default) |
-| `data-clipboard-target="successIcon"` | expose the element as `this.successIconTarget` |
-| `data-clipboard-value-value="…"` | set `this.valueValue`, typed by `static values` |
+| `data-clipboard-target="successIcon"` | expose the element as `this.successIconTarget`                            |
+| `data-clipboard-value-value="…"`      | set `this.valueValue`, typed by `static values`                           |
 
 `static classes = ["active"]` + `data-clipboard-active-class="…"` lets the HTML own CSS class names instead of hard-coding them in JS.
 

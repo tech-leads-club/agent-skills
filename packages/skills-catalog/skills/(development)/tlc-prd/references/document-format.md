@@ -16,7 +16,7 @@ Replace every placeholder with a concrete value, or omit the section. A heading 
 
 Write `.prd/<slug>.md`.
 
-````markdown
+```markdown
 # <Title>
 
 > Read this PRD and take the bet as settled. Do not re-derive it.
@@ -57,7 +57,7 @@ Unchanged: <something a reader might expect to change and that does not>.
 
 1. <question that is high impact and still unclear> - not decided. <what it blocks>
 2. <low-impact question> - default taken: <the default>
-````
+```
 
 ## Section notes
 

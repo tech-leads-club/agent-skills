@@ -79,14 +79,14 @@ does and what it does besides - an email, a notification, access granted, a reco
 elsewhere; what a read hides or pages away; what a repeat, a retry or a call on a removed record
 does; the rate limit and who else spends the token. Each row says how it is known:
 
-| Verified by | Means |
-| --- | --- |
-| `sandbox` | you made the call in a sandbox and saw the result - date it |
-| `test` | a test in the repo exercises the real behaviour (vendor test mode, a contract test) |
-| `production` | a read-only observation of production data - date it |
-| `doc` | the vendor's reference says so - link it |
-| `vendor support` | the vendor said so in writing - quote it |
-| `assumed` | nobody checked |
+| Verified by      | Means                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `sandbox`        | you made the call in a sandbox and saw the result - date it                         |
+| `test`           | a test in the repo exercises the real behaviour (vendor test mode, a contract test) |
+| `production`     | a read-only observation of production data - date it                                |
+| `doc`            | the vendor's reference says so - link it                                            |
+| `vendor support` | the vendor said so in writing - quote it                                            |
+| `assumed`        | nobody checked                                                                      |
 
 A doc or a support answer covers what the vendor promises; what a call does besides is seen in a
 sandbox. An `assumed` row is settled before the plan is presented: a spike - the sandbox call, a
@@ -99,14 +99,14 @@ Each kind of surface carries the same decisions every time. Walk the row for eve
 feature exposes; each item becomes a criterion, an existing behaviour you name, or nothing to
 decide. There is no table for it in the plan.
 
-| Surface | The decisions it always has |
-| --- | --- |
-| a screen or view | empty, loading, error and unauthorised states; ordering of content; the window widths it must work at - the captures' sizes, or asked when no capture settles it; what a long list or a wide table does - what scrolls and what stays in view; what a destructive action confirms; what each control does when used - who acts, which control, what the page shows afterwards |
-| an API or webhook | response shape, error shape with its codes, who may call it, versioning, rate limit behaviour |
-| a command or scheduled task | output format, every flag and its default, exit codes, what it prints when it fails halfway; how it is stopped mid-run and what that leaves; the shared resources it can starve - an API token, a rate limit, a queue, a pool - and who else spends them; what a rerun or a restart after a partial run does a second time; two copies running at once; the first run's volume - the backlog it sweeps on day one - and who receives it |
-| a write to a third-party system | what else the call does (emails, notifications, access granted); what a repeat does; what the vendor's reads hide afterwards; what state the record is in when the vendor or a person changes it later - each is an `## External behavior` row |
-| a document or copy | structure, tone, depth, what the reader does next |
-| a collection being organised | grouping, naming, ordering, duplicates, the exception that does not fit |
+| Surface                         | The decisions it always has                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a screen or view                | empty, loading, error and unauthorised states; ordering of content; the window widths it must work at - the captures' sizes, or asked when no capture settles it; what a long list or a wide table does - what scrolls and what stays in view; what a destructive action confirms; what each control does when used - who acts, which control, what the page shows afterwards                                                           |
+| an API or webhook               | response shape, error shape with its codes, who may call it, versioning, rate limit behaviour                                                                                                                                                                                                                                                                                                                                           |
+| a command or scheduled task     | output format, every flag and its default, exit codes, what it prints when it fails halfway; how it is stopped mid-run and what that leaves; the shared resources it can starve - an API token, a rate limit, a queue, a pool - and who else spends them; what a rerun or a restart after a partial run does a second time; two copies running at once; the first run's volume - the backlog it sweeps on day one - and who receives it |
+| a write to a third-party system | what else the call does (emails, notifications, access granted); what a repeat does; what the vendor's reads hide afterwards; what state the record is in when the vendor or a person changes it later - each is an `## External behavior` row                                                                                                                                                                                          |
+| a document or copy              | structure, tone, depth, what the reader does next                                                                                                                                                                                                                                                                                                                                                                                       |
+| a collection being organised    | grouping, naming, ordering, duplicates, the exception that does not fit                                                                                                                                                                                                                                                                                                                                                                 |
 
 The two that hide best: the error shape (decided by whoever writes the first handler) and the empty
 state (invisible until a new account opens the page). State, persistence and contracts go in
@@ -114,14 +114,14 @@ state (invisible until a new account opens the page). State, persistence and con
 
 ## Write the criteria in EARS
 
-| Pattern | Template | Use for |
-| --- | --- | --- |
-| Ubiquitous | The [system] SHALL [response] | always-on invariants |
-| Event-driven | WHEN [trigger] THEN the [system] SHALL [response] | a response to a discrete trigger |
-| State-driven | WHILE [state] the [system] SHALL [response] | behaviour that holds during a state |
-| Optional-feature | WHERE [feature is present] the [system] SHALL [response] | behaviour behind a flag |
-| Unwanted-behaviour | IF [condition] THEN the [system] SHALL [response] | errors, invalid input, timeouts |
-| Complex | WHILE [state], WHEN [trigger] the [system] SHALL [response] | combinations |
+| Pattern            | Template                                                    | Use for                             |
+| ------------------ | ----------------------------------------------------------- | ----------------------------------- |
+| Ubiquitous         | The [system] SHALL [response]                               | always-on invariants                |
+| Event-driven       | WHEN [trigger] THEN the [system] SHALL [response]           | a response to a discrete trigger    |
+| State-driven       | WHILE [state] the [system] SHALL [response]                 | behaviour that holds during a state |
+| Optional-feature   | WHERE [feature is present] the [system] SHALL [response]    | behaviour behind a flag             |
+| Unwanted-behaviour | IF [condition] THEN the [system] SHALL [response]           | errors, invalid input, timeouts     |
+| Complex            | WHILE [state], WHEN [trigger] the [system] SHALL [response] | combinations                        |
 
 One requirement per criterion, with a concrete value - a status code, a field, a bound - never
 "quickly" or "properly". Edge cases are criteria, usually IF/THEN.
@@ -311,7 +311,7 @@ a question with the others. With no third-party write and no door, the line read
 
 ## Template: `.specs/features/<feature>/plan.md`
 
-`````markdown
+````markdown
 # <Feature>
 
 **Approved**: <written when the user approves - YYYY-MM-DD - user: "their words">
@@ -443,7 +443,7 @@ approved by the user.>
 - <ticket or binding design> - binding - <what it settles>
 - ![<capture>](captures/<capture>.png) - binding - <what it draws>
 - <what the user called inspiration> - non-binding - user: "<their words>" - <what it informs>
-`````
+````
 
 ## Then confirm
 

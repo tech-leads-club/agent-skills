@@ -15,12 +15,14 @@ class Entity<T> {
 ```
 
 **Rules**:
+
 - Identity is `readonly`, set once in constructor, never changed
 - Setters are `private`; public API uses expressive methods
 - Publishes Domain Events on significant state changes
 - Validates invariants in constructor and in each mutating method
 
 **Checklist**:
+
 - [ ] Unique immutable identity?
 - [ ] Equality by identity (not attributes)?
 - [ ] Methods express Ubiquitous Language?
@@ -53,6 +55,7 @@ price = price.add(new Money(20, 'USD'));  // new object, not mutation
 ```
 
 **Rules**:
+
 - All fields `readonly` — never mutate after construction
 - Side-effect-free methods return new instances
 - Equality compares all attributes
@@ -61,6 +64,7 @@ price = price.add(new Money(20, 'USD'));  // new object, not mutation
 **Common VOs**: `UserId`, `OrderId`, `Money`, `Address`, `EmailAddress`, `DateRange`, `FullName`
 
 **Checklist**:
+
 - [ ] Fully immutable (all fields `readonly`)?
 - [ ] Equality by value?
 - [ ] Methods return new instances?
@@ -75,12 +79,12 @@ price = price.add(new Money(20, 'USD'));  // new object, not mutation
 
 **Four rules**:
 
-| Rule | Description |
-|------|-------------|
-| **True invariants only** | Only group objects when there's a business rule requiring them to be consistent in the same transaction |
-| **Keep it small** | Root + VOs by default. Add child Entities only for true invariants |
-| **Reference by ID** | `sprintId: SprintId` not `sprint: Sprint` |
-| **One Aggregate per transaction** | Cross-Aggregate coordination uses Domain Events |
+| Rule                              | Description                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **True invariants only**          | Only group objects when there's a business rule requiring them to be consistent in the same transaction |
+| **Keep it small**                 | Root + VOs by default. Add child Entities only for true invariants                                      |
+| **Reference by ID**               | `sprintId: SprintId` not `sprint: Sprint`                                                               |
+| **One Aggregate per transaction** | Cross-Aggregate coordination uses Domain Events                                                         |
 
 ```typescript
 // ✅ Small Aggregate with true invariant
@@ -111,11 +115,13 @@ class BacklogItem {
 ```
 
 **When to break the one-transaction rule** (rare):
+
 - UI batch creation with no invariants between items
 - No messaging infrastructure available
 - Explicit global transaction policy (document the reason in code)
 
 **Checklist**:
+
 - [ ] Clear Root Entity?
 - [ ] True invariant justifies the grouping?
 - [ ] Small enough (no large collections)?
@@ -131,12 +137,12 @@ class BacklogItem {
 
 **Warning**: Overuse leads back to anemic model. Ask first: "Can this live in the Aggregate?"
 
-| Criterion | Belongs in Entity/Aggregate | Belongs in Domain Service |
-|-----------|-----------------------------|--------------------------|
-| Involves only one Aggregate's state | ✅ | — |
-| Requires loading multiple Aggregates | — | ✅ |
-| Calculation needs context from many objects | — | ✅ |
-| Stateless business rule | ✅ (if single aggregate) | ✅ (if multi-aggregate) |
+| Criterion                                   | Belongs in Entity/Aggregate | Belongs in Domain Service |
+| ------------------------------------------- | --------------------------- | ------------------------- |
+| Involves only one Aggregate's state         | ✅                          | —                         |
+| Requires loading multiple Aggregates        | —                           | ✅                        |
+| Calculation needs context from many objects | —                           | ✅                        |
+| Stateless business rule                     | ✅ (if single aggregate)    | ✅ (if multi-aggregate)   |
 
 ```typescript
 // ✅ Domain Service: authentication spans Tenant + User
@@ -152,6 +158,7 @@ class AuthenticationService {
 ```
 
 **Checklist**:
+
 - [ ] Operation doesn't belong to any single Entity or VO?
 - [ ] Stateless?
 - [ ] Expresses Ubiquitous Language?
@@ -181,11 +188,13 @@ class OrderConfirmed implements DomainEvent {
 ```
 
 **Publication pattern**:
+
 1. Complete state change
 2. Publish event (state is already consistent)
 3. Subscribers run in separate transactions for cross-Aggregate consistency
 
 **Checklist**:
+
 - [ ] Named in past tense?
 - [ ] All fields `readonly`?
 - [ ] Published after (not during) state change?

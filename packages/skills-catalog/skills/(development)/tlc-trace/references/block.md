@@ -76,6 +76,7 @@ The detail stays in the pull request. A comment that copies the block goes stale
 4. If the tool has no targeted edit, the text cannot be located exactly, or the change is structural (a new section, a reordered flow), do not edit. Propose a comment anchored on the section instead, with the decision and the PR link. If the tool cannot comment either, show the text for the person to paste.
 
 **When the doc has a decision register** (a table of decisions with date, why, origin, affects, status), follow the doc's own rules instead of the trace line:
+
 - a new decision is a new row, with the PR link as its origin and the tickets it affects;
 - a changed decision keeps its row, which gets the status the register uses (for example "replaced by D18 on <date>"), and the new decision is a new row.
 
@@ -108,6 +109,7 @@ Body: Delivered in [PR #40](...): ...
 ```
 
 The kinds of action are:
+
 - `doc-edit`: a change to a section of the doc;
 - `doc-register-row`: a new row in the doc's decision register;
 - `ticket-comment`: a comment to create, or to update when an existing comment id is given;

@@ -24,6 +24,7 @@ Complete Markdown templates for each RFC section. Read this file when generating
 ```
 
 **RACI Guidance**:
+
 - **Driver**: Owns the proposal, drives the process, implements the outcome
 - **Approver**: Decision-maker(s) — must explicitly approve or reject
 - **Contributors**: Provide expertise, review options, raise concerns

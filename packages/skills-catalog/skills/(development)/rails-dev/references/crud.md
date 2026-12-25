@@ -107,14 +107,14 @@ end
 
 The only design question: **what noun does this represent?**
 
-| Request | Resource |
-|---|---|
-| "Let users close cards" | `Cards::ClosuresController` (create/destroy) |
-| "Let users follow a card" | `Cards::WatchesController` (create/destroy) |
-| "Let users assign cards" | `Cards::AssignmentsController` (create/destroy) |
-| "Let users publish boards" | `Boards::PublicationsController` (create/destroy) |
-| "Let users reorder cards" | `Cards::PositionsController` (update) |
-| "Let users archive projects" | `Projects::ArchivalsController` (create/destroy) |
+| Request                      | Resource                                          |
+| ---------------------------- | ------------------------------------------------- |
+| "Let users close cards"      | `Cards::ClosuresController` (create/destroy)      |
+| "Let users follow a card"    | `Cards::WatchesController` (create/destroy)       |
+| "Let users assign cards"     | `Cards::AssignmentsController` (create/destroy)   |
+| "Let users publish boards"   | `Boards::PublicationsController` (create/destroy) |
+| "Let users reorder cards"    | `Cards::PositionsController` (update)             |
+| "Let users archive projects" | `Projects::ArchivalsController` (create/destroy)  |
 
 ---
 
@@ -192,7 +192,7 @@ end
 
 ## Strong parameters and authorization
 
-Always permit explicitly. Authorization checks live in the controller, but the *decision* is a model method.
+Always permit explicitly. Authorization checks live in the controller, but the _decision_ is a model method.
 
 ```ruby
 before_action :ensure_can_administer_card, only: :destroy

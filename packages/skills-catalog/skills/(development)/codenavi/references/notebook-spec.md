@@ -101,8 +101,8 @@ Updated: 2026-02-22
    - `file/path.ts:functionName()` for functions
    - `file/path.ts` (L10-25) for specific line ranges
    - `file/path.ts:ClassName.method()` for class methods
-   Never paste code blocks into notes. Code changes; pointers
-   can be re-checked. Pasted code becomes stale lies.
+     Never paste code blocks into notes. Code changes; pointers
+     can be re-checked. Pasted code becomes stale lies.
 
 2. **One concept per note.** If it needs scrolling, split it.
    A note about auth flow should not also cover session management

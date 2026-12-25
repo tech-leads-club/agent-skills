@@ -88,11 +88,11 @@ decisions, build, and still send the review with the request as its only spec
 
 ## Phases
 
-| Phase | What it produces | Reference |
-| --- | --- | --- |
-| Plan | problem, must never, external behavior, shape, surface, doors, criteria; broken by a fresh sub-agent, then the one stop for a human | [plan.md](references/plan.md) |
-| Build | slice by slice, S1 first: code and tests through every layer, used in a browser when there is a screen, one commit per slice | [build.md](references/build.md) |
-| Review | a fresh sub-agent's verdict, then one fix pass and the report | [review.md](references/review.md) |
+| Phase  | What it produces                                                                                                                    | Reference                         |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Plan   | problem, must never, external behavior, shape, surface, doors, criteria; broken by a fresh sub-agent, then the one stop for a human | [plan.md](references/plan.md)     |
+| Build  | slice by slice, S1 first: code and tests through every layer, used in a browser when there is a screen, one commit per slice        | [build.md](references/build.md)   |
+| Review | a fresh sub-agent's verdict, then one fix pass and the report                                                                       | [review.md](references/review.md) |
 
 Decisions and resuming: [memory.md](references/memory.md).
 
@@ -103,19 +103,19 @@ Resolve `<skill-dir>` as the directory containing this `SKILL.md` and run
 exit means stop and fix. Run a script rather than read it: its messages say what to change. On
 Windows, where `python3` may be the Microsoft Store alias, run `python` or `py -3`.
 
-| When | Command |
-| --- | --- |
-| Before presenting the plan, and after the break round | `validate_plan.py <feature>` |
+| When                                                                             | Command                                                                                         |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Before presenting the plan, and after the break round                            | `validate_plan.py <feature>`                                                                    |
 | Before each commit, when the repo uses Conventional Commits or has no convention | `check_commit.py --message "<msg>"` - it also names untracked files and what follows the commit |
-| After editing a script or the plan template | `selftest.py` |
+| After editing a script or the plan template                                      | `selftest.py`                                                                                   |
 
 ## Requires
 
-| Needs | For | Without it |
-| --- | --- | --- |
+| Needs                               | For                                   | Without it                                                                                                     |
+| ----------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Python 3.8+ (standard library only) | `validate_plan.py`, `check_commit.py` | read the template in plan.md against your plan, and the commit rules in build.md against each message, by hand |
-| sub-agents | the break round and the review | run the prompt in a new session, or hand it to the user, and say so on the plan's line and in the report |
-| a browser the agent can drive | using a screen at its captures' size | hand the steps to the user |
+| sub-agents                          | the break round and the review        | run the prompt in a new session, or hand it to the user, and say so on the plan's line and in the report       |
+| a browser the agent can drive       | using a screen at its captures' size  | hand the steps to the user                                                                                     |
 
 ## Output
 

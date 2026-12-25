@@ -40,16 +40,16 @@ A useful mental image: the house has well-divided rooms (modules). Inside each r
 
 ## Core model (load the matching reference when you go deep)
 
-| Topic | What it covers | Reference |
-| --- | --- | --- |
-| Principles | 10 modular (P1–P10) + 9 structural (P11–P19) + conflict hierarchy | `references/principles.md` |
-| DDD | Strategic (subdomains, context map, integration patterns) + tactical (rich aggregates, intensity by subdomain) | `references/ddd.md` |
-| Module internals | Flat-by-aggregate, suffixes, depth, flat vs subdomain test, scaffolding | `references/flat-by-aggregate.md` |
-| Communication | Ports & Adapters / ACL, events + transactional outbox, SSE real-time | `references/acl-and-communication.md` |
-| Resilience | Backoff + full jitter, circuit breaker, retry budget, idempotency, bulkhead, timeouts | `references/resilience.md` |
-| Stack 2026 | Frontend, backend, data, observability, durable workflow, decisions | `references/stack-2026.md` |
-| Architecture doc | Building the elegant, self-contained HTML architecture document with SVG diagrams | `references/architecture-doc.md` + `assets/architecture-template.html` |
-| Validation | Deterministic checks for structure and module boundaries | `scripts/validate-structure.mjs`, `scripts/validate-boundaries.mjs` |
+| Topic            | What it covers                                                                                                 | Reference                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Principles       | 10 modular (P1–P10) + 9 structural (P11–P19) + conflict hierarchy                                              | `references/principles.md`                                             |
+| DDD              | Strategic (subdomains, context map, integration patterns) + tactical (rich aggregates, intensity by subdomain) | `references/ddd.md`                                                    |
+| Module internals | Flat-by-aggregate, suffixes, depth, flat vs subdomain test, scaffolding                                        | `references/flat-by-aggregate.md`                                      |
+| Communication    | Ports & Adapters / ACL, events + transactional outbox, SSE real-time                                           | `references/acl-and-communication.md`                                  |
+| Resilience       | Backoff + full jitter, circuit breaker, retry budget, idempotency, bulkhead, timeouts                          | `references/resilience.md`                                             |
+| Stack 2026       | Frontend, backend, data, observability, durable workflow, decisions                                            | `references/stack-2026.md`                                             |
+| Architecture doc | Building the elegant, self-contained HTML architecture document with SVG diagrams                              | `references/architecture-doc.md` + `assets/architecture-template.html` |
+| Validation       | Deterministic checks for structure and module boundaries                                                       | `scripts/validate-structure.mjs`, `scripts/validate-boundaries.mjs`    |
 
 Do not load all references at once. Read a reference only when the current phase needs it (the workflow below states when).
 
@@ -144,13 +144,14 @@ Both exit non-zero on violation and print the offending paths. Treat structural 
 
 User says: "Desenhe a arquitetura de uma plataforma de contas a pagar que lança no ERP do cliente."
 Actions:
+
 1. Phase 1 — discover subdomains; classify (e.g., Payables and Operations as Core; Documents/Audit/Gamification as Supporting; Identity/Notifications as Generic).
 2. Phase 2 — context map + one-database, table-per-module ownership.
 3. Phase 3 — flat-by-aggregate layout per module.
 4. Phase 4 — ERP/ticketing/storage behind ports + ACL; events via outbox; SSE for the operator queue.
 5. Phase 5 — resilience policy on the ERP adapter (idempotency key = payment id).
 6. Phase 6 — 2026 stack + evolution note (one deploy now).
-Result: a context map, module layouts, a port/adapter list, a resilience policy, and a stack + evolution plan — each grounded in the matching reference.
+   Result: a context map, module layouts, a port/adapter list, a resilience policy, and a stack + evolution plan — each grounded in the matching reference.
 
 ### Example 2: Organize a module
 
@@ -176,13 +177,13 @@ Actions: read `references/acl-and-communication.md`; define `ErpLedgerPort` in d
 
 ## Reference guide
 
-| Load this file | When |
-| --- | --- |
-| `references/principles.md` | You need the exact principle text, or to resolve a structural-vs-modular conflict. |
-| `references/ddd.md` | Phase 1–2: classifying subdomains, drawing the context map, deciding tactical intensity. |
-| `references/flat-by-aggregate.md` | Phase 3: laying out a module; flat vs subdomain; scaffolding; facades; tests. |
-| `references/acl-and-communication.md` | Phase 4: ports/adapters/ACL, events + outbox, SSE. |
-| `references/resilience.md` | Phase 5: backoff/jitter, circuit breaker, idempotency, bulkhead, durable execution. |
-| `references/stack-2026.md` | Phase 0/6: concrete stack choices and trade-offs. |
-| `references/architecture-doc.md` + `assets/architecture-template.html` | Phase 7: producing the HTML architecture document and its diagrams. |
-| `scripts/validate-structure.mjs`, `scripts/validate-boundaries.mjs` | Validation: enforcing structure and module boundaries in CI or before merge. |
+| Load this file                                                         | When                                                                                     |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `references/principles.md`                                             | You need the exact principle text, or to resolve a structural-vs-modular conflict.       |
+| `references/ddd.md`                                                    | Phase 1–2: classifying subdomains, drawing the context map, deciding tactical intensity. |
+| `references/flat-by-aggregate.md`                                      | Phase 3: laying out a module; flat vs subdomain; scaffolding; facades; tests.            |
+| `references/acl-and-communication.md`                                  | Phase 4: ports/adapters/ACL, events + outbox, SSE.                                       |
+| `references/resilience.md`                                             | Phase 5: backoff/jitter, circuit breaker, idempotency, bulkhead, durable execution.      |
+| `references/stack-2026.md`                                             | Phase 0/6: concrete stack choices and trade-offs.                                        |
+| `references/architecture-doc.md` + `assets/architecture-template.html` | Phase 7: producing the HTML architecture document and its diagrams.                      |
+| `scripts/validate-structure.mjs`, `scripts/validate-boundaries.mjs`    | Validation: enforcing structure and module boundaries in CI or before merge.             |

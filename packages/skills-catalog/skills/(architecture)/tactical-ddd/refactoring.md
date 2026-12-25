@@ -30,6 +30,7 @@ order.confirm(userId);
 ```
 
 **Rules**:
+
 - The method name must come from the Ubiquitous Language
 - All business guards go at the top (fail fast)
 - Publish a Domain Event after the state change succeeds
@@ -123,6 +124,7 @@ class Order {
 **When**: Methods mutate state without preconditions.
 
 Every intent method should start with:
+
 1. Pre-state validation (`if (this.status !== X) throw`)
 2. Cross-field consistency checks
 3. Then state mutation
@@ -150,12 +152,12 @@ cancel(reason: string): void {
 
 **When**: An Application Service contains business rules, not just coordination.
 
-| Belongs in Domain Service | Belongs in Application Service |
-|--------------------------|-------------------------------|
+| Belongs in Domain Service                    | Belongs in Application Service       |
+| -------------------------------------------- | ------------------------------------ |
 | Business rules involving multiple Aggregates | Loading Aggregates from repositories |
-| Domain calculations | Transaction management |
-| Validation spanning Aggregates | Calling Domain Services |
-| Stateless business operations | Mapping to/from DTOs |
+| Domain calculations                          | Transaction management               |
+| Validation spanning Aggregates               | Calling Domain Services              |
+| Stateless business operations                | Mapping to/from DTOs                 |
 
 ```typescript
 // Domain Service — business logic

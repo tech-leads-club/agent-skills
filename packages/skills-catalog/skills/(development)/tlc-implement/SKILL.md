@@ -81,11 +81,11 @@ These hold even if no reference file is read. Each one lives here; the reference
 
 ## Who checks what
 
-| Part | Runs | Cannot catch |
-| --- | --- | --- |
-| `check_proofs.py` (always) | every `Run` group and lone proof once at `HEAD`, one at a time, each check's line found in its run's output, the build, pictures and walk checked | a test that passes for the wrong reason |
-| The Verifier (always) | each check's test read against its criterion, two examples nobody named, assertions looser than their criterion, checks that contradict a binding capture ([verify.md](references/verify.md)) | a wrong rule whose test reads as right |
-| The screens sub-agent (a criterion cites a capture) | an inventory of each capture against the author's picture, every row `same` or `differs`, at a named `HEAD` ([verify-screens.md](references/verify-screens.md)) | spacing, colour and type weight; detail smaller than a screenshot shows; screens no capture draws |
+| Part                                                | Runs                                                                                                                                                                                          | Cannot catch                                                                                      |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `check_proofs.py` (always)                          | every `Run` group and lone proof once at `HEAD`, one at a time, each check's line found in its run's output, the build, pictures and walk checked                                             | a test that passes for the wrong reason                                                           |
+| The Verifier (always)                               | each check's test read against its criterion, two examples nobody named, assertions looser than their criterion, checks that contradict a binding capture ([verify.md](references/verify.md)) | a wrong rule whose test reads as right                                                            |
+| The screens sub-agent (a criterion cites a capture) | an inventory of each capture against the author's picture, every row `same` or `differs`, at a named `HEAD` ([verify-screens.md](references/verify-screens.md))                               | spacing, colour and type weight; detail smaller than a screenshot shows; screens no capture draws |
 
 ## Artifacts
 
@@ -105,11 +105,11 @@ These hold even if no reference file is read. Each one lives here; the reference
 
 ## Phases
 
-| Phase | What it produces | Reference |
-| --- | --- | --- |
-| Checks | claims with proofs, every set joined member by member, the nine dimensions swept | [checks.md](references/checks.md) |
-| Build | tests from the checks, the code, commits, the screens walked and saved | [build.md](references/build.md) |
-| Verify | rule 5 | [verify.md](references/verify.md), [verify-screens.md](references/verify-screens.md) |
+| Phase  | What it produces                                                                 | Reference                                                                            |
+| ------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Checks | claims with proofs, every set joined member by member, the nine dimensions swept | [checks.md](references/checks.md)                                                    |
+| Build  | tests from the checks, the code, commits, the screens walked and saved           | [build.md](references/build.md)                                                      |
+| Verify | rule 5                                                                           | [verify.md](references/verify.md), [verify-screens.md](references/verify-screens.md) |
 
 Decisions, resuming and lessons: [memory.md](references/memory.md).
 
@@ -120,28 +120,28 @@ Resolve `<skill-dir>` as the directory containing this `SKILL.md` and run
 exit means stop and fix. Run a script rather than read it: its messages say what to change. On
 Windows, where `python3` may be the Microsoft Store alias, run `python` or `py -3`.
 
-| When | Command |
-| --- | --- |
-| Before starting to build | `validate_checks.py <feature> --execute` - it also requires the plan's `**Approved**:` line, and runs the `Build:` line once: red before any change stops |
-| Before each commit | `check_commit.py --message "<msg>"` - it also prints what follows the last commit |
-| Before dispatching the Verifier, and after the fix | `check_proofs.py <feature>` |
-| Before declaring done | `validate_verification.py <feature>` |
-| Before writing checks, and after the gate | `lessons.py ...` |
-| After editing a validator or template | `selftest.py` |
+| When                                               | Command                                                                                                                                                   |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before starting to build                           | `validate_checks.py <feature> --execute` - it also requires the plan's `**Approved**:` line, and runs the `Build:` line once: red before any change stops |
+| Before each commit                                 | `check_commit.py --message "<msg>"` - it also prints what follows the last commit                                                                         |
+| Before dispatching the Verifier, and after the fix | `check_proofs.py <feature>`                                                                                                                               |
+| Before declaring done                              | `validate_verification.py <feature>`                                                                                                                      |
+| Before writing checks, and after the gate          | `lessons.py ...`                                                                                                                                          |
+| After editing a validator or template              | `selftest.py`                                                                                                                                             |
 
 `selftest.py` mutates the fixtures in `scripts/fixtures/` once per gate rule and requires every
 mutant to be killed; the fixtures are also a worked example of a passing artifact set.
 
 ## Requires
 
-| Needs | For | Without it |
-| --- | --- | --- |
-| Python 3.8+ (standard library only) | every script | the gates do not run; the phases still apply |
-| git | `check_proofs.py` (HEAD, clean tree) | no HEAD check: say so in the report |
-| Git for Windows (on Windows) | `check_proofs.py` runs proofs in its bash, because proofs are POSIX shell | proofs run in `cmd.exe` and the script warns |
-| sub-agents | the Verifier and the screens sub-agent | run their file in a new session and write `self-verified`; the gate warns |
-| a model that reads images | the screens sub-agent | hand the pictures and the captures to the user |
-| a browser the agent can drive | saving `<capture>.running.png` and the walk | hand the steps to the user |
+| Needs                               | For                                                                       | Without it                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Python 3.8+ (standard library only) | every script                                                              | the gates do not run; the phases still apply                              |
+| git                                 | `check_proofs.py` (HEAD, clean tree)                                      | no HEAD check: say so in the report                                       |
+| Git for Windows (on Windows)        | `check_proofs.py` runs proofs in its bash, because proofs are POSIX shell | proofs run in `cmd.exe` and the script warns                              |
+| sub-agents                          | the Verifier and the screens sub-agent                                    | run their file in a new session and write `self-verified`; the gate warns |
+| a model that reads images           | the screens sub-agent                                                     | hand the pictures and the captures to the user                            |
+| a browser the agent can drive       | saving `<capture>.running.png` and the walk                               | hand the steps to the user                                                |
 
 Test runners: none is built in. `check_proofs.py` runs the commands `checks.md` names as the
 project runs them, one at a time, with no timeout; a run's own parallelism is whatever the project

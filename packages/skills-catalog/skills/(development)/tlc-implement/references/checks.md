@@ -115,17 +115,17 @@ The plan covers what somebody thought of; this list covers what nobody writes do
 lands on a check, on `existing - <the guard that already covers it>`, or on `n/a - <reason>`. A
 dimension that needs a product answer is a question, never a check you invented.
 
-| Dimension | What to cover |
-| --- | --- |
-| validation | limits, formats, sanitization; a URL the server fetches for a user. A limit that only disables a control also needs the request that skips it |
-| failure modes | timeouts, partial saves, rollbacks |
-| idempotency | safe retries, dedup keys |
-| authorization | who can call what, throttling; a lookup that reveals people |
-| concurrency | races, ordering guarantees |
-| data lifecycle | TTL, deletion, backfill; what a user entered comes back unchanged after save, reopen, save |
-| dependency failure | fallbacks when an external call fails |
-| state transitions | valid transitions, guards |
-| observability | logging, metrics, tracing |
+| Dimension          | What to cover                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| validation         | limits, formats, sanitization; a URL the server fetches for a user. A limit that only disables a control also needs the request that skips it |
+| failure modes      | timeouts, partial saves, rollbacks                                                                                                            |
+| idempotency        | safe retries, dedup keys                                                                                                                      |
+| authorization      | who can call what, throttling; a lookup that reveals people                                                                                   |
+| concurrency        | races, ordering guarantees                                                                                                                    |
+| data lifecycle     | TTL, deletion, backfill; what a user entered comes back unchanged after save, reopen, save                                                    |
+| dependency failure | fallbacks when an external call fails                                                                                                         |
+| state transitions  | valid transitions, guards                                                                                                                     |
+| observability      | logging, metrics, tracing                                                                                                                     |
 
 Concurrency and observability hide best; neither is visible until it fails. A landing must
 observe that dimension: a duplicate rejected because a row exists says nothing about two requests
@@ -140,7 +140,7 @@ forwards its arguments gets none of its own: a test over it re-asserts the frame
 
 ## Template: `.specs/features/<feature>/checks.md`
 
-````markdown
+```markdown
 # <Feature> checks
 
 Build: `<build command>`; `<lint command>`
@@ -196,7 +196,7 @@ Proof: `bin/rails test test/billing/status_map_test.rb -n "/every_provider_statu
 - **Boundary:** C1-C7 closed at `<sha>`
 - **Abandoned:** <tried, discarded, and why>
 - **Walked:** <only with a screen: what you did, what the page showed, how the user reaches each state, and each visit a `walk` check names>
-````
+```
 
 With no plan.md, add `## Out of scope` with the excluded capabilities and why.
 

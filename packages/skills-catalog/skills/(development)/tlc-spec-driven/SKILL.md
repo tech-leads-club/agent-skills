@@ -39,15 +39,15 @@ Plan and implement features with precision. Thin vertical slices. Right tools. Z
 
 **Deterministic gates run before human review - not from memory.** A non-zero exit means STOP and fix:
 
-| When | Command |
-| --- | --- |
-| Before presenting the spec | `validate_spec.py <feature>` - EARS criteria each starting with its requirement ID, `## Must never` rows each proven by a criterion, `## External behavior` rows each verified (an `assumed` one blocks), filled assumptions, no `n` row left unasked, no `y` with no quoted answer, `## Answers` quoted and carried, and with captures: binding or quoted, cited, shown, departures approved |
-| Before presenting the tasks | `validate_tasks.py <feature>` - the plan read cold unless a capture binds (design.md `**Reviewed**:`, no review.md finding open), each spec `Must never` row has a mechanism in design.md, each slice names the IDs it closes, every requirement closed by a slice, `Slice gate`, `Run` and `**Build**:` lines, a proof on each optional check |
-| Before the first slice | `validate_tasks.py <feature> --execute` - the same checks, the spec and tasks each approved in the user's words, and the `**Build**:` line run once: red before any change stops |
-| Before each commit | `check_commit.py --message "<msg>"` - the message, and no test deleted, skipped, suppressed or with assertions lost against `HEAD`; it also prints what follows the last slice |
-| After the last slice, and after the fix | `check_proofs.py <feature>` - one row per requirement, writes `proofs.md` |
-| Before declaring the feature done | `validate_verification.py <feature>` - proofs green at the last code commit (only `.specs/` files other than spec.md and tasks.md may change after it), clean tree, findings closed (a commit, or the user's words), pictures judged in round 1 or 2 (a row the user accepted passes), walk logged, both approvals written |
-| After editing a script or a template | `selftest.py` |
+| When                                    | Command                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before presenting the spec              | `validate_spec.py <feature>` - EARS criteria each starting with its requirement ID, `## Must never` rows each proven by a criterion, `## External behavior` rows each verified (an `assumed` one blocks), filled assumptions, no `n` row left unasked, no `y` with no quoted answer, `## Answers` quoted and carried, and with captures: binding or quoted, cited, shown, departures approved |
+| Before presenting the tasks             | `validate_tasks.py <feature>` - the plan read cold unless a capture binds (design.md `**Reviewed**:`, no review.md finding open), each spec `Must never` row has a mechanism in design.md, each slice names the IDs it closes, every requirement closed by a slice, `Slice gate`, `Run` and `**Build**:` lines, a proof on each optional check                                                |
+| Before the first slice                  | `validate_tasks.py <feature> --execute` - the same checks, the spec and tasks each approved in the user's words, and the `**Build**:` line run once: red before any change stops                                                                                                                                                                                                              |
+| Before each commit                      | `check_commit.py --message "<msg>"` - the message, and no test deleted, skipped, suppressed or with assertions lost against `HEAD`; it also prints what follows the last slice                                                                                                                                                                                                                |
+| After the last slice, and after the fix | `check_proofs.py <feature>` - one row per requirement, writes `proofs.md`                                                                                                                                                                                                                                                                                                                     |
+| Before declaring the feature done       | `validate_verification.py <feature>` - proofs green at the last code commit (only `.specs/` files other than spec.md and tasks.md may change after it), clean tree, findings closed (a commit, or the user's words), pictures judged in round 1 or 2 (a row the user accepted passes), walk logged, both approvals written                                                                    |
+| After editing a script or a template    | `selftest.py`                                                                                                                                                                                                                                                                                                                                                                                 |
 
 Skip a script only when no code-execution tool is available; then perform the same checks by reading the artifact.
 
@@ -59,12 +59,12 @@ Skip a script only when no code-execution tool is available; then perform the sa
 
 **The complexity determines the depth, not a fixed pipeline.** Before starting any feature, assess its scope and apply only what's needed:
 
-| Scope       | What                     | Specify                                                 | Design                                          | Tasks                         | Execute                                               |
-| ----------- | ------------------------ | ------------------------------------------------------- | ----------------------------------------------- | ----------------------------- | ----------------------------------------------------- |
-| **Small**   | ≤3 files, one sentence   | One-liner spec (inline)                                 | Skip                                            | Skip                          | Implement + verify inline                             |
-| **Medium**  | Clear feature, ≤3 slices | Spec (brief)                                            | Skip - design inline                            | Skip - slices implicit        | Implement + verify                                    |
-| **Large**   | Multi-component feature  | Full spec + requirement IDs                             | Architecture + components                       | Slices + checks               | Implement + verify per slice                          |
-| **Complex** | Ambiguity, new domain    | Full spec + [discuss gray areas](references/discuss.md) | [Research](references/design.md) + architecture | Slices + checks               | Implement + [interactive UAT](references/validate.md) |
+| Scope       | What                     | Specify                                                 | Design                                          | Tasks                  | Execute                                               |
+| ----------- | ------------------------ | ------------------------------------------------------- | ----------------------------------------------- | ---------------------- | ----------------------------------------------------- |
+| **Small**   | ≤3 files, one sentence   | One-liner spec (inline)                                 | Skip                                            | Skip                   | Implement + verify inline                             |
+| **Medium**  | Clear feature, ≤3 slices | Spec (brief)                                            | Skip - design inline                            | Skip - slices implicit | Implement + verify                                    |
+| **Large**   | Multi-component feature  | Full spec + requirement IDs                             | Architecture + components                       | Slices + checks        | Implement + verify per slice                          |
+| **Complex** | Ambiguity, new domain    | Full spec + [discuss gray areas](references/discuss.md) | [Research](references/design.md) + architecture | Slices + checks        | Implement + [interactive UAT](references/validate.md) |
 
 **Rules:**
 
@@ -132,24 +132,26 @@ Never load several feature specs or several architecture docs at once.
 ## Commands
 
 **Feature-level (auto-sized):**
-| Trigger Pattern | Reference |
-|----------------|-----------|
-| Specify feature, define requirements | [specify.md](references/specify.md) |
-| Discuss feature, capture context, how should this work | [discuss.md](references/discuss.md) |
-| Design feature, architecture | [design.md](references/design.md) |
-| Break into tasks, create tasks | [tasks.md](references/tasks.md) |
-| Implement slice, build, execute | [implement.md](references/implement.md) |
-| Validate, verify, test, UAT, walk me through it | [validate.md](references/validate.md) |
-| Judge the screens against the design | [verify-screens.md](references/verify-screens.md) |
+
+| Trigger Pattern                                        | Reference                                         |
+| ------------------------------------------------------ | ------------------------------------------------- |
+| Specify feature, define requirements                   | [specify.md](references/specify.md)               |
+| Discuss feature, capture context, how should this work | [discuss.md](references/discuss.md)               |
+| Design feature, architecture                           | [design.md](references/design.md)                 |
+| Break into tasks, create tasks                         | [tasks.md](references/tasks.md)                   |
+| Implement slice, build, execute                        | [implement.md](references/implement.md)           |
+| Validate, verify, test, UAT, walk me through it        | [validate.md](references/validate.md)             |
+| Judge the screens against the design                   | [verify-screens.md](references/verify-screens.md) |
 
 **Memory:**
-| Trigger Pattern | Reference |
-|----------------|-----------|
-| Record decision, this is a project-level decision | [memory.md](references/memory.md) |
-| Pause work, end session, I need to stop | [memory.md](references/memory.md) |
-| Resume work, continue, pick up where we left off | [memory.md](references/memory.md) |
+
+| Trigger Pattern                                        | Reference                           |
+| ------------------------------------------------------ | ----------------------------------- |
+| Record decision, this is a project-level decision      | [memory.md](references/memory.md)   |
+| Pause work, end session, I need to stop                | [memory.md](references/memory.md)   |
+| Resume work, continue, pick up where we left off       | [memory.md](references/memory.md)   |
 | Load lessons, what have we learned, apply past lessons | [lessons.md](references/lessons.md) |
-| Record lesson, distill lessons (runs after the gate) | [lessons.md](references/lessons.md) |
+| Record lesson, distill lessons (runs after the gate)   | [lessons.md](references/lessons.md) |
 
 ## Knowledge
 
@@ -157,14 +159,14 @@ Facts you look up, decisions you ask. Look in the codebase and its conventions f
 
 ## Requires
 
-| Needs | For | Without it |
-| --- | --- | --- |
-| Python 3.8+ (standard library only) | every script | the gates do not run; the phases still apply |
-| git | `check_proofs.py` (HEAD, clean tree) | no HEAD check: say so in the report |
-| bash (Git for Windows' on Windows) | `check_proofs.py` runs proofs and the `Build:` line in bash with pipefail, so a pipeline fails when any command in it does | proofs run in `/bin/sh` or `cmd.exe`, a proof with a pipe is refused, and the script warns |
-| sub-agents | the Verifier and the screens sub-agent | run inline; verify in a new session and write `self-verified` |
-| a model that reads images | binding captures and the screens sub-agent | ask the user to describe each state; hand the pictures to the user |
-| a browser the agent can drive | the walk and the pictures | hand the steps to the user |
+| Needs                               | For                                                                                                                        | Without it                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Python 3.8+ (standard library only) | every script                                                                                                               | the gates do not run; the phases still apply                                               |
+| git                                 | `check_proofs.py` (HEAD, clean tree)                                                                                       | no HEAD check: say so in the report                                                        |
+| bash (Git for Windows' on Windows)  | `check_proofs.py` runs proofs and the `Build:` line in bash with pipefail, so a pipeline fails when any command in it does | proofs run in `/bin/sh` or `cmd.exe`, a proof with a pipe is refused, and the script warns |
+| sub-agents                          | the Verifier and the screens sub-agent                                                                                     | run inline; verify in a new session and write `self-verified`                              |
+| a model that reads images           | binding captures and the screens sub-agent                                                                                 | ask the user to describe each state; hand the pictures to the user                         |
+| a browser the agent can drive       | the walk and the pictures                                                                                                  | hand the steps to the user                                                                 |
 
 Test runners: none is built in. `check_proofs.py` runs the commands tasks.md names as the project runs them, one at a time, with no timeout; a run's own parallelism is whatever the project configured ([tasks.md](references/tasks.md)).
 

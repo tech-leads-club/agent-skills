@@ -32,11 +32,11 @@ Work on a ticket usually starts inside another request: "implement INV-1", "star
 
 The skill works with roles, not products. Use whatever tool is connected for each role (an MCP server or a CLI):
 
-| Role | What it holds | Examples |
-|---|---|---|
-| Tracker | The ticket, its project, its siblings and comments | Linear, Jira, GitHub Issues |
-| Doc | The design doc | Notion, Confluence, Google Docs, a markdown file in the repository |
-| Code host | The pull request and its description | GitHub through `gh`; on another host, its own CLI with the same steps |
+| Role      | What it holds                                      | Examples                                                              |
+| --------- | -------------------------------------------------- | --------------------------------------------------------------------- |
+| Tracker   | The ticket, its project, its siblings and comments | Linear, Jira, GitHub Issues                                           |
+| Doc       | The design doc                                     | Notion, Confluence, Google Docs, a markdown file in the repository    |
+| Code host | The pull request and its description               | GitHub through `gh`; on another host, its own CLI with the same steps |
 
 If a role has no connected tool, say which one is missing and continue with the others. The block only needs the code host.
 
@@ -99,10 +99,10 @@ From now on the block is the state and the doc is current. The decision log can 
 1. Compare the block stamp (`pr_block.py sha`) with `gh pr view <n> --json headRefOid`. Equal: nothing to do.
 2. Read `git diff <stamp>..HEAD` and act by what changed:
 
-| What changed | What you do |
-|---|---|
-| Nothing the block describes (lint, refactor, renames) | Update the stamp only (`pr_block.py stamp`), no question |
-| A test added or renamed | Update the criterion → test line and the stamp, no question |
+| What changed                                             | What you do                                                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing the block describes (lint, refactor, renames)    | Update the stamp only (`pr_block.py stamp`), no question                                                                                                                        |
+| A test added or renamed                                  | Update the criterion → test line and the stamp, no question                                                                                                                     |
 | A decision, a difference from the ticket, or the summary | Show the change and write on a yes; if the summary changed, also update the ticket comment; if a decision marked `→ doc` changed, propose the matching doc edit in the same yes |
 
 3. If the stamp commit is no longer in the history (rebase or force push), redo Step 3 from the base diff.

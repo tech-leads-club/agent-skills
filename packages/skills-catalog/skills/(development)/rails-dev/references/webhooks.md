@@ -43,7 +43,7 @@ end
 
 Sign the payload with the webhook's `signing_secret` (HMAC) so the receiver can verify it. Bound the request (timeout, max response size), record request and response on the delivery for audit, and only ever expose actions from `PERMITTED_ACTIONS` — never let a subscriber pull arbitrary internal events.
 
-**Classify destination failure vs bug.** A destination that times out, refuses, or returns 4xx/5xx is an *expected* outcome: rescue it, mark the delivery `completed` with a symbolic error, and don't retry the job — the delivery ran, the destination failed. An application bug is *unexpected*: mark `errored!` and re-raise so the job retries. Conflating the two poisons retry metrics and delinquency tracking.
+**Classify destination failure vs bug.** A destination that times out, refuses, or returns 4xx/5xx is an _expected_ outcome: rescue it, mark the delivery `completed` with a symbolic error, and don't retry the job — the delivery ran, the destination failed. An application bug is _unexpected_: mark `errored!` and re-raise so the job retries. Conflating the two poisons retry metrics and delinquency tracking.
 
 ```ruby
 def deliver
@@ -121,7 +121,7 @@ Because the relay makes processing at-least-once, the per-type handler **must be
 
 **Events arrive out of order.** A provider retries, delivers in parallel, or fires `updated` before you finished `created`. Never assume the sequence, and never treat the payload as the latest truth.
 
-The strong defense: when the provider has an API, treat the webhook as a bare *"something changed for X"* signal and **re-fetch the canonical state from the API** in the handler, then reconcile. You act on the current truth, not on whichever payload arrived, so ordering stops mattering and a stale or replayed payload can't move you backward.
+The strong defense: when the provider has an API, treat the webhook as a bare _"something changed for X"_ signal and **re-fetch the canonical state from the API** in the handler, then reconcile. You act on the current truth, not on whichever payload arrived, so ordering stops mattering and a stale or replayed payload can't move you backward.
 
 ```ruby
 # Don't: apply the payload as gospel — a late 'refunded' overwrites a newer 'active'
@@ -136,10 +136,10 @@ def process
 end
 ```
 
-When you can't re-fetch (no API, or the payload *is* the event), converge regardless of order with two markers:
+When you can't re-fetch (no API, or the payload _is_ the event), converge regardless of order with two markers:
 
 - **Watermark** — store the provider's `event_at` / version on the target record; ignore any event older than what's already applied. Reordered updates converge in O(1).
-- **Tombstone** — on a delete/cancel, don't hard-destroy: that drops the watermark and lets a stale older update *resurrect* the entity. Soft-delete instead — keep the row marked deleted at `event_at`, so the same watermark check rejects the late event. Reap tombstones on a retention sweep once past the provider's delivery window.
+- **Tombstone** — on a delete/cancel, don't hard-destroy: that drops the watermark and lets a stale older update _resurrect_ the entity. Soft-delete instead — keep the row marked deleted at `event_at`, so the same watermark check rejects the late event. Reap tombstones on a retention sweep once past the provider's delivery window.
 
 ```ruby
 return if member.stripe_synced_at&.>= event_at        # watermark: older event, drop
@@ -180,12 +180,14 @@ Assert the handler is idempotent (applying the same event twice == once) and ord
 ## Checklist
 
 **Outbound**
+
 - Delivery is persisted before sending; each delivery is a state record (`pending` → `completed`/`errored`), signed, bounded, and audited
 - Subscriptions are an allowlist (`PERMITTED_ACTIONS`); dispatch happens off the request path
 - Destination failures mark `completed` (no job retry); bugs mark `errored!` and re-raise
 - A circuit breaker deactivates a webhook after sustained failure; reactivation is manual
 
 **Inbound**
+
 - One inbox table per integration; verify the signature, store, ack fast, process async
 - Ingest dedupes by a unique natural key; the relay recovers stranded events (at-least-once)
 - Handlers are idempotent and order-insensitive: re-fetch current state from the source API when one exists, else use a watermark plus a tombstone for deletes

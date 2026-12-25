@@ -2,9 +2,9 @@
 
 This is the operational how-to for `spec-driven-eval`. The main `SKILL.md` is the scoring methodology; this file is the workflow that produces something to score and then grades it.
 
-Run the eval as **4 separate chat sessions**, in order. Use a *fresh* session for each so context can't leak from one stage into the next — the grade must never see how the code was produced. The stages share state only through **git** (the implementation branch + a base ref) and the frozen **baseline file**.
+Run the eval as **4 separate chat sessions**, in order. Use a _fresh_ session for each so context can't leak from one stage into the next — the grade must never see how the code was produced. The stages share state only through **git** (the implementation branch + a base ref) and the frozen **baseline file**.
 
-Since each session starts clean, **attach the `spec-driven-eval` guideline to the eval sessions (1 and 4)** — they follow it. Sessions 2 and 3 follow the *framework-under-test's* own instructions.
+Since each session starts clean, **attach the `spec-driven-eval` guideline to the eval sessions (1 and 4)** — they follow it. Sessions 2 and 3 follow the _framework-under-test's_ own instructions.
 
 Fill in these placeholders for your own evaluation: `<PATH TO YOUR PRD>` · `<YOUR SPEC FOLDER>` (where the baseline + reports live) · `<FRAMEWORK>` · `<BASE_REF>` (the commit/branch the implementation started from) · `<RUN_BRANCH>`.
 
@@ -12,7 +12,7 @@ Fill in these placeholders for your own evaluation: `<PATH TO YOUR PRD>` · `<YO
 
 The baseline-freeze step (Session 1) reads three things from the PRD, so make sure yours has them: **user stories grouped by explicit priority** (`P0`/`P1`/`P2`), **numbered acceptance criteria** per story (the unit of scoring), and an **explicit out-of-scope list** (so absent features aren't penalized). Below is a minimal dummy PRD with that shape — copy the structure, swap in your own feature.
 
-**Write the PRD from a well-known, complete feature, and cover all of its business needs.** The PRD *is* the ground truth — every score is measured against it. A thin or partial PRD (missing stories, vague ACs, no explicit boundaries) invites **scope drift**: frameworks build things the PRD never sanctioned (hurting scope adherence) or skip needs the PRD never stated (hurting fidelity), and because the missing intent isn't in the frozen baseline, the resulting grade is neither fair nor reproducible. Base it on a feature you understand well enough to enumerate completely — every story, every AC, every explicit boundary — so the baseline captures the full intent and the numbers stay comparable across runs.
+**Write the PRD from a well-known, complete feature, and cover all of its business needs.** The PRD _is_ the ground truth — every score is measured against it. A thin or partial PRD (missing stories, vague ACs, no explicit boundaries) invites **scope drift**: frameworks build things the PRD never sanctioned (hurting scope adherence) or skip needs the PRD never stated (hurting fidelity), and because the missing intent isn't in the frozen baseline, the resulting grade is neither fair nor reproducible. Base it on a feature you understand well enough to enumerate completely — every story, every AC, every explicit boundary — so the baseline captures the full intent and the numbers stay comparable across runs.
 
 ```markdown
 # PRD — Wishlist
@@ -47,7 +47,7 @@ Notes that map to how this gets scored:
 
 - **Priority labels drive the weights** — `P0` → 3, `P1` → 2, `P2`/out-of-scope → 0. Label every story; an unlabeled story is flagged `ASSUMED`.
 - **Conjunctions become separate checks** — AC1's "`wishlistId` **and** `createdAt`" is two I-checks (one per field). Spell out each field you expect in a returned/persisted/emitted payload.
-- **The out-of-scope list bounds scope** — building something on it counts against scope adherence; *not* building it is correct.
+- **The out-of-scope list bounds scope** — building something on it counts against scope adherence; _not_ building it is correct.
 
 ## Session 1 — Freeze the baseline (once per PRD)
 
@@ -66,7 +66,7 @@ Reuse this baseline file verbatim for every later run — never re-derive it. It
 
 ## Before Session 2 — clean the working tree (do NOT skip)
 
-After cutting your run branch off the base, you **must** scrub the working tree *before* planning. This is critical for a fair run: `git checkout` **never** removes git-ignored files, so leftovers from a previous run survive into your supposedly "clean" branch and **silently leak the previous run's answer** into the new one.
+After cutting your run branch off the base, you **must** scrub the working tree _before_ planning. This is critical for a fair run: `git checkout` **never** removes git-ignored files, so leftovers from a previous run survive into your supposedly "clean" branch and **silently leak the previous run's answer** into the new one.
 
 Clean up, at minimum:
 
@@ -74,7 +74,7 @@ Clean up, at minimum:
 - **Previously generated SDD plan artifacts** — the prior framework's `spec.md`/`tasks.md` and its working directories.
 - **Dependency drift** — reconcile dependencies to the locked versions (a clean, frozen-lockfile install).
 
-Do this *after* cutting the branch and *before* planning, so the cleanup can't wipe the new plan.
+Do this _after_ cutting the branch and _before_ planning, so the cleanup can't wipe the new plan.
 
 ## Session 2 — Plan
 
@@ -115,4 +115,4 @@ under evaluation.
 
 ## Grading several frameworks against one PRD
 
-Freeze the baseline once (Session 1), then repeat Sessions 2–4 per framework with a *fresh* evaluator each time, and aggregate the `Final`s. Same baseline + same evaluator across all runs is what keeps the numbers comparable.
+Freeze the baseline once (Session 1), then repeat Sessions 2–4 per framework with a _fresh_ evaluator each time, and aggregate the `Final`s. Same baseline + same evaluator across all runs is what keeps the numbers comparable.

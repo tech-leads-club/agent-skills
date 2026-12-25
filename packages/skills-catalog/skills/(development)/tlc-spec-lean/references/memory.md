@@ -38,10 +38,10 @@ conflict. In a new session, propose the next step before writing code.
 
 Where the files put you - the first row that holds:
 
-| The files show | Next |
-| --- | --- |
-| `plan.md` whose `**Approved**:` line holds no date and quote yet | the plan: open questions are still the user's - present it and stop |
-| `**Review:**` not yet `sent at <hash>` | Build: the first slice no commit message names yet; the uncommitted changes in the tree belong to it - read them before building on them |
-| `**Review:** sent at <hash>` and no `review.md` | wait for the reviewer; send it again only when it cannot return - a new session - and say so on the line |
-| `review.md` and no `**Fix pass:** done` line | the fix pass |
-| `**Fix pass:** done` | the report |
+| The files show                                                   | Next                                                                                                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan.md` whose `**Approved**:` line holds no date and quote yet | the plan: open questions are still the user's - present it and stop                                                                      |
+| `**Review:**` not yet `sent at <hash>`                           | Build: the first slice no commit message names yet; the uncommitted changes in the tree belong to it - read them before building on them |
+| `**Review:** sent at <hash>` and no `review.md`                  | wait for the reviewer; send it again only when it cannot return - a new session - and say so on the line                                 |
+| `review.md` and no `**Fix pass:** done` line                     | the fix pass                                                                                                                             |
+| `**Fix pass:** done`                                             | the report                                                                                                                               |

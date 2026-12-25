@@ -224,24 +224,24 @@ sequenceDiagram
 
 ## Headings in Portuguese
 
-| English | Português |
-|---|---|
-| How to read | Como ler |
-| Summary | Resumo |
-| Context and problem | Contexto e problema |
-| Evidence | Evidência |
-| How we will know it worked | Como saberemos que funcionou |
-| Scope · In · Out · Unchanged | Escopo · Dentro · Fora · Não muda |
-| How it works · Overview · Lifecycle · Data model · Vocabulary | Como funciona · Visão geral · Ciclo de vida · Modelo de dados · Vocabulário |
-| Heavier alternative · Lighter alternative | Alternativa mais pesada · Alternativa mais leve |
-| Key decisions · Rule · Consequence · Careful · Alternative | Decisões-chave · Regra · Consequência · Cuidado · Alternativa |
-| Open | Em aberto |
-| Slices · Order · Already handled by existing code · Left to the spec | Fatias · Ordem · Já resolvido pelo código existente · Deixado para a spec |
-| Delivers · Status · Applies · Depends on · Screens | Entrega · Status · Aplica · Depende de · Telas |
-| Behaviour · Contract · Data · Events · Flow | Comportamento · Contrato · Dados · Eventos · Fluxo |
-| Alternatives considered · Open — defaults taken | Alternativas consideradas · Em aberto — defaults assumidos |
-| Migration · References · What others learned | Migração · Referências · O que aprendemos com quem já fez |
-| clear · blocked by · defaults taken · go-live waits on | clara · bloqueada por · defaults assumidos · go-live aguarda |
+| English                                                              | Português                                                                   |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| How to read                                                          | Como ler                                                                    |
+| Summary                                                              | Resumo                                                                      |
+| Context and problem                                                  | Contexto e problema                                                         |
+| Evidence                                                             | Evidência                                                                   |
+| How we will know it worked                                           | Como saberemos que funcionou                                                |
+| Scope · In · Out · Unchanged                                         | Escopo · Dentro · Fora · Não muda                                           |
+| How it works · Overview · Lifecycle · Data model · Vocabulary        | Como funciona · Visão geral · Ciclo de vida · Modelo de dados · Vocabulário |
+| Heavier alternative · Lighter alternative                            | Alternativa mais pesada · Alternativa mais leve                             |
+| Key decisions · Rule · Consequence · Careful · Alternative           | Decisões-chave · Regra · Consequência · Cuidado · Alternativa               |
+| Open                                                                 | Em aberto                                                                   |
+| Slices · Order · Already handled by existing code · Left to the spec | Fatias · Ordem · Já resolvido pelo código existente · Deixado para a spec   |
+| Delivers · Status · Applies · Depends on · Screens                   | Entrega · Status · Aplica · Depende de · Telas                              |
+| Behaviour · Contract · Data · Events · Flow                          | Comportamento · Contrato · Dados · Eventos · Fluxo                          |
+| Alternatives considered · Open — defaults taken                      | Alternativas consideradas · Em aberto — defaults assumidos                  |
+| Migration · References · What others learned                         | Migração · Referências · O que aprendemos com quem já fez                   |
+| clear · blocked by · defaults taken · go-live waits on               | clara · bloqueada por · defaults assumidos · go-live aguarda                |
 
 Slice names are not translated: they are domain terms or code identifiers.
 

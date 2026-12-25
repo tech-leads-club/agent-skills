@@ -1,6 +1,7 @@
 # Core Web Vitals Optimization
 
 ## Table of Contents
+
 - [LCP (Largest Contentful Paint)](#lcp-largest-contentful-paint)
 - [CLS (Cumulative Layout Shift)](#cls-cumulative-layout-shift)
 - [INP (Interaction to Next Paint)](#inp-interaction-to-next-paint)
@@ -12,6 +13,7 @@
 Target: < 2.5s
 
 ### Common Causes
+
 - Large unoptimized images
 - Slow server response (TTFB)
 - Render-blocking resources
@@ -52,6 +54,7 @@ export async function getStaticProps() {
 Target: < 0.1
 
 ### Common Causes
+
 - Images without dimensions
 - Ads/embeds without reserved space
 - Web fonts causing FOIT/FOUT
@@ -100,6 +103,7 @@ Target: < 0.1
 Target: < 200ms
 
 ### Common Causes
+
 - Long JavaScript tasks (>50ms)
 - Heavy event handlers
 - Layout thrashing

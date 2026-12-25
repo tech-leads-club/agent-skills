@@ -2,21 +2,21 @@
 
 **Purpose**: Turn verification failures into reusable, project-local guidance that actually changes future behavior - without the lessons file rotting into a dead log.
 
-**The split that keeps it alive**: the agent (you) supplies *judgment* - read the failure, phrase the lesson, cite its grounding. The script `scripts/lessons.py` owns everything *mechanical* - IDs, recurrence counting across distinct features, candidate→confirmed promotion, pruning, demotion, and rendering. Hand-kept bookkeeping is exactly what rots, so it is not your job; the script's job.
+**The split that keeps it alive**: the agent (you) supplies _judgment_ - read the failure, phrase the lesson, cite its grounding. The script `scripts/lessons.py` owns everything _mechanical_ - IDs, recurrence counting across distinct features, candidate→confirmed promotion, pruning, demotion, and rendering. Hand-kept bookkeeping is exactly what rots, so it is not your job; the script's job.
 
 **What feeds it**: only the findings the Verifier writes to `.specs/features/[feature]/verification.md` ([validate.md](validate.md)). No signal → no lesson. This is the hard gate: a lesson with no grounding in a real verification outcome is an opinion, and the script refuses it.
 
-**Scope discipline (critical)**: this layer captures *execution* lessons that are project-local and grounded in a signal. It does **NOT** capture methodology opinions about the SDD process itself ("we should always discuss earlier"). Those are maintainer decisions that ship in a version bump - never auto-written. If a candidate lesson is really about how to run the skill rather than about this codebase, do not record it.
+**Scope discipline (critical)**: this layer captures _execution_ lessons that are project-local and grounded in a signal. It does **NOT** capture methodology opinions about the SDD process itself ("we should always discuss earlier"). Those are maintainer decisions that ship in a version bump - never auto-written. If a candidate lesson is really about how to run the skill rather than about this codebase, do not record it.
 
 ---
 
 ## Files
 
-| File | Owner | Purpose |
-| ---- | ----- | ------- |
-| `.specs/lessons.json` | script | Canonical machine state. Never hand-edit. |
-| `.specs/LESSONS.md` | script (rendered) | Human/agent-readable playbook. Read it; never write it by hand. |
-| `<skill-dir>/scripts/lessons.py` | package | The only way to change lessons. Invoke via the skill directory - never `python3 scripts/lessons.py` from the project root. |
+| File                             | Owner             | Purpose                                                                                                                    |
+| -------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `.specs/lessons.json`            | script            | Canonical machine state. Never hand-edit.                                                                                  |
+| `.specs/LESSONS.md`              | script (rendered) | Human/agent-readable playbook. Read it; never write it by hand.                                                            |
+| `<skill-dir>/scripts/lessons.py` | package           | The only way to change lessons. Invoke via the skill directory - never `python3 scripts/lessons.py` from the project root. |
 
 `confirmed` lessons are the playbook the agent loads. `candidate` lessons are tracked but NOT trusted until corroborated across `promote_threshold` distinct features (default 2). `quarantined` lessons failed when applied and are ignored.
 
@@ -32,13 +32,13 @@ This is **not a new phase**. It is the final action of feature-level validation 
 
 For each finding in `verification.md` (and each `diverges` row the second screens round left), record one lesson:
 
-| Finding | `--signal` value |
-| ------- | ---------------- |
-| A probe showed wrong behavior that every test passed over - the test held less than its criterion | `weak_test` |
-| A criterion that fixed no precise outcome, so no test could hold it | `spec_precision_gap` |
-| An example of the Verifier's own that broke a rule | `ac_gap` |
-| A check or criterion that contradicts a binding capture | `spec_deviation` |
-| A red row in `proofs.md` (a proof or the build) | `gate_fail` |
+| Finding                                                                                           | `--signal` value     |
+| ------------------------------------------------------------------------------------------------- | -------------------- |
+| A probe showed wrong behavior that every test passed over - the test held less than its criterion | `weak_test`          |
+| A criterion that fixed no precise outcome, so no test could hold it                               | `spec_precision_gap` |
+| An example of the Verifier's own that broke a rule                                                | `ac_gap`             |
+| A check or criterion that contradicts a binding capture                                           | `spec_deviation`     |
+| A red row in `proofs.md` (a proof or the build)                                                   | `gate_fail`          |
 
 A report with no finding → **write nothing**. A clean run produces no lessons. This is correct, not a miss.
 
@@ -65,11 +65,11 @@ python3 <skill-dir>/scripts/lessons.py add \
 
 ### Self-check (do not skip)
 
-After distilling, if `verification.md` had findings but you recorded zero lessons, state plainly in chat: *"Validation had signal X but no lesson was recorded - recording now / here's why it's out of scope."* Silent skipping is how the file dies.
+After distilling, if `verification.md` had findings but you recorded zero lessons, state plainly in chat: _"Validation had signal X but no lesson was recorded - recording now / here's why it's out of scope."_ Silent skipping is how the file dies.
 
 ### Demotion
 
-If a `confirmed` lesson was loaded for this feature (see READ below) and the *same* failure recurred anyway, the guidance is not working:
+If a `confirmed` lesson was loaded for this feature (see READ below) and the _same_ failure recurred anyway, the guidance is not working:
 
 ```bash
 python3 <skill-dir>/scripts/lessons.py penalize --id L-NNN
