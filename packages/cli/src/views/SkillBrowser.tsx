@@ -9,6 +9,7 @@ import { FooterBar } from '../components/FooterBar'
 import { KeyboardShortcutsOverlay, type ShortcutEntry } from '../components/KeyboardShortcutsOverlay'
 import { useFilter, useSkills } from '../hooks'
 import { ports } from '../ports'
+import { getListWindowStart } from '../services/list-window'
 import { canShowDetailPanel } from '../services/terminal-dimensions'
 import { colors, symbols } from '../theme'
 
@@ -70,7 +71,7 @@ export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = fal
   const [selectedSet, setSelectedSet] = useState<Set<string>>(new Set())
   const [focusArea, setFocusArea] = useState<'search' | 'list'>('list')
   const [listIndex, setListIndex] = useState(0)
-  const [offset, setOffset] = useState(0)
+  const [scrollOffset, setScrollOffset] = useState(0)
   const [showSearch, setShowSearch] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
   const [detailSkill, setDetailSkill] = useState<SkillInfo | null>(null)
@@ -119,6 +120,8 @@ export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = fal
     return list
   }, [groupedMap, expandedCategory, isSearchExpanded, installedSkills, selectedAgents])
 
+  const offset = getListWindowStart(scrollOffset, listIndex, VISIBLE_ITEMS, visualList.length)
+
   const handleToggleShortcuts = () => setShowShortcuts((prev) => !prev)
 
   const handleEscape = () => {
@@ -151,13 +154,13 @@ export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = fal
 
     const newIndex = Math.max(0, listIndex - 1)
     setListIndex(newIndex)
-    if (newIndex < offset) setOffset(newIndex)
+    setScrollOffset(Math.min(offset, newIndex))
   }
 
   const handleDownArrow = () => {
     const newIndex = Math.min(visualList.length - 1, listIndex + 1)
     setListIndex(newIndex)
-    if (newIndex >= offset + VISIBLE_ITEMS) setOffset(newIndex - VISIBLE_ITEMS + 1)
+    setScrollOffset(Math.max(offset, newIndex - VISIBLE_ITEMS + 1))
   }
 
   const handleSpaceKey = () => {
@@ -452,7 +455,7 @@ export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = fal
                     onChange={(q) => {
                       setQuery(q)
                       setListIndex(0)
-                      setOffset(0)
+                      setScrollOffset(0)
                     }}
                     total={skills.length}
                     filtered={filtered.length}
