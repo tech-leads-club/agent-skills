@@ -32,6 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ agent: st
     description: `Install any of ${catalog.stats.totalSkills} agent skills into ${agent.name}. Skills land in ${agent.skillsDir} for a project or ${agent.globalSkillsDir} globally.`,
     path: routes.agent(agentId),
     keywords: [`${agent.name} skills`, `${agent.name} agent skills`, 'AI coding agent skills'],
+    // why: these 19 pages share one template and differ only in a name and two paths, so Google
+    // reads them as scaled thin content and discounts the whole host. The /agents/ hub carries the
+    // same facts in one indexable page; these stay reachable for people and keep passing links.
+    noIndex: true,
   })
 }
 

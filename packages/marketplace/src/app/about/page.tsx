@@ -241,7 +241,7 @@ export default function AboutPage() {
           </div>
           <div className="text-center mt-4">
             <Link
-              href="/skills"
+              href={routes.skills()}
               className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
             >
               View all {marketplaceData.stats.totalSkills} skills →
