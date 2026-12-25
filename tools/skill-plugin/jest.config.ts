@@ -24,7 +24,12 @@ export default {
       'ts-jest',
       {
         useESM: false,
-        tsconfig: { module: 'commonjs', esModuleInterop: true, allowSyntheticDefaultImports: true },
+        tsconfig: {
+          module: 'commonjs',
+          esModuleInterop: true,
+          allowSyntheticDefaultImports: true,
+          types: ['jest', 'node'],
+        },
       },
     ],
   },

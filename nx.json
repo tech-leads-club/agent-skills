@@ -30,6 +30,21 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": ["libs/core/**/*", "packages/marketplace/**/*", "packages/mcp/**/*"]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["packages/mcp/**/*", "tools/skill-plugin/**/*"]
     }
   ],
   "release": {
@@ -124,5 +139,8 @@
     }
   },
   "defaultBase": "main",
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }

@@ -18,6 +18,6 @@
     "skills/"
   ],
   "devDependencies": {
-    "chalk": "^5.6.2"
+    "chalk": "^6.0.1"
   }
 }

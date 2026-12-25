@@ -27,30 +27,30 @@
     "generate-data": "nx generate-data"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.2.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "clsx": "^2.1.1",
     "github-markdown-css": "^5.9.0",
     "gray-matter": "^4.0.3",
-    "highlight.js": "^11.11.1",
-    "mdast-util-from-markdown": "^2.0.3",
-    "next": "16.4.6",
+    "highlight.js": "^11.13.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "next": "16.5.3",
     "next-themes": "^0.4.6",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.8.1",
+    "recharts": "^3.11.3",
     "rehype-highlight": "^7.0.2",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/archiver": "^8.0.0",
-    "@types/node": "^24",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "archiver": "^8.0.0",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
   }
 }

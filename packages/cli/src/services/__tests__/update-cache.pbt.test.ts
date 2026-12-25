@@ -42,7 +42,7 @@ describe('update-cache service - Property-Based Tests', () => {
    */
   it('should respect 24-hour TTL for any cache age', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // Generate cache ages from 0 to 48 hours (in milliseconds)
         fc.integer({ min: 0, max: 48 * 60 * 60 * 1000 }),
         // Generate random version strings
@@ -84,7 +84,7 @@ describe('update-cache service - Property-Based Tests', () => {
    */
   it('should have precise TTL boundary at 24 hours', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: -1000, max: 1000 }),
         fc.string({ minLength: 5, maxLength: 10 }).map((s) => `1.${s.slice(0, 3)}.${s.slice(3, 6)}`),
         async (offsetMs, version) => {
@@ -117,7 +117,7 @@ describe('update-cache service - Property-Based Tests', () => {
 
   it('should return consistent cache data across multiple reads within TTL', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // Generate cache age within TTL
         fc.integer({ min: 0, max: CACHE_TTL_MS - 1000 }),
         fc.string({ minLength: 5, maxLength: 10 }).map((s) => `1.${s.slice(0, 3)}.${s.slice(3, 6)}`),
@@ -151,7 +151,7 @@ describe('update-cache service - Property-Based Tests', () => {
 
   it('should invalidate cache immediately after TTL expires', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // Generate cache age just beyond TTL (24h + 1ms to 48h)
         fc.integer({ min: CACHE_TTL_MS + 1, max: 48 * 60 * 60 * 1000 }),
         fc.oneof(
@@ -185,7 +185,7 @@ describe('update-cache service - Property-Based Tests', () => {
 
   it('should preserve version strings correctly regardless of TTL status', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 0, max: 48 * 60 * 60 * 1000 }),
         fc.oneof(
           fc.constant(null),

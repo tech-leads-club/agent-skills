@@ -23,13 +23,12 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
-    "baseUrl": ".",
     "paths": {
       "@tech-leads-club/agent-skills": [
-        "packages/cli/src/index.ts"
+        "./packages/cli/src/index.ts"
       ],
       "@tech-leads-club/core": [
-        "libs/core/src/index.ts"
+        "./libs/core/src/index.ts"
       ]
     }
   },

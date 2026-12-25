@@ -9,7 +9,7 @@
       "executor": "@nx/esbuild:esbuild",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
-      "inputs": ["production", "^production"],
+      "inputs": ["production", "^production", { "dependentTasksOutputFiles": "**/*", "transitive": true }],
       "options": {
         "platform": "node",
         "outputPath": "packages/cli/dist",

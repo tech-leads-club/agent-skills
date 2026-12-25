@@ -11,8 +11,8 @@ describe('category-colors service', () => {
      * For any category, the same color should be returned regardless of
      * which view or component requests it
      */
-    it('should return consistent color for the same category across multiple calls', () => {
-      fc.assert(
+    it('should return consistent color for the same category across multiple calls', async () => {
+      await fc.assert(
         fc.property(
           fc.constantFrom(...Object.keys(categoryColors)),
           (categoryId) => {
@@ -38,8 +38,8 @@ describe('category-colors service', () => {
      * For any category ID not in the color mapping, the service should
      * return the default color
      */
-    it('should return default color for unknown category IDs', () => {
-      fc.assert(
+    it('should return default color for unknown category IDs', async () => {
+      await fc.assert(
         fc.property(
           // Generate random strings that are NOT in the known categories
           fc.string({ minLength: 1, maxLength: 20 }).filter(
@@ -67,8 +67,8 @@ describe('category-colors service', () => {
      * Note: This test verifies the color format is valid hex.
      * Actual contrast ratios have been manually verified in the design doc.
      */
-    it('should return valid hex color codes for all categories', () => {
-      fc.assert(
+    it('should return valid hex color codes for all categories', async () => {
+      await fc.assert(
         fc.property(
           fc.constantFrom(...Object.keys(categoryColors)),
           (categoryId) => {
@@ -87,8 +87,8 @@ describe('category-colors service', () => {
      * Validates that the returned color is always a string and doesn't
      * change the internal state
      */
-    it('should always return a string value', () => {
-      fc.assert(
+    it('should always return a string value', async () => {
+      await fc.assert(
         fc.property(
           fc.string({ minLength: 0, maxLength: 50 }),
           (categoryId) => {
@@ -187,8 +187,8 @@ describe('category-colors service', () => {
      * Validates that colors from getAllCategoryColors match
      * those from getColorForCategory
      */
-    it('should return colors consistent with getColorForCategory', () => {
-      fc.assert(
+    it('should return colors consistent with getColorForCategory', async () => {
+      await fc.assert(
         fc.property(
           fc.constantFrom(...Object.keys(categoryColors)),
           (categoryId) => {

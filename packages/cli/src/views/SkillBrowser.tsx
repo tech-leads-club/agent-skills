@@ -1,16 +1,16 @@
-import { Box, Text, useInput, useStdout } from 'ink'
+import type { SkillInfo } from '@tech-leads-club/core'
+import { groupSkillsByCategory } from '@tech-leads-club/core'
+import { Box, Text, useInput, useWindowSize } from 'ink'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { groupSkillsByCategory } from '@tech-leads-club/core'
-import type { SkillInfo } from '@tech-leads-club/core'
 
 import { CategoryHeader, Header, SearchInput, SkillCard, SkillDetailPanel } from '../components'
 import { FooterBar } from '../components/FooterBar'
 import { KeyboardShortcutsOverlay, type ShortcutEntry } from '../components/KeyboardShortcutsOverlay'
 import { useFilter, useSkills } from '../hooks'
+import { ports } from '../ports'
 import { canShowDetailPanel } from '../services/terminal-dimensions'
 import { colors, symbols } from '../theme'
-import { ports } from '../ports'
 
 import { deprecatedSkillsAtom } from '../atoms/deprecatedSkills'
 import { installedSkillsAtom } from '../atoms/installedSkills'
@@ -54,7 +54,7 @@ const getShortcuts = (readOnly: boolean): ShortcutEntry[] => {
 
 export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = false }: SkillBrowserProps) => {
   const { skills: fetchedSkills, loading: fetching, error } = useSkills()
-  const { stdout } = useStdout()
+  const { rows: terminalRows, columns: terminalCols } = useWindowSize()
 
   const selectedAgents = useAtomValue(selectedAgentsAtom)
   const installedSkills = useAtomValue(installedSkillsAtom)
@@ -78,8 +78,6 @@ export const SkillBrowser = ({ onInstall, onExit, overrideSkills, readOnly = fal
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
 
   const canShowPanel = canShowDetailPanel()
-  const terminalRows = stdout?.rows ?? 40
-  const terminalCols = stdout?.columns ?? 120
   const VISIBLE_ITEMS = Math.max(MIN_VISIBLE, terminalRows - CHROME_LINES)
   const panelWidth = Math.max(30, Math.round(terminalCols * PANEL_WIDTH_RATIO))
   const contentAreaHeight = Math.max(10, terminalRows - 17)

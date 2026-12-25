@@ -11,8 +11,8 @@ describe('badge-format service', () => {
      * For any category with skill counts, the badge should display in the format
      * `(installed/total)` when installed > 0, or `(total)` when installed = 0
      */
-    it('should format badge correctly for any valid skill counts', () => {
-      fc.assert(
+    it('should format badge correctly for any valid skill counts', async () => {
+      await fc.assert(
         fc.property(
           // Generate non-negative integers for installed and total counts
           fc.nat({ max: 1000 }),
@@ -43,8 +43,8 @@ describe('badge-format service', () => {
      * 
      * Validates that the badge always starts with '(' and ends with ')'
      */
-    it('should always wrap badge content in parentheses', () => {
-      fc.assert(
+    it('should always wrap badge content in parentheses', async () => {
+      await fc.assert(
         fc.property(
           fc.nat({ max: 1000 }),
           fc.nat({ max: 1000 }),
@@ -64,8 +64,8 @@ describe('badge-format service', () => {
      * 
      * Validates that the badge only contains digits, parentheses, and forward slash
      */
-    it('should only contain valid characters (digits, parentheses, slash)', () => {
-      fc.assert(
+    it('should only contain valid characters (digits, parentheses, slash)', async () => {
+      await fc.assert(
         fc.property(
           fc.nat({ max: 1000 }),
           fc.nat({ max: 1000 }),

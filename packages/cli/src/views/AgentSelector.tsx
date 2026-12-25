@@ -1,9 +1,9 @@
-import { Box, Text, useInput, useStdout } from 'ink'
+import { Box, Text, useInput, useWindowSize } from 'ink'
 import Spinner from 'ink-spinner'
 import { useState } from 'react'
 
-import { getAgentConfig } from '@tech-leads-club/core'
 import type { AgentType } from '@tech-leads-club/core'
+import { getAgentConfig } from '@tech-leads-club/core'
 
 import { FooterBar } from '../components/FooterBar'
 import { Header } from '../components/Header'
@@ -21,8 +21,7 @@ interface AgentSelectorProps {
 const CHROME_LINES = 28
 
 export function AgentSelector({ onSelect, onBack }: AgentSelectorProps) {
-  const { stdout } = useStdout()
-  const termRows = stdout?.rows ?? 40
+  const { rows: termRows } = useWindowSize()
   const listLimit = Math.max(3, termRows - CHROME_LINES)
 
   const { allAgents, installedAgents, selectedAgents, setSelectedAgents, loading } = useAgents()
