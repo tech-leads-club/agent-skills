@@ -86,16 +86,14 @@ describe('core library', () => {
       method: 'copy',
       skills: [],
     }
-    const ports = {} as CorePorts
-    const paths = {} as PathsPort
+    const _ports = {} as CorePorts
+    const _paths = {} as PathsPort
 
     // Runtime validation that the types work correctly
     expect(agent).toBe('cursor')
     expect(options.method).toBe('copy')
     expect(options.global).toBe(false)
     expect(options.skills).toEqual([])
-    expect(ports).toEqual({})
-    expect(paths).toEqual({})
   })
 
   it('exports the lockfile service functions', () => {
