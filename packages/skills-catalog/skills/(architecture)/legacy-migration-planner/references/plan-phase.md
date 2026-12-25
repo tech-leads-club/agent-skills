@@ -10,13 +10,13 @@ Every decision in this phase must trace back to evidence from the RESEARCH outpu
 
 Based on RESEARCH findings, determine which migration direction applies. This is NOT a choice you make — it is determined by evidence.
 
-| Direction | Evidence That Points Here |
-|-----------|--------------------------|
-| **Decomposition** (monolith → services) | High coupling ratios across domains, deployment bottlenecks cited in CI/CD config, scaling constraints in infrastructure config, team autonomy requirements stated by user |
-| **Consolidation** (services → modular monolith) | Excessive inter-service communication found in integration catalog, operational overhead in infrastructure config, data consistency issues across services, small team stated by user |
-| **Cross-stack** (language/framework change) | EOL/deprecated stack in dependency inventory, target stack specified by user, performance/ecosystem gaps documented in stack research |
-| **Modernization in-place** (same stack, better architecture) | Stack is current but architecture has issues (circular deps, no domain boundaries, scattered data access) |
-| **Hybrid** | Combination of above — document which direction applies to which domain |
+| Direction                                                    | Evidence That Points Here                                                                                                                                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Decomposition** (monolith → services)                      | High coupling ratios across domains, deployment bottlenecks cited in CI/CD config, scaling constraints in infrastructure config, team autonomy requirements stated by user            |
+| **Consolidation** (services → modular monolith)              | Excessive inter-service communication found in integration catalog, operational overhead in infrastructure config, data consistency issues across services, small team stated by user |
+| **Cross-stack** (language/framework change)                  | EOL/deprecated stack in dependency inventory, target stack specified by user, performance/ecosystem gaps documented in stack research                                                 |
+| **Modernization in-place** (same stack, better architecture) | Stack is current but architecture has issues (circular deps, no domain boundaries, scattered data access)                                                                             |
+| **Hybrid**                                                   | Combination of above — document which direction applies to which domain                                                                                                               |
 
 ### 5.2 — Direction Documentation
 

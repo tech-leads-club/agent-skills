@@ -37,18 +37,18 @@ These define how code is organized **inside** each module — optimized for huma
 - **P16 — AI-Flat Optimization (Medium).** Flat structure minimizes discovery cost — `ls module/` reveals the domain, not the framework (Screaming Architecture).
 - **P17 — No README in Aggregate (Low).** README only at the package root; never inside aggregate/subdomain business folders.
 - **P18 — Service as Default Unit (Medium).** Services group an aggregate's actions; sub-types (state machine, validator, calculator) use suffixes (`.state-machine.service.ts`), not folders. A distinct "use-case" construct is unnecessary in NestJS without strict layer separation — co-location already provides the focus.
-- **P19 — Intentional Shared Kernel is Legitimate (Medium).** For behavior-less ORM entities, a documented shared kernel is an accepted DDD pattern when sharing is justified by cross-subdomain reads, ownership is centralized and documented (JSDoc), and the entity is a pure state holder. The anti-pattern is the **accidental** shared kernel (entities with no clear owner). Ref: Vernon, *Implementing DDD* (2013), ch. 3; Evans, *DDD* (2003), ch. 14.
+- **P19 — Intentional Shared Kernel is Legitimate (Medium).** For behavior-less ORM entities, a documented shared kernel is an accepted DDD pattern when sharing is justified by cross-subdomain reads, ownership is centralized and documented (JSDoc), and the entity is a pure state holder. The anti-pattern is the **accidental** shared kernel (entities with no clear owner). Ref: Vernon, _Implementing DDD_ (2013), ch. 3; Evans, _DDD_ (2003), ch. 14.
 
 ## 3. Conflict hierarchy
 
 **Modular (P1–P10) prevails over structural (P11–P19).** When structural convenience would break a modular boundary, modular wins.
 
-| Conflict | Resolution |
-| --- | --- |
-| Co-locating files (P11) would require a cross-module entity import | Use facade + DTO (P1, P5) — do not import entities |
-| Splitting an aggregate (P15) would break a transactional boundary | Keep it together (P8); split by subdomain instead |
-| Flat depth (P13) vs subdomain isolation (P3) | Subdomain layout at depth 3 is allowed when P3/P4 justify it |
-| Suffix preference (P12) vs shared test helpers | `__test__/` is exempt |
+| Conflict                                                           | Resolution                                                   |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Co-locating files (P11) would require a cross-module entity import | Use facade + DTO (P1, P5) — do not import entities           |
+| Splitting an aggregate (P15) would break a transactional boundary  | Keep it together (P8); split by subdomain instead            |
+| Flat depth (P13) vs subdomain isolation (P3)                       | Subdomain layout at depth 3 is allowed when P3/P4 justify it |
+| Suffix preference (P12) vs shared test helpers                     | `__test__/` is exempt                                        |
 
 Rule of thumb: if obeying P11–P19 would break P1, P5, or P8, stop and use the modular pattern.
 

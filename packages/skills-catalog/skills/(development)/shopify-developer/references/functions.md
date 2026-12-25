@@ -4,28 +4,28 @@ Shopify Functions replace Scripts as the way to customise backend logic. They ru
 
 ## Overview
 
-| Item | Value |
-|------|-------|
-| Runtime | WebAssembly (Wasm) |
-| Languages | Rust (recommended), JavaScript (via Javy) |
-| Execution limit | 11ms instruction count limit |
-| Memory limit | 64 KB linear memory |
-| Input/Output | JSON (stdin/stdout) |
-| API version | 2026-01 |
+| Item            | Value                                     |
+| --------------- | ----------------------------------------- |
+| Runtime         | WebAssembly (Wasm)                        |
+| Languages       | Rust (recommended), JavaScript (via Javy) |
+| Execution limit | 11ms instruction count limit              |
+| Memory limit    | 64 KB linear memory                       |
+| Input/Output    | JSON (stdin/stdout)                       |
+| API version     | 2026-01                                   |
 
 ## Function Types
 
-| Type | Purpose | Replaces |
-|------|---------|----------|
-| `product_discounts` | Automatic product discounts | Shopify Scripts (line item) |
-| `order_discounts` | Order-level discounts | Shopify Scripts (order) |
-| `shipping_discounts` | Shipping rate discounts | Shopify Scripts (shipping) |
-| `payment_customization` | Hide/reorder payment methods | Shopify Scripts |
-| `delivery_customization` | Hide/reorder/rename delivery options | Shopify Scripts |
-| `cart_transform` | Merge/expand/update cart lines | New |
-| `fulfillment_constraints` | Constrain fulfillment locations | New |
-| `order_routing_location_rule` | Custom order routing | New |
-| `cart_checkout_validation` | Validate cart at checkout | New |
+| Type                          | Purpose                              | Replaces                    |
+| ----------------------------- | ------------------------------------ | --------------------------- |
+| `product_discounts`           | Automatic product discounts          | Shopify Scripts (line item) |
+| `order_discounts`             | Order-level discounts                | Shopify Scripts (order)     |
+| `shipping_discounts`          | Shipping rate discounts              | Shopify Scripts (shipping)  |
+| `payment_customization`       | Hide/reorder payment methods         | Shopify Scripts             |
+| `delivery_customization`      | Hide/reorder/rename delivery options | Shopify Scripts             |
+| `cart_transform`              | Merge/expand/update cart lines       | New                         |
+| `fulfillment_constraints`     | Constrain fulfillment locations      | New                         |
+| `order_routing_location_rule` | Custom order routing                 | New                         |
+| `cart_checkout_validation`    | Validate cart at checkout            | New                         |
 
 ## Getting Started
 
@@ -265,14 +265,14 @@ shopify app deploy
 
 ## Migration from Scripts
 
-| Scripts | Functions |
-|---------|-----------|
-| Ruby-like DSL | Rust or JavaScript (Wasm) |
-| Online Store only | All channels (POS, B2B, headless) |
-| Limited to 3 types | 10+ function types |
-| No version control | Git-based, CI/CD ready |
-| Script Editor app | Shopify CLI |
-| Shopify-hosted | Developer-hosted logic |
+| Scripts            | Functions                         |
+| ------------------ | --------------------------------- |
+| Ruby-like DSL      | Rust or JavaScript (Wasm)         |
+| Online Store only  | All channels (POS, B2B, headless) |
+| Limited to 3 types | 10+ function types                |
+| No version control | Git-based, CI/CD ready            |
+| Script Editor app  | Shopify CLI                       |
+| Shopify-hosted     | Developer-hosted logic            |
 
 **Migration steps:**
 

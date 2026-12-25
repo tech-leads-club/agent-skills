@@ -6,7 +6,7 @@ Minitest, never RSpec. Fixtures, never factories. Assert behavior, not implement
 
 ## The one rule
 
-Test what the code *does*, observable from the outside, not how it does it. A test that asserts a method was called is coupled to the implementation; a test that asserts the resulting state is coupled to the behavior. Favor integration tests (controller + model together) over isolated unit tests; reach for a unit test when the logic is gnarly enough to deserve one.
+Test what the code _does_, observable from the outside, not how it does it. A test that asserts a method was called is coupled to the implementation; a test that asserts the resulting state is coupled to the behavior. Favor integration tests (controller + model together) over isolated unit tests; reach for a unit test when the logic is gnarly enough to deserve one.
 
 Pyramid: a few system tests (full browser), many integration tests, some focused unit tests. Heavy coverage on model tests (domain invariants) and integration tests (auth, formats, the full request cycle); light on system tests (critical happy paths only); none on views or Stimulus/JS units. Assert a given behavior at one layer, not repeated up the stack.
 

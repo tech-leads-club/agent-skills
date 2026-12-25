@@ -163,6 +163,7 @@ Confidence rubric:
 User says: "Compaction is thrashing our write path. Convene a jury: keep the LSM store and tune it, or migrate hot tables to the new engine this quarter?"
 
 Actions:
+
 1. Frame: options A (tune current engine) vs B (migrate hot tables). Rubric: write latency, migration risk, reversibility, engineering cost. Shared evidence: current p99, compaction metrics, team size, deadline.
 2. Assemble 5: Proponent (migrate), Devil's advocate (tune), Integrator, plus a reliability persona (pre-mortem lens) and a cost persona (evidence-audit lens).
 3. Blind Round 1: reliability juror grades the "migration is low risk" claim as D and picks A at 80; proponent picks B at 70; etc.
@@ -170,6 +171,7 @@ Actions:
 5. Tally: weighted majority A, no bandwagon (flip was evidence-cited), evidence grade B. Confidence MEDIUM.
 
 Verdict:
+
 ```
 VERDICT: Tune the current engine this quarter; do not migrate yet.
 Confidence: MEDIUM
@@ -191,12 +193,14 @@ Next: clone the config to a canary replica and enable tiered compaction.
 User says: "Painel para decidir: construir nosso conector de billing ou comprar o SaaS X?"
 
 Actions:
+
 1. Frame options build vs buy; rubric: total cost over 3 years, control over roadmap, time-to-value, switching cost. Shared evidence: pricing, current volume, in-house capacity.
 2. Assemble 3: Proponent (buy), Devil's advocate (build), Integrator.
 3. Blind Round 1, then anonymized deliberation, adaptive stop after Round 2 (positions stable).
 4. Tally: split 2 to 1 but the build case rests on grade C capacity assumptions; foreman decides on merits.
 
 Verdict (emitted in Portuguese, the user's language):
+
 ```
 VEREDITO: Comprar o SaaS X agora; reavaliar build em 12 meses.
 Confianca: MEDIUM

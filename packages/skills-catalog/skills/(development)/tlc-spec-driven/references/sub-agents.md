@@ -35,11 +35,11 @@ Verifier and no third round: what still fails goes to the user. The gate is
 
 Judge the tier by the work in front of the role, not by the role's title:
 
-| Role / work | Characteristic | Suggested tier |
-| ----------- | -------------- | -------------- |
-| Design phase | High ambiguity, hard-to-reverse structural decisions | High-reasoning |
-| Verifier | Adversarial reasoning: reads the diff, confirms each suspected Major with a probe at HEAD | Mid-to-high |
-| Specify / Tasks authoring | Structured but judgment-heavy | Mid-to-high |
+| Role / work               | Characteristic                                                                            | Suggested tier |
+| ------------------------- | ----------------------------------------------------------------------------------------- | -------------- |
+| Design phase              | High ambiguity, hard-to-reverse structural decisions                                      | High-reasoning |
+| Verifier                  | Adversarial reasoning: reads the diff, confirms each suspected Major with a probe at HEAD | Mid-to-high    |
+| Specify / Tasks authoring | Structured but judgment-heavy                                                             | Mid-to-high    |
 
 **Rules of thumb:**
 

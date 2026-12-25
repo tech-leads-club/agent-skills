@@ -53,11 +53,12 @@ Before analyzing code, collect:
 - What changes most frequently according to the team?
 
 This allows classifying **subdomains** (critical for volatility):
-| Type | Volatility | Indicators |
-|------|-----------|------------|
-| **Core subdomain** | High | Proprietary logic, competitive advantage, area the business most wants to evolve |
-| **Supporting subdomain** | Low | Simple CRUD, core support, no algorithmic complexity |
-| **Generic subdomain** | Minimal | Auth, billing, email, logging, storage |
+
+| Type                     | Volatility | Indicators                                                                       |
+| ------------------------ | ---------- | -------------------------------------------------------------------------------- |
+| **Core subdomain**       | High       | Proprietary logic, competitive advantage, area the business most wants to evolve |
+| **Supporting subdomain** | Low        | Simple CRUD, core support, no algorithmic complexity                             |
+| **Generic subdomain**    | Minimal    | Auth, billing, email, logging, storage                                           |
 
 ---
 

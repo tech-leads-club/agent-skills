@@ -286,16 +286,16 @@ Log:
 
 ## 6. Choosing Between Patterns
 
-| Signal | Suggested Pattern |
-|--------|------------------|
-| "Do A, then B, then C" | Sequential Workflow |
-| "Get data from X, send to Y, notify in Z" | Multi-MCP Coordination |
-| "Make it good, then review and improve" | Iterative Refinement |
-| "Handle PDFs differently from CSVs" | Context-Aware Selection |
-| "Follow our compliance rules" | Domain-Specific Intelligence |
-| Steps have no dependencies | Consider parallel execution |
-| User says "it depends" a lot | Context-Aware Selection |
-| Quality is subjective | Iterative Refinement |
+| Signal                                    | Suggested Pattern            |
+| ----------------------------------------- | ---------------------------- |
+| "Do A, then B, then C"                    | Sequential Workflow          |
+| "Get data from X, send to Y, notify in Z" | Multi-MCP Coordination       |
+| "Make it good, then review and improve"   | Iterative Refinement         |
+| "Handle PDFs differently from CSVs"       | Context-Aware Selection      |
+| "Follow our compliance rules"             | Domain-Specific Intelligence |
+| Steps have no dependencies                | Consider parallel execution  |
+| User says "it depends" a lot              | Context-Aware Selection      |
+| Quality is subjective                     | Iterative Refinement         |
 
 ---
 

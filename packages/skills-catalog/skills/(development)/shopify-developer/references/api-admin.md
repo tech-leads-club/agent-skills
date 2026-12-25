@@ -5,11 +5,13 @@
 Modern API for Shopify Admin operations with efficient data fetching.
 
 **Endpoint:**
+
 ```
 POST https://{store}.myshopify.com/admin/api/2026-01/graphql.json
 ```
 
 **Headers:**
+
 ```javascript
 {
   'X-Shopify-Access-Token': 'shpat_...',
@@ -18,6 +20,7 @@ POST https://{store}.myshopify.com/admin/api/2026-01/graphql.json
 ```
 
 **Basic Query:**
+
 ```graphql
 query GetProducts($first: Int!) {
   products(first: $first) {
@@ -74,6 +77,7 @@ query GetProducts($first: Int!) {
 ```
 
 **Variables:**
+
 ```json
 {
   "first": 10
@@ -81,6 +85,7 @@ query GetProducts($first: Int!) {
 ```
 
 **JavaScript Example:**
+
 ```javascript
 async function getProducts(accessToken, store, limit = 10) {
   const query = `
@@ -133,6 +138,7 @@ async function getProducts(accessToken, store, limit = 10) {
 **Common Mutations:**
 
 Create product:
+
 ```graphql
 mutation CreateProduct($input: ProductInput!) {
   productCreate(input: $input) {
@@ -150,6 +156,7 @@ mutation CreateProduct($input: ProductInput!) {
 ```
 
 Update product:
+
 ```graphql
 mutation UpdateProduct($input: ProductInput!) {
   productUpdate(input: $input) {
@@ -167,6 +174,7 @@ mutation UpdateProduct($input: ProductInput!) {
 ```
 
 Set metafield:
+
 ```graphql
 mutation SetMetafield($input: MetafieldInput!) {
   metafieldSet(input: $input) {
@@ -192,11 +200,13 @@ mutation SetMetafield($input: MetafieldInput!) {
 Traditional REST API for Shopify Admin operations.
 
 **Base URL:**
+
 ```
 https://{store}.myshopify.com/admin/api/2026-01/
 ```
 
 **Authentication:**
+
 ```javascript
 headers: {
   'X-Shopify-Access-Token': 'shpat_...'
@@ -206,6 +216,7 @@ headers: {
 **Common Endpoints:**
 
 Get products:
+
 ```javascript
 GET /admin/api/2026-01/products.json?limit=50&status=active
 
@@ -223,11 +234,13 @@ const { products } = await response.json();
 ```
 
 Get single product:
+
 ```javascript
 GET /admin/api/2026-01/products/{product_id}.json
 ```
 
 Create product:
+
 ```javascript
 POST /admin/api/2026-01/products.json
 
@@ -244,6 +257,7 @@ POST /admin/api/2026-01/products.json
 ```
 
 Update product:
+
 ```javascript
 PUT /admin/api/2026-01/products/{product_id}.json
 
@@ -257,11 +271,13 @@ PUT /admin/api/2026-01/products/{product_id}.json
 ```
 
 Get orders:
+
 ```javascript
 GET /admin/api/2026-01/orders.json?status=any&limit=50
 ```
 
 Get customers:
+
 ```javascript
 GET /admin/api/2026-01/customers.json?limit=50
 ```
@@ -271,6 +287,7 @@ GET /admin/api/2026-01/customers.json?limit=50
 Complete OAuth flow for custom apps.
 
 **Step 1: Authorization Request**
+
 ```
 GET https://{shop}.myshopify.com/admin/oauth/authorize?
   client_id={api_key}&
@@ -280,6 +297,7 @@ GET https://{shop}.myshopify.com/admin/oauth/authorize?
 ```
 
 **Scopes:**
+
 ```javascript
 const scopes = [
   'read_products',
@@ -296,6 +314,7 @@ const scopes = [
 ```
 
 **Step 2: Handle Callback**
+
 ```javascript
 // User approves, Shopify redirects to:
 GET {redirect_uri}?code={auth_code}&state={state}&hmac={hmac}&shop={shop}
@@ -319,6 +338,7 @@ function verifyHmac(query, secret) {
 ```
 
 **Step 3: Exchange Code for Token**
+
 ```javascript
 POST https://{shop}.myshopify.com/admin/oauth/access_token
 
@@ -360,11 +380,13 @@ async function getAccessToken(shop, code, apiKey, apiSecret) {
 GraphQL uses points-based rate limiting.
 
 **Rate Limits:**
+
 - 50 cost points per second maximum
 - Bucket refills at 50 points/second
 - Each query has a calculated cost
 
 **Check Rate Limit:**
+
 ```javascript
 const response = await fetch(graphqlEndpoint, options);
 
@@ -380,6 +402,7 @@ if (used > 40) {
 ```
 
 **Implement Retry Logic:**
+
 ```javascript
 async function fetchWithRetry(url, options, maxRetries = 3) {
   for (let i = 0; i < maxRetries; i++) {
@@ -408,6 +431,7 @@ function delay(ms) {
 Event-driven notifications for app integrations.
 
 **Common Webhooks:**
+
 ```javascript
 // Product events
 'products/create'
@@ -438,6 +462,7 @@ Event-driven notifications for app integrations.
 ```
 
 **Register Webhook (GraphQL):**
+
 ```graphql
 mutation CreateWebhook($input: WebhookSubscriptionInput!) {
   webhookSubscriptionCreate(input: $input) {
@@ -460,6 +485,7 @@ mutation CreateWebhook($input: WebhookSubscriptionInput!) {
 ```
 
 **Variables:**
+
 ```json
 {
   "input": {
@@ -473,6 +499,7 @@ mutation CreateWebhook($input: WebhookSubscriptionInput!) {
 ```
 
 **Handle Webhook (Node.js/Express):**
+
 ```javascript
 app.post('/webhooks/orders', async (req, res) => {
   // Verify webhook HMAC

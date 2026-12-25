@@ -48,7 +48,7 @@ Using an agent to help is fine and expected — this repository is built for age
 2. **Create** a branch (`git checkout -b feat/amazing-skill`)
 3. **Commit** with conventional commits (`git commit -m "feat: add amazing skill"`)
 4. **Push** and **open a Pull Request**, linking the issue it implements
-5. **Check CI** — `lint`, `test`, `build`, skill validation and the security scan all run on the PR
+5. **Check CI** — `lint`, formatting, `test`, `build`, skill validation and the security scan all run on the PR
 
 Pull requests that arrive without a linked issue may be closed with a pointer back to this section. That is a redirect, not a rejection.
 
@@ -91,6 +91,7 @@ To reproduce what CI runs before opening anything:
 ```bash
 npx nx affected -t lint test build --base=origin/main
 npm run lint
+npm run format:check
 npx tsx tools/validate-skills.ts --batch packages/skills-catalog/skills
 ```
 

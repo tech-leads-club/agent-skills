@@ -2,7 +2,7 @@
 
 A failure must stay visible and actionable: recorded as state, reported to the error reporter, or both. Never swallowed in silence. The caller — a job that will retry, a controller that will render, a human reading the admin — has to be able to see and act on it.
 
-Where the error *classes* live (inline, base per context, naming) is in `references/model.md` (Domain errors). This file is about how you *handle* them.
+Where the error _classes_ live (inline, base per context, naming) is in `references/model.md` (Domain errors). This file is about how you _handle_ them.
 
 ---
 
@@ -10,11 +10,11 @@ Where the error *classes* live (inline, base per context, naming) is in `referen
 
 All three keep a failure visible; they differ by how long it lives and who acts on it.
 
-| The failure is… | Handle it by |
-|---|---|
-| Durable state the system acts on later (an access grant, a webhook delivery, a sync run) | **Record on the record**: `mark_failed(error:)`, then `failed?`. Queryable, shown in the admin, re-acted on by a job. |
-| Exceptional, handed to a boundary to retry, render, or report | **Raise a narrow domain error**; the boundary rescues it. |
-| An expected, request-scoped outcome the immediate caller branches on, with no record to write it to | **Return a tagged tuple** `[:ok, value]` / `[:error, reason]`. |
+| The failure is…                                                                                     | Handle it by                                                                                                          |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Durable state the system acts on later (an access grant, a webhook delivery, a sync run)            | **Record on the record**: `mark_failed(error:)`, then `failed?`. Queryable, shown in the admin, re-acted on by a job. |
+| Exceptional, handed to a boundary to retry, render, or report                                       | **Raise a narrow domain error**; the boundary rescues it.                                                             |
+| An expected, request-scoped outcome the immediate caller branches on, with no record to write it to | **Return a tagged tuple** `[:ok, value]` / `[:error, reason]`.                                                        |
 
 Don't reach for an exception where a conditional would do. `raise` is for a genuine failure handed to a boundary, not for branching: an `if` is clearer and a raise is not free.
 
@@ -75,7 +75,7 @@ rescue Certificate::GenerationError => e
 - `handled: true` when you recovered and continued.
 - Put ids and structured detail in `context:` — never PII.
 
-You don't have to rescue just to report: the global subscriber already reports anything that escapes an entry point. Rescue when you need to *do* something (record, translate, render); let the rest raise and be reported for you.
+You don't have to rescue just to report: the global subscriber already reports anything that escapes an entry point. Rescue when you need to _do_ something (record, translate, render); let the rest raise and be reported for you.
 
 ## Wrap at the model boundary, don't leak
 
@@ -109,8 +109,8 @@ rescue Agenda::Zoom::Error => e
 
 A failure has two distinct audiences, and they use different reporters:
 
-- **`Rails.error.*`** — the exception itself → the observability platform. For engineers debugging *why* it broke. Always report a caught exception here.
-- **`Rails.event.notify("domain.fact", ...)`** — the *outcome* as a business event → telemetry. For operators querying or alerting on *how often* and *which* outcomes happen.
+- **`Rails.error.*`** — the exception itself → the observability platform. For engineers debugging _why_ it broke. Always report a caught exception here.
+- **`Rails.event.notify("domain.fact", ...)`** — the _outcome_ as a business event → telemetry. For operators querying or alerting on _how often_ and _which_ outcomes happen.
 
 These are not redundant: a recovered failure is usually both — you `Rails.error.report` the exception **and** notify the outcome.
 

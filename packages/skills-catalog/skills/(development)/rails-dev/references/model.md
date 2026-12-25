@@ -408,7 +408,7 @@ end
 
 ## Domain errors
 
-A domain error is a domain concept: it lives with the model that raises it, never in a separate `app/errors/` tree. How to *handle* errors (record vs raise, reporting, wrapping, retries) is in `references/error-handling.md`.
+A domain error is a domain concept: it lives with the model that raises it, never in a separate `app/errors/` tree. How to _handle_ errors (record vs raise, reporting, wrapping, retries) is in `references/error-handling.md`.
 
 - **Inline by default** — errors live at the top of the class that raises them.
 - **Give the context a base error** inheriting `StandardError`, defined inline.

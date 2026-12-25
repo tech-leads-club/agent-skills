@@ -111,19 +111,19 @@ Resolve `<skill-dir>` as the directory containing this `SKILL.md`. Pass `--root`
 the project root. Run a script rather than read it: its messages say what to change. On Windows,
 where `python3` may be the Microsoft Store alias, run `python` or `py -3`.
 
-| When | Command |
-| --- | --- |
-| Before presenting the plan, and after each change to it | `python3 <skill-dir>/scripts/validate_plan.py <feature>` |
-| Before asking anything | `python3 <skill-dir>/scripts/lessons.py --root <project> list --status confirmed` |
-| After editing the validator or the template | `python3 <skill-dir>/scripts/selftest.py` |
+| When                                                    | Command                                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Before presenting the plan, and after each change to it | `python3 <skill-dir>/scripts/validate_plan.py <feature>`                          |
+| Before asking anything                                  | `python3 <skill-dir>/scripts/lessons.py --root <project> list --status confirmed` |
+| After editing the validator or the template             | `python3 <skill-dir>/scripts/selftest.py`                                         |
 
 ## Requires
 
-| Needs | For | Without it |
-| --- | --- | --- |
-| Python 3.8+ (standard library only) | the scripts | the plan still applies; say the validator did not run |
-| a model that reads images | binding captures | ask the user to describe each state, and say so in `Sources` |
-| access to the design source (file, MCP, URL) | exporting each state to `captures/` | ask for the files as a `blocks` question |
+| Needs                                        | For                                 | Without it                                                   |
+| -------------------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
+| Python 3.8+ (standard library only)          | the scripts                         | the plan still applies; say the validator did not run        |
+| a model that reads images                    | binding captures                    | ask the user to describe each state, and say so in `Sources` |
+| access to the design source (file, MCP, URL) | exporting each state to `captures/` | ask for the files as a `blocks` question                     |
 
 ## Output
 

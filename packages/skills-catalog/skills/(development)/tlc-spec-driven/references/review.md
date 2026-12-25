@@ -78,11 +78,11 @@ Then reply with one line: the path and the count of Blockers and Majors.
 
 Each finding gets one, written in its row:
 
-| Resolution | When | Form |
-| --- | --- | --- |
-| fixed | The finding holds | `fixed - <what changed, where>` |
-| contested | It is wrong, and a file the reviewer could read shows it | `contested - <file:line, or a file and its heading>` |
-| escalated | Only the user can settle it: scope, product behaviour, a binding source | `escalated - user: "<their words>"` |
+| Resolution | When                                                                    | Form                                                 |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| fixed      | The finding holds                                                       | `fixed - <what changed, where>`                      |
+| contested  | It is wrong, and a file the reviewer could read shows it                | `contested - <file:line, or a file and its heading>` |
+| escalated  | Only the user can settle it: scope, product behaviour, a binding source | `escalated - user: "<their words>"`                  |
 
 - You wrote the plan: wanting to contest is not evidence, and "intentional" is not either. With no file to cite, fix it or escalate it.
 - A fact the user gave in the chat and the files lack is a fix: write it in the spec in their words.

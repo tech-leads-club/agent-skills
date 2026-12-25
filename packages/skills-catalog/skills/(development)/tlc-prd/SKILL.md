@@ -17,7 +17,7 @@ SITUATION ────→ PROBLEM ───────→ VERDICT ────�
  effort is)      proposed yet)    short record)    nothing else)
 ```
 
-These are not a script, they are the prerequisite order. Ask whatever is answerable given what is settled, and stop when nothing answerable is left. *Whether* has *where we are* as a prerequisite. Marching the sections as a form is how a PRD asks an effort that never shipped what its problem costs today.
+These are not a script, they are the prerequisite order. Ask whatever is answerable given what is settled, and stop when nothing answerable is left. _Whether_ has _where we are_ as a prerequisite. Marching the sections as a form is how a PRD asks an effort that never shipped what its problem costs today.
 
 The failure that matters is **converging early**: proposing a solution on turn two, hearing "sure", and manufacturing a decision. Everything below exists to make that harder.
 
@@ -102,7 +102,7 @@ Say which questions this PRD answers and which it does not, and get agreement be
 
 Widen the solution space once, before the verdict. Ask what would remove the cost you just measured without building the thing that was proposed. Changing a default. Removing the step. Wording that stops the confusion upstream. Doing it by hand for the first ten cases. Solving the half that carries most of the cost. Buying a product that already does this, bounded to whether one exists and roughly what it costs against the time it replaces. Noting a category of product exists is not proposing a design.
 
-Most get discarded in a line. When one survives, say which part of the measured cost it removes and which it leaves. That comparison happens here. After the verdict, nobody reopens *what* to write down while comparing *how* to build it.
+Most get discarded in a line. When one survives, say which part of the measured cost it removes and which it leaves. That comparison happens here. After the verdict, nobody reopens _what_ to write down while comparing _how_ to build it.
 
 ## Verdict
 
@@ -150,23 +150,25 @@ After writing, tell the user the path and the status. Do nothing else with the f
 
 User says: "I want a PRD so members can save posts."
 Actions:
+
 1. Situation: community is in steady use, decision is open, bookmarks are not in flight, wrong here is an afternoon revert.
 2. Problem kind is absence. Ask who cannot do this and what they do instead. Recommend the substitute you can observe, and say why.
 3. Name the number that would change the verdict before looking it up. If it is untracked, ask.
 4. Confirm the journey states that carry the volume, including empty and abandoned.
 5. Name cheaper paths in a line each. Stop at a verdict and wait.
 6. After confirmation, read `references/document-format.md` and write `.prd/save-posts.md`.
-Result: one PRD file. Status names who confirmed and when. No technical design, no publish step.
+   Result: one PRD file. Status names who confirmed and when. No technical design, no publish step.
 
 ### Example 2: Already committed
 
 User says: "We already decided members can save posts. Write the PRD."
 Actions:
+
 1. Record who committed and when. Do not restage the verdict.
 2. Interview only the problem facts and journey states the commitment did not settle.
 3. If the problem work contradicts the commitment, say so and stop without a file.
 4. Otherwise write `.prd/save-posts.md` with Status recording the commitment.
-Result: a PRD a reader can use without the conversation. The verdict line is the commitment, not a fresh gate.
+   Result: a PRD a reader can use without the conversation. The verdict line is the commitment, not a fresh gate.
 
 ### Example 3: Wrong skill
 

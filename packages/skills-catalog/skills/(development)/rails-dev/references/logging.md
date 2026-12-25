@@ -166,12 +166,12 @@ raise
 
 ## Use the right level
 
-| Level | Meaning |
-|-------|---------|
-| `debug` | Detailed info useful only in development |
-| `info` | Normal operations worth noting (processed, created, sent) |
-| `warn` | Succeeded but something is off, deserves attention |
-| `error` | Something broke |
+| Level   | Meaning                                                   |
+| ------- | --------------------------------------------------------- |
+| `debug` | Detailed info useful only in development                  |
+| `info`  | Normal operations worth noting (processed, created, sent) |
+| `warn`  | Succeeded but something is off, deserves attention        |
+| `error` | Something broke                                           |
 
 ```ruby
 Rails.logger.warn "Unknown stripe event type: #{event_type}, ignoring"

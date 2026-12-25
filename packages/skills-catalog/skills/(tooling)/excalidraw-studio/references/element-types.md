@@ -12,7 +12,7 @@ For the JSON properties and format, see `excalidraw-schema.md`.
 | `ellipse`   | ○     | Start/end, states, emphasis            | via `boundElements` | Arrows can bind |
 | `diamond`   | ◇     | Decision points, conditions            | via `boundElements` | Arrows can bind |
 | `arrow`     | →     | Directional flow, relationships        | via `boundElements` | Binds to shapes |
-| `line`      | —     | Non-directional connections, dividers  | ❌                   | Binds to shapes |
+| `line`      | —     | Non-directional connections, dividers  | ❌                  | Binds to shapes |
 | `text`      | A     | Standalone labels, titles, annotations | —                   | Not bindable    |
 
 ## Shapes — Rectangle, Ellipse, Diamond
@@ -346,13 +346,13 @@ Add a standalone text label near the top-left corner of the zone:
 
 **Zone color recommendations:**
 
-| Zone purpose    | backgroundColor | strokeColor |
-| --------------- | --------------- | ----------- |
-| Services/Logic  | `#dbe4ff`       | `#4c6ef5`   |
-| Data layer      | `#d3f9d8`       | `#2f9e44`   |
-| External/Users  | `#fff9db`       | `#f08c00`   |
-| Messaging/Events| `#f3d9fa`       | `#ae3ec9`   |
-| Infrastructure  | `#e3fafc`       | `#0c8599`   |
+| Zone purpose     | backgroundColor | strokeColor |
+| ---------------- | --------------- | ----------- |
+| Services/Logic   | `#dbe4ff`       | `#4c6ef5`   |
+| Data layer       | `#d3f9d8`       | `#2f9e44`   |
+| External/Users   | `#fff9db`       | `#f08c00`   |
+| Messaging/Events | `#f3d9fa`       | `#ae3ec9`   |
+| Infrastructure   | `#e3fafc`       | `#0c8599`   |
 
 ## Visual Modes
 
@@ -501,4 +501,4 @@ Use **background zones** to show layers (see Background Zones section):
 | Annotation                     | `text` (small font, `containerId: null`, positioned near target)              |
 | Non-directional connection     | `line`                                                                        |
 | Section divider                | `line` (horizontal, dashed)                                                   |
-| Visual grouping region         | `rectangle` (large, `opacity: 35`, `strokeStyle: "dashed"`, `roughness: 0`)  |
+| Visual grouping region         | `rectangle` (large, `opacity: 35`, `strokeStyle: "dashed"`, `roughness: 0`)   |

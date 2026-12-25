@@ -1,6 +1,6 @@
 # Authentication & authorization
 
-Session-based auth, built in, no Devise. Authentication answers *who you are* (the `User` principal, passwordless sign-in by default via a magic link, a `Session` as the established login); authorization answers *what you can reach* (lookups scoped to the current user, model predicates). This is security-sensitive: read before touching any auth code, and prefer the existing helpers over new mechanisms.
+Session-based auth, built in, no Devise. Authentication answers _who you are_ (the `User` principal, passwordless sign-in by default via a magic link, a `Session` as the established login); authorization answers _what you can reach_ (lookups scoped to the current user, model predicates). This is security-sensitive: read before touching any auth code, and prefer the existing helpers over new mechanisms.
 
 ---
 
@@ -146,7 +146,7 @@ Every protection here is load-bearing, don't weaken them:
 
 ## Authorization
 
-Authentication ends at *who you are*; authorization is the separate question of *what you can reach*. The guiding rule: **a param chooses *which* record within an already-authorized set; it never establishes access.**
+Authentication ends at _who you are_; authorization is the separate question of _what you can reach_. The guiding rule: **a param chooses _which_ record within an already-authorized set; it never establishes access.**
 
 **Scope lookups to what the current user can reach.** Load through `Current.user`, or an association the user owns, so a forged or wrong id 404s instead of leaking. This is the IDOR defense, and it holds even though the app is single-tenant: ownership, not tenancy, is the boundary.
 

@@ -4,14 +4,14 @@ Hydrogen is Shopify's framework for building custom headless storefronts, powere
 
 ## Overview
 
-| Item | Value |
-|------|-------|
-| Framework | React Router 7 (formerly Remix) |
-| React version | React 19 |
-| API | Storefront API (GraphQL) |
-| Hosting | Shopify Oxygen (default) or any Node.js host |
-| CLI | `npx shopify hydrogen` |
-| Docs | [hydrogen.shopify.dev](https://hydrogen.shopify.dev) |
+| Item          | Value                                                |
+| ------------- | ---------------------------------------------------- |
+| Framework     | React Router 7 (formerly Remix)                      |
+| React version | React 19                                             |
+| API           | Storefront API (GraphQL)                             |
+| Hosting       | Shopify Oxygen (default) or any Node.js host         |
+| CLI           | `npx shopify hydrogen`                               |
+| Docs          | [hydrogen.shopify.dev](https://hydrogen.shopify.dev) |
 
 ## Getting Started
 
@@ -63,17 +63,17 @@ PRIVATE_STOREFRONT_API_TOKEN=your-private-token
 
 Hydrogen uses React Router 7 file-based routing:
 
-| File | URL | Description |
-|------|-----|-------------|
-| `routes/_index.tsx` | `/` | Homepage |
-| `routes/products.$handle.tsx` | `/products/snowboard` | Product page |
-| `routes/collections.$handle.tsx` | `/collections/winter` | Collection page |
-| `routes/collections._index.tsx` | `/collections` | Collections list |
-| `routes/cart.tsx` | `/cart` | Cart page |
-| `routes/search.tsx` | `/search` | Search results |
-| `routes/pages.$handle.tsx` | `/pages/about` | CMS pages |
-| `routes/account.tsx` | `/account` | Customer account (layout) |
-| `routes/account.orders.$id.tsx` | `/account/orders/123` | Order detail |
+| File                             | URL                   | Description               |
+| -------------------------------- | --------------------- | ------------------------- |
+| `routes/_index.tsx`              | `/`                   | Homepage                  |
+| `routes/products.$handle.tsx`    | `/products/snowboard` | Product page              |
+| `routes/collections.$handle.tsx` | `/collections/winter` | Collection page           |
+| `routes/collections._index.tsx`  | `/collections`        | Collections list          |
+| `routes/cart.tsx`                | `/cart`               | Cart page                 |
+| `routes/search.tsx`              | `/search`             | Search results            |
+| `routes/pages.$handle.tsx`       | `/pages/about`        | CMS pages                 |
+| `routes/account.tsx`             | `/account`            | Customer account (layout) |
+| `routes/account.orders.$id.tsx`  | `/account/orders/123` | Order detail              |
 
 ## Data Loading
 

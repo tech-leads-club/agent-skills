@@ -6,14 +6,14 @@ No migration step should execute without a safety net. This reference defines th
 
 Choose testing strategies based on the migration context:
 
-| Situation | Primary Strategy | Supporting Strategies |
-|-----------|-----------------|---------------------|
-| Legacy code with no tests | Characterization Tests | Golden Master |
-| API migration | Contract Tests | Parallel Run, Snapshot Tests |
-| Database migration | Data Consistency Validation | Parallel Run |
-| Frontend migration | Visual Regression | Snapshot Tests, E2E |
-| Algorithm replacement | Property-Based Tests | Parallel Run |
-| Full system migration | Parallel Run | All of the above |
+| Situation                 | Primary Strategy            | Supporting Strategies        |
+| ------------------------- | --------------------------- | ---------------------------- |
+| Legacy code with no tests | Characterization Tests      | Golden Master                |
+| API migration             | Contract Tests              | Parallel Run, Snapshot Tests |
+| Database migration        | Data Consistency Validation | Parallel Run                 |
+| Frontend migration        | Visual Regression           | Snapshot Tests, E2E          |
+| Algorithm replacement     | Property-Based Tests        | Parallel Run                 |
+| Full system migration     | Parallel Run                | All of the above             |
 
 ## Characterization Tests
 
@@ -233,12 +233,12 @@ Choose testing strategies based on the migration context:
 
 Map testing strategies to migration phases:
 
-| Migration Phase | Required Tests | Purpose |
-|----------------|---------------|---------|
-| **Phase 0 (Safety Net)** | Characterization, Golden Master | Capture current behavior |
-| **Phase 0 (Safety Net)** | Contract Tests | Define the interface contract |
-| **Shadow phase** | Parallel Run | Compare old vs new without risk |
-| **Canary phase** | All above + monitoring | Validate with real traffic |
-| **Ramp phase** | Continuous contract + consistency | Ensure no drift at scale |
-| **Full migration** | Full regression suite | Confirm no regressions |
-| **Post-migration** | Remove parallel run, keep contracts | Ongoing validation |
+| Migration Phase          | Required Tests                      | Purpose                         |
+| ------------------------ | ----------------------------------- | ------------------------------- |
+| **Phase 0 (Safety Net)** | Characterization, Golden Master     | Capture current behavior        |
+| **Phase 0 (Safety Net)** | Contract Tests                      | Define the interface contract   |
+| **Shadow phase**         | Parallel Run                        | Compare old vs new without risk |
+| **Canary phase**         | All above + monitoring              | Validate with real traffic      |
+| **Ramp phase**           | Continuous contract + consistency   | Ensure no drift at scale        |
+| **Full migration**       | Full regression suite               | Confirm no regressions          |
+| **Post-migration**       | Remove parallel run, keep contracts | Ongoing validation              |

@@ -64,7 +64,7 @@ If the slice includes tests (per `.specs/STATE.md` `## Testing` for each layer i
 1. Write the test file(s) covering the slice's acceptance criteria.
 2. Tests MUST be derived from the `spec.md` criteria of the IDs the slice closes - **not** from the implementation. Each test encodes what the spec requires; never write tests by reading the code and asserting what it currently does.
 3. Each of those criteria maps to at least one test assertion whose asserted value matches the **spec-defined expected outcome**. Where the spec does not define a precise outcome, note it as a **spec-precision gap** rather than writing a vague assertion and passing silently.
-5. **A control owes a gesture.** A test for a control performs the gesture its criterion names - clicks the button, fills and submits the form - and asserts what the screen shows afterwards. A label in the markup, or a request posting the finished form, proves the control renders, not that it works.
+4. **A control owes a gesture.** A test for a control performs the gesture its criterion names - clicks the button, fills and submits the form - and asserts what the screen shows afterwards. A label in the markup, or a request posting the finished form, proves the control renders, not that it works.
 
 **Build against the binding source.** When a criterion cites a capture, open it before the first line of that screen and compare as you build: run the app in a browser window at the capture's size and put each state next to its capture. A difference gets fixed; one the spec does not allow gets asked.
 
@@ -105,10 +105,10 @@ Run the slice's gate command. This is MANDATORY - not "if applicable."
 
 **Tiered gates (from the header of tasks.md):**
 
-| Slice                 | Gate level | What runs                                         |
-| --------------------- | ---------- | ------------------------------------------------- |
-| Every slice           | Slice      | The tests this slice wrote or touched             |
-| The last slice        | Build      | Build + lint + all tests                          |
+| Slice          | Gate level | What runs                             |
+| -------------- | ---------- | ------------------------------------- |
+| Every slice    | Slice      | The tests this slice wrote or touched |
+| The last slice | Build      | Build + lint + all tests              |
 
 The gate check is deterministic. The test runner decides if the code is correct,
 not the agent's self-assessment.
@@ -132,20 +132,20 @@ After the gate check passes:
 4. **Test self-check (before the commit, no tables).**
 
    - **Every new test asserts something.** A test the runner reports as having no assertions is a failure.
-   - **Not shallow.** An assertion is shallow if it would still pass under a plausible *wrong* implementation: tautologies, "no error thrown" as the only assertion (unless that IS the spec), call counts or spies where the criterion demands the resulting state, happy path only when the slice lists edge cases. For a payload (event, returned object, persisted record), assert each field the spec names.
+   - **Not shallow.** An assertion is shallow if it would still pass under a plausible _wrong_ implementation: tautologies, "no error thrown" as the only assertion (unless that IS the spec), call counts or spies where the criterion demands the resulting state, happy path only when the slice lists edge cases. For a payload (event, returned object, persisted record), assert each field the spec names.
    - **Every test traces to the spec.** Each maps to a criterion of spec.md. Remove speculative tests and tests of framework or library behaviour.
    - **Its name starts with the requirement ID it proves** (`BILL-02 suspends the account on a failed charge`) - `check_proofs.py` finds it by that ID.
 
    **Anti-patterns - known verification cheats (any of these fails the self-check):**
 
-   | Anti-pattern | Why it fails |
-   | ------------ | ------------ |
-   | Committing before the gate check passes | Skips the deterministic verifier - the gate is not optional |
-   | Asserting call count / spy invocation instead of the resulting state | Proves the method ran, not that it did the right thing |
-   | Weakening an assertion (making it less specific) to force a pass | Moves the goalposts instead of fixing the code |
-   | Deleting or skipping a test to make the suite pass | Destroys coverage permanently; a failing test is a signal, not noise |
-   | Speculative "what if" tests with no spec anchor | Expands scope beyond the ceiling |
-   | Testing framework or library behavior | Tests a dependency, not the feature |
+   | Anti-pattern                                                         | Why it fails                                                         |
+   | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+   | Committing before the gate check passes                              | Skips the deterministic verifier - the gate is not optional          |
+   | Asserting call count / spy invocation instead of the resulting state | Proves the method ran, not that it did the right thing               |
+   | Weakening an assertion (making it less specific) to force a pass     | Moves the goalposts instead of fixing the code                       |
+   | Deleting or skipping a test to make the suite pass                   | Destroys coverage permanently; a failing test is a signal, not noise |
+   | Speculative "what if" tests with no spec anchor                      | Expands scope beyond the ceiling                                     |
+   | Testing framework or library behavior                                | Tests a dependency, not the feature                                  |
 
    **On any failure** → rewrite or remove the affected test(s), re-run the gate, then re-run this self-check. The `file:line` evidence per criterion is not built here: `check_proofs.py` runs the tests once at the end and proves each requirement by name, and the Verifier judges what a script cannot.
 

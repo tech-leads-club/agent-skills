@@ -23,27 +23,29 @@ Two rendering engines provide different theme sets:
 15 curated themes with consistent design:
 
 **Light themes:**
-| Theme | Style | Best for |
-|-------|-------|----------|
-| `zinc-light` | Clean gray tones | Professional documents |
-| `tokyo-night-light` | Warm light | General use |
-| `catppuccin-latte` | Soft pastels | Friendly docs |
-| `nord-light` | Arctic cool tones | Technical docs |
-| `github-light` | GitHub-style | READMEs, GitHub pages |
-| `solarized-light` | Warm yellows | Long reading |
+
+| Theme               | Style             | Best for               |
+| ------------------- | ----------------- | ---------------------- |
+| `zinc-light`        | Clean gray tones  | Professional documents |
+| `tokyo-night-light` | Warm light        | General use            |
+| `catppuccin-latte`  | Soft pastels      | Friendly docs          |
+| `nord-light`        | Arctic cool tones | Technical docs         |
+| `github-light`      | GitHub-style      | READMEs, GitHub pages  |
+| `solarized-light`   | Warm yellows      | Long reading           |
 
 **Dark themes:**
-| Theme | Style | Best for |
-|-------|-------|----------|
-| `zinc-dark` | Dark gray | Dark mode docs |
-| `tokyo-night` | Vibrant dark | Developer tools |
-| `tokyo-night-storm` | Deep blue-dark | Presentations |
-| `catppuccin-mocha` | Rich dark | Dark mode, cozy feel |
-| `nord` | Arctic dark | Technical, minimal |
-| `dracula` | Purple-tinted dark | Developer-favorite |
-| `github-dark` | GitHub dark mode | Dark READMEs |
-| `solarized-dark` | Warm dark | Extended reading |
-| `one-dark` | Atom-inspired | Code-adjacent docs |
+
+| Theme               | Style              | Best for             |
+| ------------------- | ------------------ | -------------------- |
+| `zinc-dark`         | Dark gray          | Dark mode docs       |
+| `tokyo-night`       | Vibrant dark       | Developer tools      |
+| `tokyo-night-storm` | Deep blue-dark     | Presentations        |
+| `catppuccin-mocha`  | Rich dark          | Dark mode, cozy feel |
+| `nord`              | Arctic dark        | Technical, minimal   |
+| `dracula`           | Purple-tinted dark | Developer-favorite   |
+| `github-dark`       | GitHub dark mode   | Dark READMEs         |
+| `solarized-dark`    | Warm dark          | Extended reading     |
+| `one-dark`          | Atom-inspired      | Code-adjacent docs   |
 
 ### Theme Selection Guide
 
@@ -372,10 +374,11 @@ flowchart TD
 ```
 
 **Layout engines:**
-| Engine | When to use |
-|--------|-------------|
-| `dagre` | Default — good for most diagrams |
-| `elk` | Complex diagrams with many crossings (requires plugin) |
+
+| Engine  | When to use                                            |
+| ------- | ------------------------------------------------------ |
+| `dagre` | Default — good for most diagrams                       |
+| `elk`   | Complex diagrams with many crossings (requires plugin) |
 
 ## Modern Design Principles
 
@@ -405,6 +408,7 @@ Use max 3-4 colors per diagram and map them to meaning:
 Do NOT use `system-ui`, `-apple-system`, or `Segoe UI` in `fontFamily` theme variables. These fonts are not available in headless Chromium (used by `mmdc` for rendering) and will silently fall back to a serif font like Times New Roman, making the diagram look unprofessional.
 
 **Safe font stacks for `fontFamily`:**
+
 - Default (best): `'trebuchet ms', 'verdana', 'arial', sans-serif` — this is Mermaid's built-in default and works everywhere
 - If you must customize: `'verdana', 'arial', 'helvetica', sans-serif`
 

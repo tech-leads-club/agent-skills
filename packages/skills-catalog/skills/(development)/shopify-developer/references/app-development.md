@@ -111,7 +111,7 @@ DATABASE_URL=postgresql://...
 
 Modern Shopify app using React Router 7 framework.
 
-**app/routes/app._index.jsx (Home Page):**
+**`app/routes/app._index.jsx` (Home Page):**
 
 ```javascript
 import { useLoaderData } from "react-router";

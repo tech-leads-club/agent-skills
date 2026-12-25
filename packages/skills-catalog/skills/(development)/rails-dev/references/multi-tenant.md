@@ -1,6 +1,6 @@
 # Multi-tenancy
 
-The pattern for an app whose data belongs to isolated tenants (accounts), where one tenant must never see another's data. **This codebase is single-tenant**, so none of this is wired up today: there is no `account_id`, and queries scope by `Current.user` / membership. This documents the shape to follow *if and when* tenancy is introduced, and the principle behind the `account_id` column the other references mention as conditional.
+The pattern for an app whose data belongs to isolated tenants (accounts), where one tenant must never see another's data. **This codebase is single-tenant**, so none of this is wired up today: there is no `account_id`, and queries scope by `Current.user` / membership. This documents the shape to follow _if and when_ tenancy is introduced, and the principle behind the `account_id` column the other references mention as conditional.
 
 The cardinal rule: every query is scoped to the current tenant, explicitly. A query that forgets the scope leaks another tenant's data, which is the worst bug a multi-tenant app can have.
 

@@ -65,13 +65,13 @@ Each kind of surface carries the same decisions every time. Walk the row for eve
 feature exposes; each item becomes a criterion, an existing behaviour you name, or nothing to
 decide. There is no table for it in the plan.
 
-| Surface | The decisions it always has |
-| --- | --- |
-| a screen or view | empty, loading, error and unauthorised states; ordering of content; the window widths it must work at - the captures' sizes, or asked when no capture settles it; what a long list or a wide table does - what scrolls and what stays in view; what a destructive action confirms; what each control does when used - who acts, which control, what the page shows afterwards |
-| an API or webhook | response shape, error shape with its codes, who may call it, versioning, rate limit behaviour |
-| a command or scheduled task | output format, every flag and its default, exit codes, what it prints when it fails halfway |
-| a document or copy | structure, tone, depth, what the reader does next |
-| a collection being organised | grouping, naming, ordering, duplicates, the exception that does not fit |
+| Surface                      | The decisions it always has                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a screen or view             | empty, loading, error and unauthorised states; ordering of content; the window widths it must work at - the captures' sizes, or asked when no capture settles it; what a long list or a wide table does - what scrolls and what stays in view; what a destructive action confirms; what each control does when used - who acts, which control, what the page shows afterwards |
+| an API or webhook            | response shape, error shape with its codes, who may call it, versioning, rate limit behaviour                                                                                                                                                                                                                                                                                 |
+| a command or scheduled task  | output format, every flag and its default, exit codes, what it prints when it fails halfway                                                                                                                                                                                                                                                                                   |
+| a document or copy           | structure, tone, depth, what the reader does next                                                                                                                                                                                                                                                                                                                             |
+| a collection being organised | grouping, naming, ordering, duplicates, the exception that does not fit                                                                                                                                                                                                                                                                                                       |
 
 The two that hide best: the error shape (decided by whoever writes the first handler) and the empty
 state (invisible until a new account opens the page). State, persistence and contracts are the
@@ -79,14 +79,14 @@ nine dimensions **tlc-implement** sweeps when it writes the checks, not this lis
 
 ## Write the criteria in EARS
 
-| Pattern | Template | Use for |
-| --- | --- | --- |
-| Ubiquitous | The [system] SHALL [response] | always-on invariants |
-| Event-driven | WHEN [trigger] THEN the [system] SHALL [response] | a response to a discrete trigger |
-| State-driven | WHILE [state] the [system] SHALL [response] | behaviour that holds during a state |
-| Optional-feature | WHERE [feature is present] the [system] SHALL [response] | behaviour behind a flag |
-| Unwanted-behaviour | IF [condition] THEN the [system] SHALL [response] | errors, invalid input, timeouts |
-| Complex | WHILE [state], WHEN [trigger] the [system] SHALL [response] | combinations |
+| Pattern            | Template                                                    | Use for                             |
+| ------------------ | ----------------------------------------------------------- | ----------------------------------- |
+| Ubiquitous         | The [system] SHALL [response]                               | always-on invariants                |
+| Event-driven       | WHEN [trigger] THEN the [system] SHALL [response]           | a response to a discrete trigger    |
+| State-driven       | WHILE [state] the [system] SHALL [response]                 | behaviour that holds during a state |
+| Optional-feature   | WHERE [feature is present] the [system] SHALL [response]    | behaviour behind a flag             |
+| Unwanted-behaviour | IF [condition] THEN the [system] SHALL [response]           | errors, invalid input, timeouts     |
+| Complex            | WHILE [state], WHEN [trigger] the [system] SHALL [response] | combinations                        |
 
 One requirement per criterion, with a concrete value - a status code, a field, a bound - never
 "quickly" or "properly". Edge cases are criteria, usually IF/THEN.
@@ -214,7 +214,7 @@ Every unresolved decision is a criterion, an `Assumptions` row, or an open quest
 
 ## Template: `.specs/features/<feature>/plan.md`
 
-`````markdown
+````markdown
 # <Feature>
 
 **Approved**: <written when the user approves - YYYY-MM-DD - user: "their words">
@@ -327,7 +327,7 @@ approved by the user.>
 - <ticket or binding design> - binding - <what it settles>
 - ![<capture>](captures/<capture>.png) - binding - <what it draws>
 - <what the user called inspiration> - non-binding - user: "<their words>" - <what it informs>
-`````
+````
 
 ## Then confirm
 

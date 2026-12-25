@@ -17,7 +17,7 @@ SITUATION ────→ PROBLEM ───────→ VERDICT ────�
  project is)     proposed yet)    record)          against this repo)
 ```
 
-**These are not a script, they are the prerequisite order.** What you run is an interview: ask whatever is answerable given what is settled, and stop when nothing answerable is left. The order falls out on its own, because *how* has *whether* as a prerequisite and *whether* has *where we are*. Marching them as four acts is how a discovery asks a project that never shipped what its problem costs today.
+**These are not a script, they are the prerequisite order.** What you run is an interview: ask whatever is answerable given what is settled, and stop when nothing answerable is left. The order falls out on its own, because _how_ has _whether_ as a prerequisite and _whether_ has _where we are_. Marching them as four acts is how a discovery asks a project that never shipped what its problem costs today.
 
 The failure that matters here is not inventing a fact, it is **converging early**: proposing a solution on turn two, hearing "sure", and manufacturing a decision that has all the authority of one and none of the examination. Everything below exists to make that harder.
 
@@ -27,7 +27,7 @@ The artifact is a design document that anyone - a person, a team, a planning too
 
 ## Critical rules
 
-1. **No technology is *proposed* before the verdict.** Not a library, not a provider, not a pattern. If the problem section argues for one, the framing is already a solution. This bans proposing, never knowing: what the project already runs, already committed to and already has half-written is a constraint, and meeting it late is how a discovery reopens what the team closed last month.
+1. **No technology is _proposed_ before the verdict.** Not a library, not a provider, not a pattern. If the problem section argues for one, the framing is already a solution. This bans proposing, never knowing: what the project already runs, already committed to and already has half-written is a constraint, and meeting it late is how a discovery reopens what the team closed last month.
 2. **The verdict is a stop wherever the decision is open.** Present it and wait. Where Situation established that somebody already committed, it is a line on the record instead of a gate - manufacturing a gate whose answer you know is the approval theatre that teaches everyone to click through the one that mattered.
 3. **Never present an option you would not ship.** Two shapes are considered every time; the second earns a section only when it is live. When it is not, it earns one sentence naming what would have to be true for it to win - which is the disqualifying property whoever plans this needs anyway.
 4. **Name the number that would change the decision before you go and get it.** Data with no question attached is noise that costs context. And a **missing number is not a finding about the problem** - it is usually a finding about the instrumentation. Ask; never read size out of silence.
@@ -65,7 +65,7 @@ Work in flight changes the answer and not merely the background. A capability ha
 
 Record them where the reader meets them, so a reader six weeks out can tell the problem section is thin because nothing had shipped rather than because nobody thought of it: where the project is opens Context and problem, who committed is the header's Status, what is at stake is the Summary's last line. What is in flight is one sentence for what this reuses as precedent and one for what stays out - it is where commit hashes and method names leak into the document first, and neither belongs.
 
-**Some work does not need a discovery at all, and saying so is part of the job.** Where little is at stake, the answer is reversible in an afternoon and nobody in the room disagrees, give the recommendation in a paragraph and stop: no document, no verdict, no sections. A discovery that cannot decline the *feature* is a rubber stamp, and one that cannot decline *itself* is paperwork people learn to route around - which is how it stops being run on the decision that needed it. The bar is all three at once: cheap to reverse, small blast radius, nobody disagreeing. Any one of them missing and the session runs.
+**Some work does not need a discovery at all, and saying so is part of the job.** Where little is at stake, the answer is reversible in an afternoon and nobody in the room disagrees, give the recommendation in a paragraph and stop: no document, no verdict, no sections. A discovery that cannot decline the _feature_ is a rubber stamp, and one that cannot decline _itself_ is paperwork people learn to route around - which is how it stops being run on the decision that needed it. The bar is all three at once: cheap to reverse, small blast radius, nobody disagreeing. Any one of them missing and the session runs.
 
 ## Problem
 
@@ -93,7 +93,7 @@ Before fetching anything, say which number would change the decision. Then go ge
 
 What is available differs per project, so probe rather than assume. Product analytics, error tracking, logs, the issue tracker, support volume - use whatever the environment actually exposes, and never build a dependency on one of them being there. The floor is the repository itself, which is always present.
 
-**A missing number is not evidence of anything.** Two opposite cases hide behind it: *we measured and it is small* is a finding about the problem, *nobody ever instrumented this* is a finding about the instrumentation. Something untracked happens exactly as often as it happens, and collapsing the two is how an untracked problem gets read as a small one.
+**A missing number is not evidence of anything.** Two opposite cases hide behind it: _we measured and it is small_ is a finding about the problem, _nobody ever instrumented this_ is a finding about the instrumentation. Something untracked happens exactly as often as it happens, and collapsing the two is how an untracked problem gets read as a small one.
 
 So when the number is missing, **ask - never infer**. The people in the room know from support, from sales, from their own week, and that beats a silent assumption in either direction. Record what nobody can measure and what they told you instead, each marked as what it is. Making it measurable is sometimes the right first move and never the automatic one - and for a capability that does not exist there is nothing there to instrument.
 
@@ -107,7 +107,7 @@ It follows the evidence because a number changes which states are worth the trou
 
 Every real sequence has more states than the happy one anybody describes. Empty, first time, the retry, the half-finished, the expired, the unauthorised, the one where the user walks away and comes back tomorrow. Go and find them, put them to the user as concrete questions, and record what they decide.
 
-These are **product** edge cases: what *should* happen. The engineering cross-cutting concerns - concurrency, idempotency, authorization, observability - are not asked here; they are decided later, against the code, and only the ones that are hard to reverse - those become Key decisions; the rest are the plan's. The line is clean: if answering it needs a product opinion, it is asked here; if it needs the repository, it waits.
+These are **product** edge cases: what _should_ happen. The engineering cross-cutting concerns - concurrency, idempotency, authorization, observability - are not asked here; they are decided later, against the code, and only the ones that are hard to reverse - those become Key decisions; the rest are the plan's. The line is clean: if answering it needs a product opinion, it is asked here; if it needs the repository, it waits.
 
 **The journey has no section of its own in the document.** It is asked here, as product, before the verdict - and each confirmed state then lands in the slice that answers it, in that slice's behaviour table, next to what the caller sees. A journey kept whole at the top of the document and a contract kept whole inside each slice are the same facts in two voices, and a planner reconciles them by hand. What the top of the document does carry, when the work is a user-visible sequence, is the journey as orientation: one flow diagram in How it works and the steps one line each, so a person sees the path before meeting its states. A state no slice touches is one line under the Slices index naming the existing code that handles it.
 
@@ -121,9 +121,9 @@ Widen the solution space once, here, before the verdict. The phase above recover
 
 So ask what would remove the cost you just measured without building the thing that was proposed. Changing a default. Removing the step instead of supporting it. Wording that stops the confusion upstream. Doing it by hand for the first ten cases, which is usually how you find out what to build. Solving the half that carries most of the cost and leaving the rest. Buying it.
 
-**Buying is the one needing a look outside**, and a bounded one: whether a product for this exists at all, and roughly what it costs against the weeks it replaces. Not a vendor survey, and not a breach of rule 1 - noting a category of product exists is not proposing a pattern. How anyone *shapes* this waits for Prior art.
+**Buying is the one needing a look outside**, and a bounded one: whether a product for this exists at all, and roughly what it costs against the weeks it replaces. Not a vendor survey, and not a breach of rule 1 - noting a category of product exists is not proposing a pattern. How anyone _shapes_ this waits for Prior art.
 
-Most get discarded in a line, and that is the point - considered where the user can see them, so the expensive path becomes a choice instead of a default. When one survives it is the highest-return moment in the discovery. And it happens here or nowhere: after the verdict the work is committed to shape and cost, and nobody reopens *what* to build while comparing *how*.
+Most get discarded in a line, and that is the point - considered where the user can see them, so the expensive path becomes a choice instead of a default. When one survives it is the highest-return moment in the discovery. And it happens here or nowhere: after the verdict the work is committed to shape and cost, and nobody reopens _what_ to build while comparing _how_.
 
 ## Verdict
 
@@ -161,7 +161,7 @@ If the verdict is **not now** or **do not build**, the document is Status `decli
 
 ## Decide
 
-Now open the repository, and open it **before** proposing anything and before reading anything outside. An option is not a design, it is a design plus what it costs *here*, and the same choice is obvious in one codebase and absurd in another. Proposing first and checking later means defending a position instead of forming one; reading a benchmark first means reading your own codebase through somebody else's lens.
+Now open the repository, and open it **before** proposing anything and before reading anything outside. An option is not a design, it is a design plus what it costs _here_, and the same choice is obvious in one codebase and absurd in another. Proposing first and checking later means defending a position instead of forming one; reading a benchmark first means reading your own codebase through somebody else's lens.
 
 ### What the repository tells you
 
@@ -177,7 +177,7 @@ Somebody has solved a version of this before, and reading how is cheap next to d
 
 Three things are worth carrying back. **The shape that repeats** across independent teams, because convergence is evidence - the same seam everywhere is usually load-bearing rather than fashionable. **The failure everybody reports**, the cheapest item in this skill: an edge case avoided by reading instead of by shipping. And **what turned out to be unnecessary**, which you only get from teams describing what they removed.
 
-**What never transfers is scale, and that is how this section does harm.** A design published by a company with a thousand times your traffic describes *their* constraints faithfully, and adopting it imports a bill for a problem you do not have. Where a benchmark argues for something heavier, say which of their conditions you share; sharing none, it is interesting and irrelevant, and saying so is the finding. Read the constraint behind the design, never the design.
+**What never transfers is scale, and that is how this section does harm.** A design published by a company with a thousand times your traffic describes _their_ constraints faithfully, and adopting it imports a bill for a problem you do not have. Where a benchmark argues for something heavier, say which of their conditions you share; sharing none, it is interesting and irrelevant, and saying so is the finding. Read the constraint behind the design, never the design.
 
 Where nothing comparable exists, that is a result too: the problem is unusual, or the framing is off and nobody names it that way. The second is worth going back for.
 
@@ -260,10 +260,10 @@ Whoever specifies the feature will still read the code and still have questions,
 
 Two axes settle every remaining question, and the grid is the stopping rule - you are done when every question sits in one of the four, not when you run out of energy.
 
-| | Clear | Unclear |
-|---|---|---|
+|                 | Clear                                                                 | Unclear                                                                       |
+| --------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | **High impact** | Decide it. Record the shape, the alternative, and what would flip it. | **Do not decide.** It needs an RFC, or a spike when only building answers it. |
-| **Low impact** | One line. | Take a sensible default, note it, and decide while building. |
+| **Low impact**  | One line.                                                             | Take a sensible default, note it, and decide while building.                  |
 
 The top-right cell is the one that gets violated, because deciding feels like progress. A consequential choice nobody can see clearly is exactly the one not to settle in a conversation, and sending it to an RFC is the discovery working rather than failing.
 
@@ -320,22 +320,24 @@ Produce the artifact - unless Situation concluded there is nothing here to disco
 
 User says: "Should we add a cache for the dashboard?"
 Actions:
+
 1. Look up situation (shipped product, what is in flight). Ask only what the repo cannot settle.
 2. Recover the problem from "we need a cache" — who hurts, what it costs today, what happens if nothing changes.
 3. Name the number that would change the decision, then fetch that one.
 4. Walk the journey states that matter. Present cheaper-than-building paths.
 5. Stop at a verdict and wait.
 6. After confirmation, read the repository, then two shapes, then cut the slices and fill each with its diff, flow, schema, contract and decisions. Write `.design/<name>.md` from `references/document-format.md`.
-Result: a design document with the status header, Summary, Context and problem, How we will know it worked, Scope, How it works, Key decisions, Open, and Slices — an index of slices with status, then one section per slice, each with its behaviour table — or a `declined` document that stops after Scope.
+   Result: a design document with the status header, Summary, Context and problem, How we will know it worked, Scope, How it works, Key decisions, Open, and Slices — an index of slices with status, then one section per slice, each with its behaviour table — or a `declined` document that stops after Scope.
 
 ### Example 2: Already committed
 
 User says: "We already decided to build invoicing. Help me figure out the shape."
 Actions:
+
 1. Record the committed decision - who and when - for the header's Status. Do not restage the verdict.
 2. Interview journey states and evidence that still affect shape.
 3. Open the repository before proposing. Two shapes, costed here. Design with the critical-path flow, the state machine and the schema. Write `.design/<name>.md`.
-Result: the header's Status names who committed and when. How it works, Key decisions and every slice are filled. Anyone can plan from it without the conversation.
+   Result: the header's Status names who committed and when. How it works, Key decisions and every slice are filled. Anyone can plan from it without the conversation.
 
 ### Example 3: Wrong skill
 
@@ -346,62 +348,76 @@ Result: hand off; no `.design/` file from this skill.
 ## Common failures
 
 ### Converging on turn two
+
 Cause: a solution was proposed before the verdict, the user said "sure", and that was treated as a decision.
 Solution: stop. Recover the problem. If the decision was already committed, record it and skip the gate — do not manufacture a second one.
 
 ### Empty case for a new capability
+
 Cause: pain questions ("what breaks if we do nothing") were run on an absence or construction problem.
 Solution: switch kinds. Absence: what they do instead. Construction: what stalls, and why now rather than after the next piece. A missing number is not evidence the problem is small.
 
 ### Description or template placeholders leaking into the artifact
+
 Cause: the Format template was copied with the angle-bracket hints still in it.
 Solution: replace every placeholder with a concrete value, or omit the section. A heading with "N/A" under it does not appear.
 
 ### A spec wearing a design's clothes
+
 Cause: one Decisions table grew to thirty rows of error copy, trimming and sort order, and the transaction that actually decides the design is one cell among them. No flow, no state machine, the schema in one line.
 Solution: pull the hard-to-reverse decisions into Key decisions as prose, draw the critical path inside the slice that owns it, name the records and the fields that carry a decision. Drop the derivable literals - a planner gets them from the convention the repository already holds, and cite that convention once under the index.
 
 ### Organised by view instead of by slice
+
 Cause: every flow under Flows, every table under Schema, every endpoint under Contract, every choice in one Decisions table, every open question at the end. Each section is tidy and the reader who wants to understand one piece of the work visits five of them.
 Solution: cut the slices first. Each one carries its own behaviour table, flow, schema, contract and open questions. The only things above the slices are what belongs to the whole design - the summary, how it works, the key decisions, the open table - and an index with one status per slice.
 
 ### Ten decisions said eighty times
+
 Cause: the transaction appears in Situation, Prior art, Shape twice, two Key decisions, the slice's Delivers, its behaviour table, its diagram, a paragraph after the diagram, a cross-cutting line, a decisions row and a schema note. Every section was "earned by having content", and the transaction has content everywhere.
 Solution: each decision has one home. Key decisions holds it; the slice cites it by code and name; the diagram shows it; the Summary and the index tables point at it without explaining it; nothing else mentions it. Then remove the per-slice decisions table, the cross-cutting line and the Adds/Changes list - they were the repetition's vehicles.
 
 ### Complete, and nobody can read it
+
 Cause: the document opens with an instruction to the planning tool and four bullets in the skill's own vocabulary. Each paragraph packs five facts with dashes and parentheses. Slices say "Key decision 3" and cite a ticket number, and the reader leaves the page to find out what those are. The lifecycle diagram is inside the second slice. What blocks the release is spread over the boundary, three slices and the bibliography.
 Solution: a status header and a Summary a person can stop after. One fact per sentence, lists and tables where the content is a list or a table. Decisions cited with their names. Global diagrams in How it works. One Open table. The document gets longer and reads faster.
 
 ### The order does not hold
+
 Cause: one slice writes a record inside its transaction, and the table for that record is created by the last slice in the order. Each slice reads fine alone.
 Solution: for every slice, check that what it uses exists by the time it runs. Move the table to the slice that first writes it, or reorder.
 
 ### A gap left as silence
+
 Cause: nobody said what success means, so the section was dropped. A target says "zero mismatches" and nothing in scope measures a mismatch. A name appears with no role. A screen in the handoff is cited by no slice.
 Solution: the section stays and says what is undefined; the gap becomes a row in Open with who decides. Silence reads as "handled"; a row gets closed.
 
 ### The spec written inside the design
+
 Cause: slices were written so an agent could implement from them without asking anything. Fifteen-row column tables with type and nullability, a behaviour row for every validation error, a field-by-field mapping, a list of the existing methods each slice touches. Every line is true and the document is twice its budget; nobody reads it in the meeting it was written for.
 Solution: ask of each line whether two people could disagree about it and whether changing it later reaches outside the team. Keep the records and what relates them, the fields and responses that carry a decision, the flows of the doors. Leave the rest to the spec of the feature, which reads the code of the day and is allowed to ask.
 
 ### A check that was written down and not run
+
 Cause: the document was reviewed against a list of questions by the person who wrote it. The header called it ready while a row in Open blocked the first slice; a slice applied a decision the index did not list for it; the flow diagram and the behaviour table of the same slice gave different answers.
 Solution: run the validator, then give the document to a reader who was not in the room. Mechanical consistency is a script's job, and contradictions are invisible to their author.
 
 ### A provider fact from memory
+
 Cause: a decision was built on how an external service behaves, written from what the author remembered. The documentation had since marked that path as legacy, and a second behaviour the design asserted was not documented at all.
 Solution: read the provider's page for every behaviour a decision relies on, cite it, and look for the deprecation notice. What the page does not say becomes a spike.
 
 ### The input transcribed
+
 Cause: a rich requirements document went in and came out reworded. Its usage figure was repeated as evidence although the data it cites does not record that dimension; its screen and question codes appeared with no definition; the design concluded a gap existed in code that an upstream check already closes.
 Solution: what the input wants is taken as given; what it says about the system is checked in the repository first. Every code it uses is defined on the page or left out.
 
 ### The plan written inside the design
+
 Cause: each slice lists files to touch, container tokens, method names, the order of `DELETE FROM` in the test suite, the union type on the screen.
 Solution: identifier ceiling - route, table, column, class, glossary term. Below that is the plan's. The design says what will exist; the plan says what will be done.
 
 ### A diagram nobody checked
+
 Cause: the entity diagram says every ledger entry has an Invoice; the code says Refund and Adjustment entries have none.
 Solution: every diagram is read back against the repository before it lands. A picture is believed faster than prose, which is exactly why a wrong one costs more.
-

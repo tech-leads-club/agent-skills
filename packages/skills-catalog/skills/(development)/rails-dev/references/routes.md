@@ -39,10 +39,10 @@ maps to `app/controllers/admin/...`, `scope module: :members` to
 
 Three tools, three prefixes. Pick the least that does the job.
 
-| Helper | Path | Module | Route name |
-|---|---|---|---|
-| `namespace :admin` | `/admin` | `Admin::` | `admin_` |
-| `scope module: :cards` | — | `Cards::` | — |
+| Helper                                           | Path       | Module      | Route name |
+| ------------------------------------------------ | ---------- | ----------- | ---------- |
+| `namespace :admin`                               | `/admin`   | `Admin::`   | `admin_`   |
+| `scope module: :cards`                           | —          | `Cards::`   | —          |
 | `scope :members, module: :members, as: :members` | `/members` | `Members::` | `members_` |
 
 `namespace` is the common case for an area. Use `scope module:` to nest

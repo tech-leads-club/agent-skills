@@ -37,7 +37,7 @@ a new session and write `Verifier: self-verified (degraded - no sub-agent)`; the
    The `**Proofs**` line of `verification.md` is the Verifier's: the fix pass never edits it, and
    the gate warns when the report's history names more than one. Neither does it edit
    `verified_sha`; when the pass committed code, it adds `fix_pass_sha: <full sha of its last
-   commit>` on the line below. A pull request hook may read the two: code may change between them,
+commit>` on the line below. A pull request hook may read the two: code may change between them,
    and nothing after `fix_pass_sha`.
 
 ## What the Verifier does
