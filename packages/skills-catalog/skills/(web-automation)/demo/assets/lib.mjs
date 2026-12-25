@@ -91,12 +91,7 @@ function fail(error) {
     } catch {
       // The screenshot is optional; the failure report below must still be written.
     }
-    let url = null
-    try {
-      url = current?.url() ?? null
-    } catch {
-      // The page may already be closed, so the report goes out without a URL.
-    }
+    const url = current?.url() ?? null
     writeFileSync(
       `${FAILED_OUT}.json`,
       JSON.stringify(

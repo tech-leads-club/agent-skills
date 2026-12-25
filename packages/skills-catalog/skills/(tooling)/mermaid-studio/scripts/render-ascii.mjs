@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { dirname, resolve } from "path";
 import { createInterface } from "readline";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -92,9 +92,9 @@ function findBeautifulMermaid() {
 
 async function renderAscii(mmdContent, bmPath, opts) {
   try {
-    const bm = await import(resolve(bmPath, "index.js")).catch(() =>
-      import(resolve(bmPath, "dist/index.js")).catch(() =>
-        import(resolve(bmPath, "src/index.js"))
+    const bm = await import(pathToFileURL(resolve(bmPath, "index.js")).href).catch(() =>
+      import(pathToFileURL(resolve(bmPath, "dist/index.js")).href).catch(() =>
+        import(pathToFileURL(resolve(bmPath, "src/index.js")).href)
       )
     );
 

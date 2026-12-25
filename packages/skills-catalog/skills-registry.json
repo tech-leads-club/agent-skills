@@ -683,7 +683,7 @@
       ],
       "author": "github.com/wcalderipe",
       "version": "1.0.0",
-      "contentHash": "befea3ed2b19ef2eaa20f8a0f8e9390ad859c43335e857fce3cea227260731cd"
+      "contentHash": "533320c88922940463b349c0442126a3748707588b8a00f355d988153669263e"
     },
     {
       "name": "docs-writer",
@@ -998,7 +998,7 @@
       ],
       "author": "Felipe Rodrigues - github.com/felipfr",
       "version": "1.0.1",
-      "contentHash": "8a240b980cee9287a20ec6ea1e4837c5d6e43c756ab17fcebbf6b1087a609815"
+      "contentHash": "16430736cce6e5eb197b9e66699e8b7e7c7e75a60f9e2c769d281679d466f501"
     },
     {
       "name": "modular-decomposition",

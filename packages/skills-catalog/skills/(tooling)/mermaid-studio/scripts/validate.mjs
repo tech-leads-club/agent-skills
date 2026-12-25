@@ -20,7 +20,7 @@
 import { existsSync, readFileSync } from "fs";
 import { basename, dirname, resolve } from "path";
 import { createInterface } from "readline";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -224,8 +224,8 @@ async function mermaidParserValidation(content) {
       return { available: false };
     }
 
-    const mermaid = await import(resolve(mermaidPath, "dist/mermaid.js")).catch(
-      () => import(resolve(mermaidPath, "dist/mermaid.esm.mjs")).catch(
+    const mermaid = await import(pathToFileURL(resolve(mermaidPath, "dist/mermaid.js")).href).catch(
+      () => import(pathToFileURL(resolve(mermaidPath, "dist/mermaid.esm.mjs")).href).catch(
         () => null
       )
     );
