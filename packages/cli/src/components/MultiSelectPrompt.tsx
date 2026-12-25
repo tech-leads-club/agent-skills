@@ -1,6 +1,7 @@
 import { Box, Text, useInput } from 'ink'
 import { useEffect, useRef, useState } from 'react'
 
+import { getListWindowStart } from '../services/list-window'
 import { colors, symbols } from '../theme'
 import { FooterBar, type FooterHint } from './FooterBar'
 import { KeyboardShortcutsOverlay, type ShortcutEntry } from './KeyboardShortcutsOverlay'
@@ -30,7 +31,8 @@ export function MultiSelectPrompt<T>({
 }: MultiSelectPromptProps<T>) {
   const [selected, setSelected] = useState<T[]>(initialSelected)
   const [focusIndex, setFocusIndex] = useState(0)
-  const [offset, setOffset] = useState(0)
+  const [scrollOffset, setScrollOffset] = useState(0)
+  const offset = getListWindowStart(scrollOffset, focusIndex, limit, items.length)
   const [showShortcuts, setShowShortcuts] = useState(false)
   const prevInitialSelectedRef = useRef<T[]>(initialSelected)
 
@@ -88,7 +90,7 @@ export function MultiSelectPrompt<T>({
 
     if (newIndex !== focusIndex) {
       setFocusIndex(newIndex)
-      setOffset(newOffset)
+      setScrollOffset(newOffset)
     }
 
     if (input === ' ') {
